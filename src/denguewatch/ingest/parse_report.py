@@ -1,13 +1,14 @@
 import re
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 import pandas as pd
 import pdfplumber
 
 from denguewatch.config import SELANGOR_DISTRICTS
+from denguewatch.epiweek import epi_week_start, weeks_in_year
 
 _TITLE = re.compile(r"Minggu\s*Epidemiologi\s*(\d{1,2})\s*/\s*(\d{4})", re.IGNORECASE)
 _BODY = re.compile(r"minggu\s*epidemiologi\s*\(\s*ME\s*\)\s*(\d{1,2})", re.IGNORECASE)
@@ -32,17 +33,6 @@ def _to_int(cell):
     if not text.lstrip("-").isdigit():
         raise ReportParseError(f"expected a number, got {cell!r}")
     return int(text)
-
-
-def epi_week_start(year, week):
-    jan4 = date(year, 1, 4)
-    days_since_sunday = (jan4.weekday() + 1) % 7
-    week1_start = jan4 - timedelta(days=days_since_sunday)
-    return week1_start + timedelta(weeks=week - 1)
-
-
-def weeks_in_year(year):
-    return (epi_week_start(year + 1, 1) - epi_week_start(year, 1)).days // 7
 
 
 def read_title(page_text):

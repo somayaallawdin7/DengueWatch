@@ -8,6 +8,7 @@ dependencies:
   - pyarrow
   - requests
   - pdfplumber
+  - geopandas
   - scikit-learn
   - lightgbm
   - matplotlib

@@ -20,3 +20,21 @@ SELANGOR_DISTRICTS = [
     "Kuala Selangor",
     "Sabak Bernam",
 ]
+
+DISTRICT_PCODES = {
+    "MY1701": "Gombak",
+    "MY1702": "Hulu Langat",
+    "MY1703": "Hulu Selangor",
+    "MY1704": "Klang",
+    "MY1705": "Kuala Langat",
+    "MY1706": "Kuala Selangor",
+    "MY1707": "Petaling",
+    "MY1708": "Sabak Bernam",
+    "MY1709": "Sepang",
+}
+SELANGOR_PCODE = "MY17"
+
+BOUNDARIES_DIR = RAW_DIR / "boundaries"
+ADMIN2_GEOJSON = BOUNDARIES_DIR / "geojson" / "mys_admin2.geojson"
+
+WEATHER_RAW_DIR = RAW_DIR / "weather"
