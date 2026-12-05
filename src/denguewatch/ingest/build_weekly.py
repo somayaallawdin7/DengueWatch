@@ -3,7 +3,7 @@ from datetime import timedelta
 import pandas as pd
 
 from denguewatch.config import INTERIM_DIR, PROCESSED_DIR, SELANGOR_DISTRICTS
-from denguewatch.ingest.parse_report import epi_week_start, weeks_in_year
+from denguewatch.epiweek import epi_week_start, weeks_in_year
 
 REPORTS = INTERIM_DIR / "reports_table1.parquet"
 WEEKLY = PROCESSED_DIR / "weekly_cases.parquet"
