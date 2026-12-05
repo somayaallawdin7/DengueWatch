@@ -41,6 +41,10 @@ def epi_week_start(year, week):
     return week1_start + timedelta(weeks=week - 1)
 
 
+def weeks_in_year(year):
+    return (epi_week_start(year + 1, 1) - epi_week_start(year, 1)).days // 7
+
+
 def read_title(page_text):
     m = _TITLE.search(page_text)
     if not m:
@@ -94,12 +98,13 @@ def parse_report(pdf_path):
     header_idx, (prev, this, cum_last, cum_this) = read_header(table)
     report, warnings = decide_report_week(read_title(text), read_body_week(text), this, cum_this)
 
-    if cum_last != EpiWeek(report.year - 1, report.week):
+    expected_last = EpiWeek(report.year - 1, min(report.week, weeks_in_year(report.year - 1)))
+    if cum_last != expected_last:
         if cum_last.year == report.year - 1 and cum_this != report and cum_last.week == cum_this.week:
             warnings.append(f"table_cumulative_last_year says {cum_last.week}/{cum_last.year}")
         else:
             raise ReportParseError(
-                f"last-year column is {cum_last}, expected week {report.week}/{report.year - 1}")
+                f"last-year column is {cum_last}, expected {expected_last}")
 
     week_start = epi_week_start(report.year, report.week)
     week_end = week_start + timedelta(days=6)

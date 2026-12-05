@@ -6,7 +6,7 @@ from denguewatch.ingest.download import NotAPdfError, PermanentError, fetch_pdf
 
 
 class FakeResponse:
-    def __init__(self, status=200, content=b"%PDF-1.7 fake", content_type="application/pdf"):
+    def __init__(self, status=200, content=b"%PDF-1.7 fake\n%%EOF\n", content_type="application/pdf"):
         self.status_code = status
         self.content = content
         self.headers = {"content-type": content_type}
@@ -64,6 +64,12 @@ def test_html_page_is_rejected_without_retry():
     with pytest.raises(NotAPdfError):
         fetch_pdf(session, "u")
     assert session.calls == 1
+
+
+def test_truncated_pdf_is_rejected():
+    cut = FakeResponse(200, b"%PDF-1.5\n" + b"0" * 2000)
+    with pytest.raises(NotAPdfError, match="truncated"):
+        fetch_pdf(FakeSession([cut]), "u")
 
 
 ORIGINAL = "https://jknselangor.moh.gov.my/images/2023/denggi/ME10_23.pdf"

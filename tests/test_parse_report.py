@@ -9,6 +9,7 @@ from denguewatch.ingest.parse_report import (
     _to_int,
     decide_report_week,
     epi_week_start,
+    weeks_in_year,
     parse_report,
     read_body_week,
     read_title,
@@ -66,6 +67,11 @@ def test_epi_week_1_of_2026_starts_4_january():
 
 def test_2025_has_53_weeks():
     assert epi_week_start(2025, 53) == date(2025, 12, 28)
+
+
+def test_weeks_in_year():
+    assert weeks_in_year(2025) == 53
+    assert weeks_in_year(2024) == 52
 
 
 def test_epi_week_matches_report_dates():

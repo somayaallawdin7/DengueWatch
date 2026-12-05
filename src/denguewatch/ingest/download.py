@@ -35,6 +35,8 @@ def fetch_pdf(session, url):
             resp.raise_for_status()
             if not resp.content.startswith(b"%PDF"):
                 raise NotAPdfError(f"got {resp.headers.get('content-type')} instead of a PDF")
+            if b"%%EOF" not in resp.content[-1024:]:
+                raise NotAPdfError(f"truncated PDF ({len(resp.content):,} bytes, no %%EOF)")
             return resp.content
         except requests.RequestException as err:
             if attempt == MAX_ATTEMPTS:
