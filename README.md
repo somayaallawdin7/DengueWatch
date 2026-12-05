@@ -4,7 +4,7 @@
 
 Existing tools (iDengue, outbreak.my) show where dengue *has been*. DengueWatch forecasts where it *will be* 2–4 weeks ahead, per district, and ranks construction sites for health-team inspection.
 
-> 🚧 Work in progress. Current step: EDA and baseline model.
+> 🚧 Work in progress. Current step: first forecasting model (LightGBM).
 
 ## Project structure
 
@@ -43,6 +43,7 @@ Then score the baseline forecasts (validation period; results in `reports/result
 
 ```bash
 python -m denguewatch.models.evaluate_baselines
+python -m denguewatch.models.evaluate_lightgbm   # LightGBM vs. baselines, about 10 seconds
 ```
 
 ## Setup

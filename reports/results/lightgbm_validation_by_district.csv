@@ -1,0 +1,73 @@
+model,forecast_count,typical_percent_error,average_error_cases,improvement_over_latest_week_pct,weeks_ahead,district
+same_as_latest_week,48,18.1,26.1,0.0,2,Gombak
+average_of_last_4_weeks,48,18.8,26.6,-3.6,2,Gombak
+same_week_last_year,48,51.7,65.6,-149.9,2,Gombak
+lightgbm,48,19.6,27.0,-7.6,2,Gombak
+same_as_latest_week,48,19.4,48.8,0.0,2,Hulu Langat
+average_of_last_4_weeks,48,27.1,62.7,-35.4,2,Hulu Langat
+same_week_last_year,48,123.1,204.7,-352.9,2,Hulu Langat
+lightgbm,48,25.7,58.9,-29.3,2,Hulu Langat
+same_as_latest_week,48,33.0,7.3,0.0,2,Hulu Selangor
+average_of_last_4_weeks,48,26.8,6.3,16.9,2,Hulu Selangor
+same_week_last_year,48,66.1,14.5,-77.8,2,Hulu Selangor
+lightgbm,48,28.4,6.6,12.3,2,Hulu Selangor
+same_as_latest_week,48,16.6,21.7,0.0,2,Klang
+average_of_last_4_weeks,48,17.1,23.0,-2.6,2,Klang
+same_week_last_year,48,55.7,63.0,-187.8,2,Klang
+lightgbm,48,13.6,17.9,17.0,2,Klang
+same_as_latest_week,48,29.0,7.7,0.0,2,Kuala Langat
+average_of_last_4_weeks,48,29.2,7.8,-0.6,2,Kuala Langat
+same_week_last_year,48,50.3,12.9,-59.8,2,Kuala Langat
+lightgbm,48,27.8,7.6,3.7,2,Kuala Langat
+same_as_latest_week,48,32.9,7.9,0.0,2,Kuala Selangor
+average_of_last_4_weeks,48,25.0,6.3,21.7,2,Kuala Selangor
+same_week_last_year,48,36.5,7.3,-9.4,2,Kuala Selangor
+lightgbm,48,27.7,6.9,14.1,2,Kuala Selangor
+same_as_latest_week,48,14.7,48.5,0.0,2,Petaling
+average_of_last_4_weeks,48,15.6,52.4,-5.6,2,Petaling
+same_week_last_year,48,55.0,141.9,-219.5,2,Petaling
+lightgbm,48,14.0,45.5,4.4,2,Petaling
+same_as_latest_week,46,95.2,4.3,0.0,2,Sabak Bernam
+average_of_last_4_weeks,46,72.4,3.7,18.6,2,Sabak Bernam
+same_week_last_year,46,202.1,6.5,-65.3,2,Sabak Bernam
+lightgbm,46,76.7,3.9,14.9,2,Sabak Bernam
+same_as_latest_week,48,22.7,9.5,0.0,2,Sepang
+average_of_last_4_weeks,48,18.6,8.2,16.7,2,Sepang
+same_week_last_year,48,47.2,18.2,-89.1,2,Sepang
+lightgbm,48,19.1,8.3,14.6,2,Sepang
+same_as_latest_week,47,21.5,31.0,0.0,4,Gombak
+average_of_last_4_weeks,47,21.4,29.5,0.4,4,Gombak
+same_week_last_year,47,53.1,67.7,-118.6,4,Gombak
+lightgbm,47,23.1,31.5,-6.6,4,Gombak
+same_as_latest_week,47,30.2,70.9,0.0,4,Hulu Langat
+average_of_last_4_weeks,47,37.0,80.1,-19.4,4,Hulu Langat
+same_week_last_year,47,127.3,210.7,-211.4,4,Hulu Langat
+lightgbm,47,41.5,85.6,-31.7,4,Hulu Langat
+same_as_latest_week,47,35.0,8.3,0.0,4,Hulu Selangor
+average_of_last_4_weeks,47,34.1,8.2,2.3,4,Hulu Selangor
+same_week_last_year,47,62.4,14.2,-61.3,4,Hulu Selangor
+lightgbm,47,40.1,9.4,-12.3,4,Hulu Selangor
+same_as_latest_week,47,20.1,27.3,0.0,4,Klang
+average_of_last_4_weeks,47,19.9,28.2,1.1,4,Klang
+same_week_last_year,47,56.9,65.5,-146.0,4,Klang
+lightgbm,47,15.1,20.5,23.3,4,Klang
+same_as_latest_week,47,36.0,9.3,0.0,4,Kuala Langat
+average_of_last_4_weeks,47,29.1,7.8,16.9,4,Kuala Langat
+same_week_last_year,47,51.3,13.3,-34.8,4,Kuala Langat
+lightgbm,47,29.0,8.3,17.0,4,Kuala Langat
+same_as_latest_week,47,27.0,6.7,0.0,4,Kuala Selangor
+average_of_last_4_weeks,47,22.6,5.9,14.6,4,Kuala Selangor
+same_week_last_year,47,39.7,7.9,-40.0,4,Kuala Selangor
+lightgbm,47,25.5,6.6,5.1,4,Kuala Selangor
+same_as_latest_week,47,16.0,56.2,0.0,4,Petaling
+average_of_last_4_weeks,47,19.0,66.4,-17.5,4,Petaling
+same_week_last_year,47,58.2,151.5,-209.7,4,Petaling
+lightgbm,47,17.9,58.3,-10.9,4,Petaling
+same_as_latest_week,45,98.8,4.3,0.0,4,Sabak Bernam
+average_of_last_4_weeks,45,89.7,4.3,6.8,4,Sabak Bernam
+same_week_last_year,45,209.2,6.7,-64.3,4,Sabak Bernam
+lightgbm,45,96.5,4.6,1.7,4,Sabak Bernam
+same_as_latest_week,47,26.8,12.1,0.0,4,Sepang
+average_of_last_4_weeks,47,22.5,10.9,14.6,4,Sepang
+same_week_last_year,47,50.6,19.9,-72.7,4,Sepang
+lightgbm,47,21.1,10.0,19.3,4,Sepang
