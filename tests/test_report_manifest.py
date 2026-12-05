@@ -1,4 +1,4 @@
-from denguewatch.ingest.manifest import build_manifest, local_name_for, normalise_path
+from denguewatch.ingest.report_manifest import build_manifest, local_name_for, normalise_path
 
 
 def test_normalise_path_ignores_scheme_and_www():
@@ -18,7 +18,7 @@ def test_same_file_twice_in_archive_keeps_newest_capture():
     ]
     df = build_manifest([], wayback)
     assert len(df) == 1
-    assert df.loc[0, "wayback_ts"] == "20230104054031"
+    assert df.loc[0, "wayback_timestamp"] == "20230104054031"
 
 
 def test_site_wins_over_archive():

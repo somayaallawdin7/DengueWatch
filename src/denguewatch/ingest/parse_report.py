@@ -10,12 +10,18 @@ import pdfplumber
 from denguewatch.config import SELANGOR_DISTRICTS
 from denguewatch.epiweek import epi_week_start, weeks_in_year
 
-_TITLE = re.compile(r"Minggu\s*Epidemiologi\s*(\d{1,2})\s*/\s*(\d{4})", re.IGNORECASE)
-_BODY = re.compile(r"minggu\s*epidemiologi\s*\(\s*ME\s*\)\s*(\d{1,2})", re.IGNORECASE)
-_WEEK_LABEL = re.compile(r"ME\s*(\d{1,2})\s*/\s*(\d{4})", re.IGNORECASE)
+TITLE_PATTERN = re.compile(r"Minggu\s*Epidemiologi\s*(\d{1,2})\s*/\s*(\d{4})", re.IGNORECASE)
+FIRST_SENTENCE_PATTERN = re.compile(r"minggu\s*epidemiologi\s*\(\s*ME\s*\)\s*(\d{1,2})", re.IGNORECASE)
+WEEK_LABEL_PATTERN = re.compile(r"ME\s*(\d{1,2})\s*/\s*(\d{4})", re.IGNORECASE)
 
-_DISTRICT_NAMES = {d.upper(): d for d in SELANGOR_DISTRICTS}
-_STATE_ROW = "SELANGOR"
+DISTRICT_BY_UPPER_NAME = {name.upper(): name for name in SELANGOR_DISTRICTS}
+STATE_TOTAL_ROW = "SELANGOR"
+
+OUTPUT_COLUMNS = [
+    "report_year", "report_week", "week_start", "week_end", "district",
+    "cases_this_week", "previous_week_year", "previous_week", "cases_previous_week",
+    "cumulative_this_year", "cumulative_last_year", "warnings", "source_file",
+]
 
 
 class ReportParseError(Exception):
@@ -28,34 +34,34 @@ class EpiWeek:
     week: int
 
 
-def _to_int(cell):
+def parse_count(cell):
     text = (cell or "").replace(",", "").replace(" ", "").strip()
     if not text.lstrip("-").isdigit():
         raise ReportParseError(f"expected a number, got {cell!r}")
     return int(text)
 
 
-def read_title(page_text):
-    m = _TITLE.search(page_text)
-    if not m:
+def read_title_week(page_text):
+    match = TITLE_PATTERN.search(page_text)
+    if not match:
         raise ReportParseError("title 'Minggu Epidemiologi W/YYYY' not found on page 1")
-    return EpiWeek(int(m.group(2)), int(m.group(1)))
+    return EpiWeek(int(match.group(2)), int(match.group(1)))
 
 
-def read_body_week(page_text):
-    m = _BODY.search(page_text)
-    return int(m.group(1)) if m else None
+def read_first_sentence_week(page_text):
+    match = FIRST_SENTENCE_PATTERN.search(page_text)
+    return int(match.group(1)) if match else None
 
 
-def decide_report_week(title, body_week, header_this, header_cum):
-    votes = {"title": title, "table_this_week": header_this, "table_cumulative": header_cum}
-    if body_week is not None:
-        votes["first_sentence"] = EpiWeek(header_this.year, body_week)
+def decide_report_week(title_week, first_sentence_week, this_week_label, cumulative_label):
+    votes = {"title": title_week, "table_this_week": this_week_label, "table_cumulative": cumulative_label}
+    if first_sentence_week is not None:
+        votes["first_sentence"] = EpiWeek(this_week_label.year, first_sentence_week)
 
-    winner, count = Counter(votes.values()).most_common(1)[0]
-    if count < 3:
+    winner, vote_count = Counter(votes.values()).most_common(1)[0]
+    if vote_count < 3:
         raise ReportParseError(f"no majority for report week: {votes}")
-    warnings = [f"{where} says {w.week}/{w.year}" for where, w in votes.items() if w != winner]
+    warnings = [f"{place} says {week.week}/{week.year}" for place, week in votes.items() if week != winner]
     return winner, warnings
 
 
@@ -67,73 +73,75 @@ def find_district_table(tables):
 
 
 def read_header(table):
-    for i, row in enumerate(table):
+    for row_index, row in enumerate(table):
         if row and row[0] and "DAERAH" in row[0].upper():
-            labels = [_WEEK_LABEL.search(c or "") for c in row[1:]]
-            weeks = [EpiWeek(int(m.group(2)), int(m.group(1))) for m in labels if m]
-            if len(weeks) != 4:
+            matches = [WEEK_LABEL_PATTERN.search(cell or "") for cell in row[1:]]
+            labels = [EpiWeek(int(m.group(2)), int(m.group(1))) for m in matches if m]
+            if len(labels) != 4:
                 raise ReportParseError(f"expected 4 week labels in header, got {row}")
-            return i, weeks
+            return row_index, labels
     raise ReportParseError("header row not found")
+
+
+def expected_last_year_label(report_week):
+    last_year = report_week.year - 1
+    return EpiWeek(last_year, min(report_week.week, weeks_in_year(last_year)))
 
 
 def parse_report(pdf_path):
     pdf_path = Path(pdf_path)
     with pdfplumber.open(pdf_path) as pdf:
-        page = pdf.pages[0]
-        text = page.extract_text() or ""
-        tables = page.extract_tables()
+        first_page = pdf.pages[0]
+        page_text = first_page.extract_text() or ""
+        tables = first_page.extract_tables()
 
     table = find_district_table(tables)
-    header_idx, (prev, this, cum_last, cum_this) = read_header(table)
-    report, warnings = decide_report_week(read_title(text), read_body_week(text), this, cum_this)
+    header_index, (previous_label, this_label, cumulative_last_label, cumulative_this_label) = read_header(table)
+    report_week, warnings = decide_report_week(read_title_week(page_text), read_first_sentence_week(page_text),
+                                               this_label, cumulative_this_label)
 
-    expected_last = EpiWeek(report.year - 1, min(report.week, weeks_in_year(report.year - 1)))
-    if cum_last != expected_last:
-        if cum_last.year == report.year - 1 and cum_this != report and cum_last.week == cum_this.week:
-            warnings.append(f"table_cumulative_last_year says {cum_last.week}/{cum_last.year}")
-        else:
-            raise ReportParseError(
-                f"last-year column is {cum_last}, expected {expected_last}")
+    expected_last = expected_last_year_label(report_week)
+    if cumulative_last_label != expected_last:
+        same_typo = (cumulative_this_label != report_week
+                     and cumulative_last_label == EpiWeek(expected_last.year, cumulative_this_label.week))
+        if not same_typo:
+            raise ReportParseError(f"last-year column is {cumulative_last_label}, expected {expected_last}")
+        warnings.append(f"table_cumulative_last_year says {cumulative_last_label.week}/{cumulative_last_label.year}")
 
-    week_start = epi_week_start(report.year, report.week)
-    week_end = week_start + timedelta(days=6)
-
-    records, state_total = [], None
-    for row in table[header_idx + 1:]:
+    district_rows, state_totals = [], None
+    for row in table[header_index + 1:]:
         name = " ".join((row[0] or "").split()).upper()
         if not name:
             continue
-        values = dict(
-            cases_prev_week=_to_int(row[1]),
-            cases_this_week=_to_int(row[2]),
-            cum_last_year=_to_int(row[4]),
-            cum_this_year=_to_int(row[5]),
-        )
-        if name == _STATE_ROW:
-            state_total = values
-        elif name in _DISTRICT_NAMES:
-            records.append({"district": _DISTRICT_NAMES[name], **values})
+        counts = {
+            "cases_previous_week": parse_count(row[1]),
+            "cases_this_week": parse_count(row[2]),
+            "cumulative_last_year": parse_count(row[4]),
+            "cumulative_this_year": parse_count(row[5]),
+        }
+        if name == STATE_TOTAL_ROW:
+            state_totals = counts
+        elif name in DISTRICT_BY_UPPER_NAME:
+            district_rows.append({"district": DISTRICT_BY_UPPER_NAME[name], **counts})
         else:
             raise ReportParseError(f"unknown district name {name!r}")
 
-    df = pd.DataFrame(records)
-    if sorted(df["district"]) != sorted(SELANGOR_DISTRICTS):
-        raise ReportParseError(f"expected the 9 districts, got {list(df['district'])}")
-
-    if state_total is None:
+    report = pd.DataFrame(district_rows)
+    if sorted(report["district"]) != sorted(SELANGOR_DISTRICTS):
+        raise ReportParseError(f"expected the 9 districts, got {list(report['district'])}")
+    if state_totals is None:
         raise ReportParseError("SELANGOR total row not found")
-    for col, total in state_total.items():
-        if df[col].sum() != total:
-            raise ReportParseError(f"{col}: districts sum to {df[col].sum()}, state row says {total}")
+    for column, state_total in state_totals.items():
+        if report[column].sum() != state_total:
+            raise ReportParseError(f"{column}: districts sum to {report[column].sum()}, state row says {state_total}")
 
-    df.insert(0, "report_year", report.year)
-    df.insert(1, "report_week", report.week)
-    df.insert(2, "week_start", week_start)
-    df.insert(3, "week_end", week_end)
-    df["prev_year"], df["prev_week"] = prev.year, prev.week
-    df["warnings"] = "; ".join(warnings)
-    df["file"] = pdf_path.name
-    return df[["report_year", "report_week", "week_start", "week_end", "district",
-               "cases_this_week", "prev_year", "prev_week", "cases_prev_week",
-               "cum_this_year", "cum_last_year", "warnings", "file"]]
+    week_start = epi_week_start(report_week.year, report_week.week)
+    report["report_year"] = report_week.year
+    report["report_week"] = report_week.week
+    report["week_start"] = week_start
+    report["week_end"] = week_start + timedelta(days=6)
+    report["previous_week_year"] = previous_label.year
+    report["previous_week"] = previous_label.week
+    report["warnings"] = "; ".join(warnings)
+    report["source_file"] = pdf_path.name
+    return report[OUTPUT_COLUMNS]

@@ -8,6 +8,9 @@ INTERIM_DIR = DATA_DIR / "interim"
 PROCESSED_DIR = DATA_DIR / "processed"
 
 SELANGOR_PDF_DIR = RAW_DIR / "selangor_pdfs"
+BOUNDARIES_DIR = RAW_DIR / "boundaries"
+ADMIN2_GEOJSON = BOUNDARIES_DIR / "geojson" / "mys_admin2.geojson"
+WEATHER_RAW_DIR = RAW_DIR / "weather"
 
 SELANGOR_DISTRICTS = [
     "Petaling",
@@ -21,7 +24,8 @@ SELANGOR_DISTRICTS = [
     "Sabak Bernam",
 ]
 
-DISTRICT_PCODES = {
+SELANGOR_STATE_PCODE = "MY17"
+DISTRICT_BY_PCODE = {
     "MY1701": "Gombak",
     "MY1702": "Hulu Langat",
     "MY1703": "Hulu Selangor",
@@ -32,9 +36,3 @@ DISTRICT_PCODES = {
     "MY1708": "Sabak Bernam",
     "MY1709": "Sepang",
 }
-SELANGOR_PCODE = "MY17"
-
-BOUNDARIES_DIR = RAW_DIR / "boundaries"
-ADMIN2_GEOJSON = BOUNDARIES_DIR / "geojson" / "mys_admin2.geojson"
-
-WEATHER_RAW_DIR = RAW_DIR / "weather"
