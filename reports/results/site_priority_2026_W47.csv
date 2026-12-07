@@ -1,0 +1,416 @@
+rank,site_id,area_ha,bare_share_pct,cleared_half_year_ago_pct,water_probability_pct,peak_water_probability_pct,population_within_1km,district,latitude,longitude,epi_year,epi_week,forecast_cases,typical_weekly_cases,district_outlook_ratio,risk_score,reasons
+1,S0032,10.7,72.1,53.5,10.1,21.1,9801.0,Gombak,3.31808,101.54858,2026,47,146.0,97.2,1.5,88.5,"about 9,801 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+2,S0155,2.7,89.6,100.0,10.7,25.9,9072.7,Gombak,3.22119,101.51497,2026,47,146.0,97.2,1.5,88.1,"about 9,073 people live within 1 km; 90% of the site is still bare earth"
+3,S0010,39.2,76.9,33.8,7.3,18.1,8878.2,Gombak,3.23999,101.52541,2026,47,146.0,97.2,1.5,87.7,"about 8,878 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+4,S0060,6.5,52.8,42.9,7.8,12.7,11805.9,Gombak,3.27297,101.5191,2026,47,146.0,97.2,1.5,84.1,"about 11,806 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+5,S0007,45.5,84.7,50.1,12.2,30.1,11081.0,Petaling,3.13942,101.57475,2026,47,275.0,278.9,0.99,82.6,"about 11,081 people live within 1 km; 85% of the site is still bare earth"
+6,S0036,9.8,24.3,0.0,14.5,35.2,5381.0,Gombak,3.25795,101.56959,2026,47,146.0,97.2,1.5,81.3,"about 5,381 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+7,S0245,1.7,55.8,7.0,8.9,13.3,13144.9,Gombak,3.32396,101.51714,2026,47,146.0,97.2,1.5,80.9,"about 13,145 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+8,S0044,8.7,72.0,81.2,6.5,12.2,6629.2,Gombak,3.26817,101.51686,2026,47,146.0,97.2,1.5,80.8,"about 6,629 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+9,S0027,12.4,33.7,72.8,6.4,21.5,5197.7,Gombak,3.27737,101.53074,2026,47,146.0,97.2,1.5,80.2,"about 5,198 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+10,S0025,13.1,88.4,81.8,6.9,27.4,2659.3,Gombak,3.24648,101.51069,2026,47,146.0,97.2,1.5,79.5,88% of the site is still bare earth; Gombak is forecast at 1.5x its usual cases
+11,S0019,17.3,45.5,22.8,,,10512.9,Klang,3.14427,101.36613,2026,47,113.0,88.1,1.28,78.9,"about 10,513 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+12,S0029,11.4,57.7,28.3,13.4,31.4,9645.5,Petaling,3.09811,101.44084,2026,47,275.0,278.9,0.99,78.9,"about 9,646 people live within 1 km; 58% of the site is still bare earth"
+13,S0053,7.7,94.3,98.4,9.0,16.3,3318.4,Gombak,3.30623,101.5151,2026,47,146.0,97.2,1.5,78.1,94% of the site is still bare earth; Gombak is forecast at 1.5x its usual cases
+14,S0120,3.4,49.4,0.0,6.6,11.4,7418.0,Gombak,3.31068,101.5483,2026,47,146.0,97.2,1.5,76.7,"about 7,418 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+15,S0020,16.0,82.0,13.0,,,4341.5,Gombak,3.26731,101.55403,2026,47,146.0,97.2,1.5,76.7,"about 4,342 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+16,S0110,3.7,58.5,7.4,10.3,19.7,11674.0,Petaling,3.11334,101.45589,2026,47,275.0,278.9,0.99,76.6,"about 11,674 people live within 1 km; 58% of the site is still bare earth"
+17,S0329,1.3,3.0,0.0,11.9,22.2,10857.6,Gombak,3.26419,101.65801,2026,47,146.0,97.2,1.5,76.3,"about 10,858 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+18,S0074,5.2,9.9,62.6,10.9,23.0,5508.6,Klang,3.08358,101.46607,2026,47,113.0,88.1,1.28,75.1,"about 5,509 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+19,S0009,39.5,87.8,95.1,8.1,23.3,1257.3,Gombak,3.23188,101.51349,2026,47,146.0,97.2,1.5,73.9,88% of the site is still bare earth; Gombak is forecast at 1.5x its usual cases
+20,S0107,3.7,80.6,0.0,,,7576.9,Hulu Langat,2.87613,101.78689,2026,47,171.0,155.1,1.1,73.6,"about 7,577 people live within 1 km; 81% of the site is still bare earth"
+21,S0004,63.2,52.7,35.6,8.2,17.6,5420.4,Kuala Selangor,3.37019,101.4056,2026,47,18.0,17.2,1.05,73.3,"about 5,420 people live within 1 km; 53% of the site is still bare earth"
+22,S0121,3.4,80.0,9.4,13.4,23.7,5983.8,Petaling,3.13962,101.55847,2026,47,275.0,278.9,0.99,73.2,"about 5,984 people live within 1 km; 80% of the site is still bare earth"
+23,S0265,1.6,87.2,0.0,,,10229.9,Hulu Langat,2.94538,101.82761,2026,47,171.0,155.1,1.1,73.0,"about 10,230 people live within 1 km; 87% of the site is still bare earth"
+24,S0039,9.4,3.8,56.1,11.1,23.8,9403.3,Petaling,3.17418,101.52523,2026,47,275.0,278.9,0.99,72.6,"about 9,403 people live within 1 km; signs of standing water (24% water at most)"
+25,S0169,2.4,83.3,63.3,13.2,18.1,7008.3,Petaling,3.13513,101.56001,2026,47,275.0,278.9,0.99,72.5,"about 7,008 people live within 1 km; 83% of the site is still bare earth"
+26,S0387,1.1,3.7,81.5,11.1,15.3,10638.3,Gombak,3.26511,101.66114,2026,47,146.0,97.2,1.5,72.4,"about 10,638 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+27,S0200,2.1,3.8,20.8,8.0,10.7,17595.1,Klang,2.99911,101.4271,2026,47,113.0,88.1,1.28,72.3,"about 17,595 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+28,S0266,1.6,0.0,92.5,14.2,22.4,16082.1,Klang,3.02118,101.44586,2026,47,113.0,88.1,1.28,71.6,"about 16,082 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+29,S0137,3.1,0.0,10.1,11.7,20.1,10847.5,Klang,3.00998,101.39429,2026,47,113.0,88.1,1.28,71.4,"about 10,848 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+30,S0013,21.0,88.4,18.4,7.7,21.8,1418.0,Klang,3.11859,101.40149,2026,47,113.0,88.1,1.28,71.3,88% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+31,S0180,2.3,6.9,86.2,7.9,11.8,6735.2,Gombak,3.31402,101.50998,2026,47,146.0,97.2,1.5,71.2,"about 6,735 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+32,S0061,6.4,21.2,53.8,6.9,11.8,5614.1,Klang,3.05517,101.38616,2026,47,113.0,88.1,1.28,71.1,"about 5,614 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+33,S0149,2.8,0.0,0.0,7.5,10.3,20487.4,Gombak,3.31524,101.58445,2026,47,146.0,97.2,1.5,71.0,"about 20,487 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+34,S0219,1.9,81.2,100.0,13.0,20.3,2250.0,Gombak,3.30485,101.51152,2026,47,146.0,97.2,1.5,70.9,Gombak is forecast at 1.5x its usual cases; 81% of the site is still bare earth
+35,S0069,5.5,86.1,97.8,,,4690.8,Hulu Langat,2.89244,101.8533,2026,47,171.0,155.1,1.1,70.9,"about 4,691 people live within 1 km; 86% of the site is still bare earth"
+36,S0024,13.4,57.6,63.8,12.7,23.5,1875.9,Klang,3.15294,101.38311,2026,47,113.0,88.1,1.28,70.9,58% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+37,S0160,2.6,0.0,80.0,10.6,22.8,10054.4,Klang,3.12898,101.45351,2026,47,113.0,88.1,1.28,70.9,"about 10,054 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+38,S0093,4.2,0.0,0.0,25.5,44.3,20054.3,Petaling,3.11674,101.57558,2026,47,275.0,278.9,0.99,70.8,"about 20,054 people live within 1 km; signs of standing water (44% water at most)"
+39,S0347,1.2,34.5,0.0,7.6,11.7,7521.8,Gombak,3.30845,101.54705,2026,47,146.0,97.2,1.5,70.5,"about 7,522 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+40,S0022,13.8,27.2,55.8,11.5,21.7,5570.6,Petaling,3.14045,101.46684,2026,47,275.0,278.9,0.99,70.3,"about 5,571 people live within 1 km; 27% of the site is still bare earth"
+41,S0274,1.6,34.1,0.0,16.9,28.1,8745.8,Petaling,3.14117,101.55348,2026,47,275.0,278.9,0.99,70.3,"about 8,746 people live within 1 km; 34% of the site is still bare earth"
+42,S0148,2.8,14.1,97.2,16.5,28.7,2639.6,Gombak,3.31287,101.45393,2026,47,146.0,97.2,1.5,70.2,"Gombak is forecast at 1.5x its usual cases; about 2,640 people live within 1 km"
+43,S0269,1.6,17.9,100.0,7.4,10.7,17866.3,Hulu Langat,3.05927,101.80296,2026,47,171.0,155.1,1.1,69.7,"about 17,866 people live within 1 km; 18% of the site is still bare earth"
+44,S0309,1.4,0.0,0.0,6.6,11.7,22903.8,Gombak,3.22953,101.64882,2026,47,146.0,97.2,1.5,69.7,"about 22,904 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+45,S0098,4.1,8.7,0.0,7.2,17.2,4010.6,Klang,2.97108,101.43913,2026,47,113.0,88.1,1.28,69.2,"about 4,011 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+46,S0303,1.4,0.0,22.9,11.7,19.6,14088.1,Klang,3.02681,101.52468,2026,47,113.0,88.1,1.28,69.1,"about 14,088 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+47,S0258,1.6,0.0,95.0,10.5,15.2,15637.8,Klang,3.01463,101.53195,2026,47,113.0,88.1,1.28,68.9,"about 15,638 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+48,S0132,3.2,15.0,0.0,6.9,10.7,6521.6,Klang,2.96069,101.45317,2026,47,113.0,88.1,1.28,68.7,"about 6,522 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+49,S0205,2.0,0.0,100.0,5.9,9.2,25993.3,Gombak,3.26319,101.67366,2026,47,146.0,97.2,1.5,68.7,"about 25,993 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+50,S0233,1.8,0.0,93.2,11.6,15.9,12059.0,Klang,2.99993,101.485,2026,47,113.0,88.1,1.28,68.4,"about 12,059 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+51,S0122,3.4,8.2,0.0,8.5,12.7,13035.9,Petaling,2.98207,101.61918,2026,47,275.0,278.9,0.99,68.4,"about 13,036 people live within 1 km; 8% of the site is still bare earth"
+52,S0353,1.2,86.7,0.0,10.0,13.4,8796.0,Petaling,3.08911,101.46812,2026,47,275.0,278.9,0.99,68.0,"about 8,796 people live within 1 km; 87% of the site is still bare earth"
+53,S0150,2.7,0.0,7.2,13.9,16.6,8657.0,Klang,3.10358,101.37412,2026,47,113.0,88.1,1.28,68.0,"about 8,657 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+54,S0103,3.9,0.0,1.0,,,21361.4,Hulu Langat,3.0147,101.79058,2026,47,171.0,155.1,1.1,68.0,"about 21,361 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+55,S0167,2.5,0.0,4.8,6.2,9.7,14974.4,Gombak,3.24333,101.5591,2026,47,146.0,97.2,1.5,67.7,"about 14,974 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+56,S0164,2.5,1.6,0.0,,,10664.0,Hulu Langat,2.87935,101.78745,2026,47,171.0,155.1,1.1,67.7,"about 10,664 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+57,S0235,1.8,0.0,0.0,14.6,23.9,7713.7,Klang,2.9887,101.49827,2026,47,113.0,88.1,1.28,67.7,"about 7,714 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+58,S0195,2.2,0.0,3.7,9.4,15.3,16017.0,Hulu Langat,3.03576,101.74815,2026,47,171.0,155.1,1.1,67.7,"about 16,017 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+59,S0166,2.5,0.0,0.0,7.3,11.7,9703.0,Gombak,3.25543,101.51869,2026,47,146.0,97.2,1.5,67.4,"about 9,703 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+60,S0248,1.7,0.0,85.7,9.9,13.9,12358.4,Klang,2.98832,101.51591,2026,47,113.0,88.1,1.28,67.1,"about 12,358 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+61,S0159,2.6,0.0,7.7,7.7,13.0,16498.4,Hulu Langat,3.07107,101.78338,2026,47,171.0,155.1,1.1,67.1,"about 16,498 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+62,S0077,5.1,0.0,0.0,12.6,15.2,18598.2,Petaling,2.99401,101.62986,2026,47,275.0,278.9,0.99,66.9,"about 18,598 people live within 1 km; signs of standing water (15% water at most)"
+63,S0293,1.4,26.5,41.2,,,6487.6,Klang,3.09325,101.43656,2026,47,113.0,88.1,1.28,66.8,"about 6,488 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+64,S0163,2.6,0.0,42.2,9.6,14.7,8280.5,Klang,3.03627,101.5043,2026,47,113.0,88.1,1.28,66.6,"about 8,280 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+65,S0177,2.3,17.2,34.5,8.4,12.2,3537.1,Gombak,3.3011,101.43863,2026,47,146.0,97.2,1.5,66.6,"about 3,537 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+66,S0198,2.1,0.0,80.8,8.4,12.2,13068.2,Klang,2.98217,101.44102,2026,47,113.0,88.1,1.28,66.6,"about 13,068 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+67,S0084,4.7,0.0,0.0,6.8,16.3,8678.7,Hulu Langat,2.9271,101.79894,2026,47,171.0,155.1,1.1,66.4,"about 8,679 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+68,S0079,5.0,36.0,25.6,16.3,23.4,3900.0,Petaling,3.13857,101.56329,2026,47,275.0,278.9,0.99,66.4,"about 3,900 people live within 1 km; 36% of the site is still bare earth"
+69,S0399,1.1,0.0,0.0,,,19832.3,Gombak,3.2156,101.59295,2026,47,146.0,97.2,1.5,66.3,"about 19,832 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+70,S0045,8.6,83.3,54.4,,,3006.7,Hulu Langat,2.89081,101.84872,2026,47,171.0,155.1,1.1,66.2,"83% of the site is still bare earth; about 3,007 people live within 1 km"
+71,S0307,1.4,0.0,0.0,8.8,13.1,27708.9,Hulu Langat,3.11378,101.7548,2026,47,171.0,155.1,1.1,66.1,"about 27,709 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+72,S0030,11.2,74.4,34.9,6.8,12.2,1589.6,Klang,3.16732,101.4569,2026,47,113.0,88.1,1.28,65.7,74% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+73,S0326,1.3,0.0,0.0,,,13863.1,Gombak,3.21924,101.59491,2026,47,146.0,97.2,1.5,65.7,"about 13,863 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+74,S0052,7.8,10.7,3.6,8.6,17.6,4143.5,Kuala Selangor,3.24577,101.481,2026,47,18.0,17.2,1.05,65.6,"about 4,144 people live within 1 km; 11% of the site is still bare earth"
+75,S0175,2.3,0.0,0.0,,,8347.0,Gombak,3.22462,101.59522,2026,47,146.0,97.2,1.5,65.5,"about 8,347 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+76,S0244,1.7,0.0,16.7,5.8,9.0,17934.3,Gombak,3.26568,101.66944,2026,47,146.0,97.2,1.5,65.5,"about 17,934 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+77,S0321,1.3,24.2,100.0,9.9,13.7,10631.8,Petaling,3.11503,101.48113,2026,47,275.0,278.9,0.99,65.3,"about 10,632 people live within 1 km; 24% of the site is still bare earth"
+78,S0109,3.7,0.0,83.7,,,14031.4,Hulu Langat,3.00839,101.75203,2026,47,171.0,155.1,1.1,65.2,"about 14,031 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+79,S0311,1.4,0.0,97.1,8.0,13.4,19485.4,Hulu Langat,2.96543,101.77064,2026,47,171.0,155.1,1.1,65.1,"about 19,485 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+80,S0089,4.4,7.3,0.0,7.4,10.2,11163.2,Petaling,3.16525,101.5228,2026,47,275.0,278.9,0.99,65.0,"about 11,163 people live within 1 km; 7% of the site is still bare earth"
+81,S0096,4.1,50.5,70.9,7.1,10.8,2192.5,Gombak,3.30101,101.51294,2026,47,146.0,97.2,1.5,65.0,Gombak is forecast at 1.5x its usual cases; 50% of the site is still bare earth
+82,S0065,5.8,0.0,0.0,8.1,12.4,6473.6,Klang,3.01945,101.39733,2026,47,113.0,88.1,1.28,65.0,"about 6,474 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+83,S0364,1.2,89.7,17.2,,,3750.2,Klang,3.148,101.36457,2026,47,113.0,88.1,1.28,65.0,"about 3,750 people live within 1 km; 90% of the site is still bare earth"
+84,S0014,20.4,80.6,15.3,4.5,6.9,4461.0,Hulu Langat,2.93399,101.87815,2026,47,171.0,155.1,1.1,65.0,"about 4,461 people live within 1 km; 81% of the site is still bare earth"
+85,S0100,4.1,40.8,73.8,6.6,11.7,3942.2,Hulu Langat,2.9879,101.85779,2026,47,171.0,155.1,1.1,64.9,"about 3,942 people live within 1 km; 41% of the site is still bare earth"
+86,S0272,1.6,0.0,33.3,6.0,7.5,22048.8,Gombak,3.30348,101.59095,2026,47,146.0,97.2,1.5,64.8,"about 22,049 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+87,S0188,2.2,0.0,71.4,10.2,16.2,18722.1,Petaling,3.01987,101.61983,2026,47,275.0,278.9,0.99,64.8,"about 18,722 people live within 1 km; signs of standing water (16% water at most)"
+88,S0192,2.2,0.0,5.5,,,18090.9,Hulu Langat,3.02036,101.80181,2026,47,171.0,155.1,1.1,64.6,"about 18,091 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+89,S0063,6.3,0.0,15.3,8.9,12.1,17939.0,Petaling,3.02054,101.61689,2026,47,275.0,278.9,0.99,64.3,"about 17,939 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+90,S0197,2.2,25.9,0.0,9.3,17.7,1612.9,Gombak,3.26095,101.53918,2026,47,146.0,97.2,1.5,64.3,Gombak is forecast at 1.5x its usual cases; 26% of the site is still bare earth
+91,S0140,2.9,0.0,31.9,5.7,24.5,6002.3,Hulu Langat,2.97649,101.84227,2026,47,171.0,155.1,1.1,64.3,"about 6,002 people live within 1 km; signs of standing water (24% water at most)"
+92,S0135,3.1,0.0,83.3,15.8,24.9,7029.3,Kuala Selangor,3.20836,101.46628,2026,47,18.0,17.2,1.05,64.1,"about 7,029 people live within 1 km; signs of standing water (25% water at most)"
+93,S0075,5.2,40.5,13.0,,,2481.3,Klang,3.11258,101.38602,2026,47,113.0,88.1,1.28,63.9,"about 2,481 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+94,S0351,1.2,0.0,45.2,14.7,22.8,21338.1,Petaling,3.07214,101.48662,2026,47,275.0,278.9,0.99,63.8,"about 21,338 people live within 1 km; signs of standing water (23% water at most)"
+95,S0286,1.5,0.0,0.0,8.2,10.7,10031.1,Gombak,3.28984,101.47381,2026,47,146.0,97.2,1.5,63.3,"about 10,031 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+96,S0359,1.2,31.0,0.0,,,4913.1,Klang,3.11057,101.41604,2026,47,113.0,88.1,1.28,63.1,"about 4,913 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+97,S0108,3.7,0.0,0.0,9.0,13.1,14000.0,Petaling,3.1601,101.52161,2026,47,275.0,278.9,0.99,63.1,"about 14,000 people live within 1 km; signs of standing water (13% water at most)"
+98,S0050,8.1,69.0,14.3,7.9,13.6,1509.3,Hulu Langat,3.07728,101.80624,2026,47,171.0,155.1,1.1,63.0,"69% of the site is still bare earth; about 1,509 people live within 1 km"
+99,S0006,54.2,90.1,35.3,9.4,26.2,132.4,Klang,3.16624,101.36037,2026,47,113.0,88.1,1.28,63.0,90% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+100,S0305,1.4,0.0,0.0,13.8,23.5,13919.8,Petaling,3.04945,101.54869,2026,47,275.0,278.9,0.99,62.7,"about 13,920 people live within 1 km; signs of standing water (24% water at most)"
+101,S0097,4.1,50.5,0.0,13.2,20.8,841.9,Klang,3.15907,101.3954,2026,47,113.0,88.1,1.28,62.7,50% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+102,S0210,2.0,6.0,0.0,,,3349.5,Gombak,3.2607,101.57575,2026,47,146.0,97.2,1.5,62.5,"about 3,350 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+103,S0226,1.9,0.0,8.5,8.8,12.8,6940.0,Klang,3.01755,101.49858,2026,47,113.0,88.1,1.28,62.5,"about 6,940 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+104,S0378,1.1,50.0,0.0,6.7,9.7,5610.2,Klang,3.05803,101.38896,2026,47,113.0,88.1,1.28,62.5,"about 5,610 people live within 1 km; 50% of the site is still bare earth"
+105,S0214,2.0,0.0,74.0,,,8809.0,Klang,3.01442,101.39569,2026,47,113.0,88.1,1.28,62.5,"about 8,809 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+106,S0337,1.2,0.0,0.0,,,23509.3,Hulu Langat,3.00294,101.80291,2026,47,171.0,155.1,1.1,62.3,"about 23,509 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+107,S0285,1.5,0.0,0.0,5.9,14.6,19112.0,Petaling,3.05818,101.55987,2026,47,275.0,278.9,0.99,61.9,"about 19,112 people live within 1 km; signs of standing water (15% water at most)"
+108,S0222,1.9,0.0,4.3,11.9,21.9,4307.8,Klang,2.97588,101.3549,2026,47,113.0,88.1,1.28,61.7,"about 4,308 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+109,S0338,1.2,0.0,77.4,,,20837.8,Hulu Langat,3.01654,101.79359,2026,47,171.0,155.1,1.1,61.7,"about 20,838 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+110,S0005,57.3,82.6,35.7,6.1,20.1,3307.3,Hulu Selangor,3.35711,101.55019,2026,47,19.0,22.4,0.85,61.7,"83% of the site is still bare earth; about 3,307 people live within 1 km"
+111,S0194,2.2,0.0,67.3,9.6,15.0,4977.3,Klang,3.07784,101.45884,2026,47,113.0,88.1,1.28,61.6,"about 4,977 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+112,S0242,1.7,69.0,66.7,,,5167.3,Petaling,3.17931,101.52358,2026,47,275.0,278.9,0.99,61.6,"about 5,167 people live within 1 km; 69% of the site is still bare earth"
+113,S0301,1.4,0.0,88.2,9.1,14.2,18975.1,Petaling,2.99012,101.61435,2026,47,275.0,278.9,0.99,61.2,"about 18,975 people live within 1 km; signs of standing water (14% water at most)"
+114,S0411,1.0,0.0,0.0,12.3,16.5,25730.6,Petaling,3.15821,101.53826,2026,47,275.0,278.9,0.99,61.1,"about 25,731 people live within 1 km; signs of standing water (16% water at most)"
+115,S0116,3.6,3.3,0.0,4.1,5.3,9074.6,Hulu Langat,2.93731,101.86986,2026,47,171.0,155.1,1.1,61.0,"about 9,075 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+116,S0161,2.6,0.0,67.2,,,18068.0,Petaling,3.08387,101.54295,2026,47,275.0,278.9,0.99,61.0,"about 18,068 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+117,S0212,2.0,0.0,0.0,8.9,11.7,20087.9,Petaling,3.02361,101.72459,2026,47,275.0,278.9,0.99,61.0,"about 20,088 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+118,S0181,2.3,0.0,3.5,6.1,9.3,9523.0,Klang,2.96504,101.51277,2026,47,113.0,88.1,1.28,60.9,"about 9,523 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+119,S0401,1.1,0.0,14.8,,,21252.5,Hulu Langat,3.05654,101.79891,2026,47,171.0,155.1,1.1,60.9,"about 21,252 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+120,S0207,2.0,0.0,51.0,7.3,11.2,21391.2,Petaling,3.01076,101.57633,2026,47,275.0,278.9,0.99,60.8,"about 21,391 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+121,S0131,3.2,13.8,8.8,6.6,8.6,8900.4,Petaling,3.04956,101.61519,2026,47,275.0,278.9,0.99,60.5,"about 8,900 people live within 1 km; 14% of the site is still bare earth"
+122,S0059,7.1,5.0,62.6,18.4,24.7,2020.9,Kuala Selangor,3.26203,101.44039,2026,47,18.0,17.2,1.05,60.5,"about 2,021 people live within 1 km; signs of standing water (25% water at most)"
+123,S0117,3.5,51.7,74.7,9.1,12.0,2101.5,Hulu Langat,3.07342,101.81206,2026,47,171.0,155.1,1.1,60.4,"52% of the site is still bare earth; about 2,102 people live within 1 km"
+124,S0037,9.5,0.0,82.4,6.3,10.1,5361.1,Klang,2.98461,101.35465,2026,47,113.0,88.1,1.28,60.4,"about 5,361 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+125,S0367,1.2,0.0,13.8,14.0,20.6,13829.1,Petaling,3.04715,101.54856,2026,47,275.0,278.9,0.99,60.3,"about 13,829 people live within 1 km; signs of standing water (21% water at most)"
+126,S0028,12.0,50.7,0.0,6.3,12.3,4162.6,Sepang,2.82124,101.74008,2026,47,40.0,43.2,0.93,60.2,"about 4,163 people live within 1 km; 51% of the site is still bare earth"
+127,S0346,1.2,0.0,0.0,,,10390.6,Klang,3.08817,101.432,2026,47,113.0,88.1,1.28,60.2,"about 10,391 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+128,S0085,4.7,22.9,51.7,6.0,10.0,3528.4,Hulu Langat,2.98047,101.84629,2026,47,171.0,155.1,1.1,59.9,"about 3,528 people live within 1 km; 23% of the site is still bare earth"
+129,S0398,1.1,29.6,29.6,5.9,9.3,4066.4,Gombak,3.29747,101.52109,2026,47,146.0,97.2,1.5,59.8,"about 4,066 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+130,S0114,3.6,0.0,0.0,7.3,11.0,13669.7,Petaling,3.15129,101.50864,2026,47,275.0,278.9,0.99,59.7,"about 13,670 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+131,S0383,1.1,0.0,35.7,9.5,13.8,7122.1,Klang,2.96816,101.38746,2026,47,113.0,88.1,1.28,59.7,"about 7,122 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+132,S0375,1.2,79.3,0.0,12.5,18.0,3321.0,Petaling,3.14121,101.56855,2026,47,275.0,278.9,0.99,59.7,"about 3,321 people live within 1 km; 79% of the site is still bare earth"
+133,S0081,4.8,0.0,25.8,,,4496.1,Klang,3.14475,101.3584,2026,47,113.0,88.1,1.28,59.6,"about 4,496 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+134,S0056,7.5,58.0,0.0,5.9,11.2,1737.6,Hulu Langat,3.02608,101.86412,2026,47,171.0,155.1,1.1,59.6,"58% of the site is still bare earth; about 1,738 people live within 1 km"
+135,S0041,9.1,12.7,23.7,8.0,16.1,4323.5,Sepang,2.91137,101.63659,2026,47,40.0,43.2,0.93,59.5,"about 4,324 people live within 1 km; 13% of the site is still bare earth"
+136,S0330,1.3,0.0,0.0,5.0,7.0,13202.9,Gombak,3.27037,101.67227,2026,47,146.0,97.2,1.5,59.4,"about 13,203 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+137,S0035,9.8,58.1,47.6,5.9,10.7,1696.7,Hulu Langat,3.03197,101.86905,2026,47,171.0,155.1,1.1,59.3,"58% of the site is still bare earth; about 1,697 people live within 1 km"
+138,S0151,2.7,0.0,0.0,7.0,12.0,3647.8,Gombak,3.30767,101.45368,2026,47,146.0,97.2,1.5,59.2,"about 3,648 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+139,S0124,3.4,9.4,63.5,9.8,12.8,1113.5,Gombak,3.31505,101.45625,2026,47,146.0,97.2,1.5,59.1,Gombak is forecast at 1.5x its usual cases; 9% of the site is still bare earth
+140,S0267,1.6,0.0,92.5,9.6,13.9,4897.9,Klang,3.03323,101.5075,2026,47,113.0,88.1,1.28,59.1,"about 4,898 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+141,S0016,19.0,73.4,74.4,,,1557.4,Kuala Selangor,3.22413,101.44426,2026,47,18.0,17.2,1.05,59.0,"73% of the site is still bare earth; about 1,557 people live within 1 km"
+142,S0018,17.7,69.4,92.8,6.6,14.9,2518.1,Sepang,2.95002,101.63329,2026,47,40.0,43.2,0.93,58.9,"69% of the site is still bare earth; about 2,518 people live within 1 km"
+143,S0152,2.7,0.0,0.0,7.1,22.2,3870.1,Hulu Langat,2.96502,101.86018,2026,47,171.0,155.1,1.1,58.8,"about 3,870 people live within 1 km; signs of standing water (22% water at most)"
+144,S0391,1.1,0.0,18.5,,,15246.9,Hulu Langat,3.02996,101.79085,2026,47,171.0,155.1,1.1,58.8,"about 15,247 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+145,S0031,10.8,58.5,0.0,8.3,15.7,943.1,Kuala Selangor,3.2321,101.39597,2026,47,18.0,17.2,1.05,58.7,58% of the site is still bare earth; signs of standing water (16% water at most)
+146,S0086,4.6,50.9,50.9,,,1726.0,Hulu Langat,3.0383,101.87065,2026,47,171.0,155.1,1.1,58.5,"51% of the site is still bare earth; about 1,726 people live within 1 km"
+147,S0046,8.6,2.3,0.0,6.5,13.3,4240.9,Kuala Langat,2.8123,101.61669,2026,47,35.0,35.7,0.98,58.4,"about 4,241 people live within 1 km; 2% of the site is still bare earth"
+148,S0062,6.3,51.6,86.0,6.3,11.3,5939.6,Hulu Selangor,3.41266,101.60288,2026,47,19.0,22.4,0.85,58.3,"about 5,940 people live within 1 km; 52% of the site is still bare earth"
+149,S0156,2.6,1.5,1.5,7.0,9.2,7866.6,Petaling,3.17703,101.5174,2026,47,275.0,278.9,0.99,58.2,"about 7,867 people live within 1 km; 2% of the site is still bare earth"
+150,S0268,1.6,0.0,4.9,12.7,16.0,4104.1,Klang,3.07971,101.45991,2026,47,113.0,88.1,1.28,58.1,"about 4,104 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+151,S0232,1.8,0.0,76.1,5.7,7.0,7761.9,Gombak,3.26277,101.70097,2026,47,146.0,97.2,1.5,57.8,"about 7,762 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+152,S0369,1.2,0.0,0.0,12.0,12.8,15755.6,Petaling,3.08116,101.55329,2026,47,275.0,278.9,0.99,57.6,"about 15,756 people live within 1 km; signs of standing water (13% water at most)"
+153,S0064,6.1,16.9,0.0,5.4,10.1,2594.4,Hulu Langat,2.94149,101.8855,2026,47,171.0,155.1,1.1,57.6,"about 2,594 people live within 1 km; 17% of the site is still bare earth"
+154,S0033,10.2,78.6,0.0,,,435.1,Klang,3.15468,101.38894,2026,47,113.0,88.1,1.28,57.5,79% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+155,S0292,1.4,0.0,34.3,,,6300.7,Klang,3.12501,101.36013,2026,47,113.0,88.1,1.28,57.4,"about 6,301 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+156,S0111,3.7,56.4,48.9,8.1,13.8,1268.5,Kuala Selangor,3.42587,101.45511,2026,47,18.0,17.2,1.05,57.3,"56% of the site is still bare earth; about 1,268 people live within 1 km"
+157,S0101,4.0,0.0,9.9,8.5,23.5,1782.1,Klang,2.94216,101.35511,2026,47,113.0,88.1,1.28,57.3,Klang is forecast at 1.3x its usual cases; signs of standing water (24% water at most)
+158,S0012,22.3,29.5,0.0,7.0,12.0,3927.0,Sepang,2.8141,101.71651,2026,47,40.0,43.2,0.93,57.2,"about 3,927 people live within 1 km; 30% of the site is still bare earth"
+159,S0082,4.8,0.0,4.2,3.6,4.5,11713.9,Hulu Langat,3.11549,101.81151,2026,47,171.0,155.1,1.1,57.2,"about 11,714 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+160,S0324,1.3,0.0,100.0,6.0,9.9,6069.4,Gombak,3.31721,101.50777,2026,47,146.0,97.2,1.5,57.1,"about 6,069 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+161,S0249,1.7,0.0,69.0,6.2,8.7,7832.4,Klang,2.94345,101.30853,2026,47,113.0,88.1,1.28,56.9,"about 7,832 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+162,S0408,1.0,0.0,0.0,10.0,15.0,13359.3,Petaling,3.0408,101.50608,2026,47,275.0,278.9,0.99,56.7,"about 13,359 people live within 1 km; signs of standing water (15% water at most)"
+163,S0026,13.0,1.2,58.0,7.8,18.3,3549.3,Sepang,2.92574,101.62515,2026,47,40.0,43.2,0.93,56.4,"about 3,549 people live within 1 km; signs of standing water (18% water at most)"
+164,S0218,1.9,0.0,10.6,8.2,14.6,3368.8,Klang,2.93638,101.3665,2026,47,113.0,88.1,1.28,56.3,"about 3,369 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+165,S0397,1.1,0.0,0.0,7.6,12.5,15438.3,Petaling,3.16634,101.52821,2026,47,275.0,278.9,0.99,56.2,"about 15,438 people live within 1 km; signs of standing water (12% water at most)"
+166,S0178,2.3,0.0,93.1,,,7022.5,Kuala Selangor,3.23193,101.42986,2026,47,18.0,17.2,1.05,56.1,"about 7,022 people live within 1 km; Kuala Selangor is forecast at 1.1x its usual cases"
+167,S0302,1.4,0.0,0.0,18.2,31.3,1826.9,Gombak,3.31261,101.45566,2026,47,146.0,97.2,1.5,56.1,Gombak is forecast at 1.5x its usual cases; signs of standing water (31% water at most)
+168,S0083,4.8,42.1,0.0,9.5,14.8,3613.6,Hulu Selangor,3.39724,101.58113,2026,47,19.0,22.4,0.85,56.0,"about 3,614 people live within 1 km; 42% of the site is still bare earth"
+169,S0318,1.3,0.0,97.0,,,14938.9,Petaling,3.06896,101.52077,2026,47,275.0,278.9,0.99,55.9,"about 14,939 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+170,S0382,1.1,0.0,92.9,8.6,11.4,6379.8,Klang,3.10723,101.4147,2026,47,113.0,88.1,1.28,55.5,"about 6,380 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+171,S0287,1.5,31.6,100.0,7.6,10.8,2930.7,Hulu Langat,3.07603,101.81467,2026,47,171.0,155.1,1.1,55.3,"about 2,931 people live within 1 km; 32% of the site is still bare earth"
+172,S0238,1.7,0.0,0.0,6.4,8.3,20266.2,Petaling,2.9969,101.59422,2026,47,275.0,278.9,0.99,55.3,"about 20,266 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+173,S0254,1.6,22.5,20.0,,,6860.3,Sepang,2.85856,101.68481,2026,47,40.0,43.2,0.93,55.3,"about 6,860 people live within 1 km; 22% of the site is still bare earth"
+174,S0172,2.4,83.6,96.7,6.4,13.1,233.9,Klang,3.16002,101.37057,2026,47,113.0,88.1,1.28,55.0,84% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+175,S0130,3.3,89.3,38.1,,,563.3,Hulu Langat,2.99286,101.89157,2026,47,171.0,155.1,1.1,54.7,89% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+176,S0174,2.4,41.7,0.0,18.0,25.5,109.4,Klang,3.16477,101.36338,2026,47,113.0,88.1,1.28,54.6,Klang is forecast at 1.3x its usual cases; 42% of the site is still bare earth
+177,S0348,1.2,0.0,43.3,7.0,10.4,4516.2,Gombak,3.34293,101.53974,2026,47,146.0,97.2,1.5,54.5,"about 4,516 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+178,S0051,7.9,0.5,89.4,,,1084.2,Klang,3.15177,101.38904,2026,47,113.0,88.1,1.28,54.5,Klang is forecast at 1.3x its usual cases; 0% of the site is still bare earth
+179,S0308,1.4,0.0,0.0,8.7,9.9,5702.2,Klang,3.02203,101.39924,2026,47,113.0,88.1,1.28,54.5,"about 5,702 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+180,S0043,8.8,65.8,98.6,11.0,22.5,205.1,Kuala Selangor,3.27955,101.4255,2026,47,18.0,17.2,1.05,54.4,66% of the site is still bare earth; signs of standing water (22% water at most)
+181,S0371,1.2,0.0,96.7,7.7,9.8,18381.6,Petaling,2.99698,101.55714,2026,47,275.0,278.9,0.99,54.2,"about 18,382 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+182,S0339,1.2,0.0,0.0,6.3,8.1,13514.8,Hulu Langat,3.06799,101.79298,2026,47,171.0,155.1,1.1,54.1,"about 13,515 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+183,S0279,1.5,0.0,0.0,9.1,11.4,4155.2,Klang,2.9093,101.28935,2026,47,113.0,88.1,1.28,54.0,"about 4,155 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+184,S0054,7.5,61.4,7.4,,,553.0,Hulu Langat,3.05175,101.88304,2026,47,171.0,155.1,1.1,54.0,61% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+185,S0119,3.4,80.2,95.3,5.7,11.1,742.7,Hulu Langat,2.90479,101.89397,2026,47,171.0,155.1,1.1,54.0,80% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+186,S0225,1.9,36.2,0.0,5.6,11.2,4777.7,Sepang,2.80644,101.72603,2026,47,40.0,43.2,0.93,53.9,"about 4,778 people live within 1 km; 36% of the site is still bare earth"
+187,S0376,1.2,51.6,0.0,5.0,7.4,6159.2,Petaling,3.13789,101.5812,2026,47,275.0,278.9,0.99,53.9,"about 6,159 people live within 1 km; 52% of the site is still bare earth"
+188,S0080,4.8,13.3,0.0,6.6,8.7,3199.6,Kuala Selangor,3.22344,101.43432,2026,47,18.0,17.2,1.05,53.8,"about 3,200 people live within 1 km; 13% of the site is still bare earth"
+189,S0125,3.3,4.9,0.0,8.0,13.2,4048.0,Sepang,2.82924,101.69226,2026,47,40.0,43.2,0.93,53.7,"about 4,048 people live within 1 km; 5% of the site is still bare earth"
+190,S0105,3.8,67.4,0.0,5.7,9.0,3096.6,Kuala Langat,2.81273,101.66025,2026,47,35.0,35.7,0.98,53.6,"about 3,097 people live within 1 km; 67% of the site is still bare earth"
+191,S0283,1.5,86.5,0.0,5.8,9.0,980.9,Klang,3.11915,101.408,2026,47,113.0,88.1,1.28,53.4,86% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+192,S0319,1.3,0.0,0.0,7.7,10.5,4784.2,Klang,3.02133,101.50071,2026,47,113.0,88.1,1.28,53.2,"about 4,784 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+193,S0345,1.2,0.0,0.0,7.1,9.3,4630.1,Gombak,3.31197,101.50585,2026,47,146.0,97.2,1.5,53.2,"about 4,630 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+194,S0127,3.3,8.5,0.0,5.8,11.4,1554.1,Hulu Langat,2.91184,101.89266,2026,47,171.0,155.1,1.1,53.1,"about 1,554 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+195,S0179,2.3,53.4,0.0,,,516.7,Klang,3.15636,101.39209,2026,47,113.0,88.1,1.28,53.0,53% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+196,S0008,41.0,78.5,50.4,6.0,23.5,492.9,Sepang,2.85254,101.71624,2026,47,40.0,43.2,0.93,52.8,78% of the site is still bare earth; signs of standing water (24% water at most)
+197,S0042,8.9,0.0,40.8,5.2,12.8,4547.3,Kuala Langat,2.82728,101.59974,2026,47,35.0,35.7,0.98,52.8,"about 4,547 people live within 1 km; signs of standing water (13% water at most)"
+198,S0342,1.2,45.2,0.0,5.0,5.8,4147.3,Hulu Langat,2.95402,101.86473,2026,47,171.0,155.1,1.1,52.7,"about 4,147 people live within 1 km; 45% of the site is still bare earth"
+199,S0017,18.2,93.0,90.8,5.5,15.4,961.1,Hulu Selangor,3.40126,101.52453,2026,47,19.0,22.4,0.85,52.3,93% of the site is still bare earth; signs of standing water (15% water at most)
+200,S0058,7.4,68.3,44.6,4.7,4.7,1482.2,Hulu Langat,2.93486,101.88652,2026,47,171.0,155.1,1.1,52.3,68% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+201,S0366,1.2,0.0,51.6,,,4156.6,Klang,3.13262,101.33914,2026,47,113.0,88.1,1.28,52.3,"about 4,157 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+202,S0134,3.2,11.1,0.0,5.9,8.9,3048.2,Kuala Selangor,3.21579,101.43216,2026,47,18.0,17.2,1.05,52.2,"about 3,048 people live within 1 km; 11% of the site is still bare earth"
+203,S0072,5.3,34.3,70.1,8.4,18.2,937.4,Kuala Langat,2.8686,101.62692,2026,47,35.0,35.7,0.98,52.1,34% of the site is still bare earth; signs of standing water (18% water at most)
+204,S0247,1.7,57.1,0.0,10.3,15.9,1016.7,Petaling,3.16507,101.49587,2026,47,275.0,278.9,0.99,52.1,57% of the site is still bare earth; signs of standing water (16% water at most)
+205,S0281,1.5,0.0,0.0,8.1,11.9,6611.4,Petaling,3.18019,101.56463,2026,47,275.0,278.9,0.99,51.8,"about 6,611 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+206,S0201,2.1,82.7,0.0,,,1120.1,Petaling,3.16796,101.47673,2026,47,275.0,278.9,0.99,51.4,"83% of the site is still bare earth; about 1,120 people live within 1 km"
+207,S0143,2.9,0.0,16.2,,,3207.4,Hulu Langat,3.16361,101.8571,2026,47,171.0,155.1,1.1,51.2,"about 3,207 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+208,S0034,10.2,0.0,38.7,8.9,19.9,541.2,Klang,2.96746,101.36409,2026,47,113.0,88.1,1.28,51.1,Klang is forecast at 1.3x its usual cases; signs of standing water (20% water at most)
+209,S0343,1.2,45.2,0.0,,,1507.6,Hulu Langat,3.01255,101.82758,2026,47,171.0,155.1,1.1,50.8,45% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+210,S0373,1.2,9.7,35.5,9.6,12.4,5239.9,Sepang,2.94279,101.62878,2026,47,40.0,43.2,0.93,50.8,"about 5,240 people live within 1 km; 10% of the site is still bare earth"
+211,S0049,8.1,31.4,0.5,7.1,13.4,218.9,Hulu Langat,3.0452,101.85257,2026,47,171.0,155.1,1.1,50.7,31% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+212,S0390,1.1,0.0,10.7,,,3992.4,Klang,3.13668,101.33707,2026,47,113.0,88.1,1.28,50.6,"about 3,992 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+213,S0113,3.6,0.0,46.2,3.6,7.7,3514.7,Klang,3.1474,101.38464,2026,47,113.0,88.1,1.28,50.5,"about 3,515 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+214,S0291,1.4,0.0,37.1,9.3,11.3,13155.7,Sepang,3.00272,101.7291,2026,47,40.0,43.2,0.93,50.5,"about 13,156 people live within 1 km; signs of standing water (11% water at most)"
+215,S0377,1.1,0.0,0.0,5.5,6.9,5348.2,Gombak,3.26347,101.55077,2026,47,146.0,97.2,1.5,50.3,"about 5,348 people live within 1 km; Gombak is forecast at 1.5x its usual cases"
+216,S0190,2.2,83.9,0.0,6.7,10.7,3080.4,Hulu Selangor,3.39928,101.60139,2026,47,19.0,22.4,0.85,50.2,"84% of the site is still bare earth; about 3,080 people live within 1 km"
+217,S0389,1.1,0.0,0.0,,,3781.1,Klang,3.14269,101.33911,2026,47,113.0,88.1,1.28,50.1,"about 3,781 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+218,S0147,2.8,46.5,77.5,6.5,12.2,379.5,Hulu Langat,3.04558,101.85634,2026,47,171.0,155.1,1.1,50.0,46% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+219,S0001,152.6,49.9,16.5,7.5,20.7,266.5,Kuala Langat,2.78508,101.59685,2026,47,35.0,35.7,0.98,49.9,50% of the site is still bare earth; signs of standing water (21% water at most)
+220,S0388,1.1,0.0,0.0,,,3656.9,Klang,3.13223,101.35161,2026,47,113.0,88.1,1.28,49.8,"about 3,657 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+221,S0182,2.3,3.4,43.1,9.0,14.0,143.8,Gombak,3.30494,101.74871,2026,47,146.0,97.2,1.5,49.8,Gombak is forecast at 1.5x its usual cases; 3% of the site is still bare earth
+222,S0193,2.2,0.0,0.0,7.9,12.9,4659.7,Kuala Langat,2.93252,101.48012,2026,47,35.0,35.7,0.98,49.6,"about 4,660 people live within 1 km; signs of standing water (13% water at most)"
+223,S0404,1.0,0.0,0.0,11.1,14.4,2528.9,Klang,3.18467,101.40725,2026,47,113.0,88.1,1.28,49.4,"about 2,529 people live within 1 km; Klang is forecast at 1.3x its usual cases"
+224,S0183,2.3,0.0,0.0,6.5,9.8,4353.5,Kuala Selangor,3.35762,101.24838,2026,47,18.0,17.2,1.05,49.2,"about 4,354 people live within 1 km; Kuala Selangor is forecast at 1.1x its usual cases"
+225,S0102,4.0,64.0,22.0,6.3,12.2,105.3,Hulu Langat,3.04879,101.84179,2026,47,171.0,155.1,1.1,49.1,64% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+226,S0298,1.4,45.7,25.7,10.3,19.0,282.9,Hulu Langat,3.06358,101.82814,2026,47,171.0,155.1,1.1,48.8,46% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+227,S0123,3.4,0.0,0.0,5.2,8.8,1589.8,Gombak,3.28972,101.6195,2026,47,146.0,97.2,1.5,48.7,"Gombak is forecast at 1.5x its usual cases; about 1,590 people live within 1 km"
+228,S0095,4.1,53.8,18.3,5.1,9.6,426.6,Hulu Langat,2.90839,101.89411,2026,47,171.0,155.1,1.1,48.6,54% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+229,S0040,9.1,97.8,4.8,4.1,5.0,173.6,Klang,3.15787,101.38651,2026,47,113.0,88.1,1.28,48.6,98% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+230,S0002,82.9,72.8,88.9,8.4,33.7,260.4,Hulu Selangor,3.56364,101.56448,2026,47,19.0,22.4,0.85,48.3,73% of the site is still bare earth; signs of standing water (34% water at most)
+231,S0246,1.7,0.0,31.0,7.7,12.3,2519.4,Hulu Langat,3.07566,101.81241,2026,47,171.0,155.1,1.1,48.2,"about 2,519 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+232,S0087,4.6,33.9,71.3,12.7,19.2,87.0,Kuala Selangor,3.42869,101.40516,2026,47,18.0,17.2,1.05,48.2,34% of the site is still bare earth; signs of standing water (19% water at most)
+233,S0394,1.1,0.0,100.0,7.5,11.9,7737.2,Kuala Langat,2.80446,101.48573,2026,47,35.0,35.7,0.98,48.1,"about 7,737 people live within 1 km; signs of standing water (12% water at most)"
+234,S0259,1.6,0.0,0.0,7.6,11.9,6895.9,Sepang,2.8258,101.72532,2026,47,40.0,43.2,0.93,47.8,"about 6,896 people live within 1 km; signs of standing water (12% water at most)"
+235,S0336,1.2,61.3,9.7,,,636.6,Hulu Langat,3.04784,101.88171,2026,47,171.0,155.1,1.1,47.5,61% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+236,S0129,3.3,54.8,20.2,,,392.7,Kuala Selangor,3.19093,101.36204,2026,47,18.0,17.2,1.05,47.5,55% of the site is still bare earth; Kuala Selangor is forecast at 1.1x its usual cases
+237,S0003,66.3,42.9,25.5,8.5,23.6,36.5,Kuala Langat,2.74162,101.60788,2026,47,35.0,35.7,0.98,47.4,43% of the site is still bare earth; signs of standing water (24% water at most)
+238,S0406,1.0,0.0,0.0,,,6377.3,Petaling,3.12207,101.47884,2026,47,275.0,278.9,0.99,47.4,"about 6,377 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+239,S0047,8.5,29.6,62.0,7.0,19.4,308.9,Kuala Langat,2.8053,101.56351,2026,47,35.0,35.7,0.98,47.3,30% of the site is still bare earth; signs of standing water (19% water at most)
+240,S0189,2.2,0.0,14.3,8.6,11.4,6030.4,Sepang,2.80373,101.73081,2026,47,40.0,43.2,0.93,47.2,"about 6,030 people live within 1 km; signs of standing water (11% water at most)"
+241,S0157,2.6,0.0,35.4,8.7,13.5,4137.9,Sepang,2.79894,101.71973,2026,47,40.0,43.2,0.93,47.1,"about 4,138 people live within 1 km; signs of standing water (14% water at most)"
+242,S0362,1.2,86.2,0.0,,,134.9,Klang,3.16954,101.36872,2026,47,113.0,88.1,1.28,47.1,86% of the site is still bare earth; Klang is forecast at 1.3x its usual cases
+243,S0206,2.0,0.0,30.0,6.0,9.4,3176.8,Hulu Langat,2.96208,101.86016,2026,47,171.0,155.1,1.1,46.8,"about 3,177 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+244,S0099,4.1,31.4,56.9,7.1,17.0,727.5,Sepang,2.89541,101.63495,2026,47,40.0,43.2,0.93,46.7,31% of the site is still bare earth; signs of standing water (17% water at most)
+245,S0410,1.0,0.0,0.0,,,3778.6,Hulu Langat,3.16552,101.85194,2026,47,171.0,155.1,1.1,46.4,"about 3,779 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+246,S0021,14.2,14.4,53.0,7.5,19.7,289.6,Kuala Langat,2.81238,101.55932,2026,47,35.0,35.7,0.98,46.3,14% of the site is still bare earth; signs of standing water (20% water at most)
+247,S0104,3.9,69.1,0.0,6.7,11.3,906.3,Sepang,2.69706,101.7578,2026,47,40.0,43.2,0.93,46.2,69% of the site is still bare earth; about 906 people live within 1 km
+248,S0196,2.2,0.0,94.5,3.6,5.0,2271.2,Gombak,3.22757,101.50979,2026,47,146.0,97.2,1.5,45.8,"Gombak is forecast at 1.5x its usual cases; about 2,271 people live within 1 km"
+249,S0257,1.6,12.2,100.0,5.2,7.9,6260.7,Hulu Selangor,3.46638,101.66594,2026,47,19.0,22.4,0.85,45.8,"about 6,261 people live within 1 km; 12% of the site is still bare earth"
+250,S0078,5.1,4.7,0.0,7.7,11.2,2019.3,Sepang,2.84602,101.69575,2026,47,40.0,43.2,0.93,45.8,"about 2,019 people live within 1 km; 5% of the site is still bare earth"
+251,S0220,1.9,17.0,0.0,14.5,25.2,817.6,Sepang,2.90265,101.6256,2026,47,40.0,43.2,0.93,45.6,signs of standing water (25% water at most); 17% of the site is still bare earth
+252,S0070,5.5,36.5,0.0,8.0,10.8,784.2,Kuala Langat,2.80456,101.54441,2026,47,35.0,35.7,0.98,45.5,36% of the site is still bare earth; about 784 people live within 1 km
+253,S0011,33.9,58.0,0.0,7.8,17.5,135.3,Sepang,2.68798,101.70796,2026,47,40.0,43.2,0.93,45.5,58% of the site is still bare earth; signs of standing water (18% water at most)
+254,S0260,1.6,0.0,46.2,8.6,20.7,938.4,Hulu Langat,2.89547,101.84404,2026,47,171.0,155.1,1.1,45.4,signs of standing water (21% water at most); Hulu Langat is forecast at 1.1x its usual cases
+255,S0141,2.9,23.3,82.2,5.2,7.4,2467.0,Kuala Langat,2.90901,101.45312,2026,47,35.0,35.7,0.98,45.3,"about 2,467 people live within 1 km; 23% of the site is still bare earth"
+256,S0139,2.9,0.0,0.0,5.6,10.6,1743.6,Hulu Langat,2.91663,101.88742,2026,47,171.0,155.1,1.1,45.2,"about 1,744 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+257,S0236,1.8,26.7,60.0,7.1,8.0,2771.5,Kuala Langat,2.82413,101.6189,2026,47,35.0,35.7,0.98,45.2,"about 2,772 people live within 1 km; 27% of the site is still bare earth"
+258,S0341,1.2,35.5,0.0,4.5,5.9,1932.0,Hulu Langat,3.10712,101.85688,2026,47,171.0,155.1,1.1,45.0,"36% of the site is still bare earth; about 1,932 people live within 1 km"
+259,S0243,1.7,2.4,0.0,7.0,10.2,4448.7,Hulu Selangor,3.37037,101.52791,2026,47,19.0,22.4,0.85,44.9,"about 4,449 people live within 1 km; 2% of the site is still bare earth"
+260,S0284,1.5,0.0,26.3,6.6,9.2,8601.4,Sepang,2.96896,101.72985,2026,47,40.0,43.2,0.93,44.9,"about 8,601 people live within 1 km; 0% of the site is still bare earth"
+261,S0379,1.1,3.6,0.0,6.3,7.4,3591.5,Kuala Selangor,3.21947,101.43106,2026,47,18.0,17.2,1.05,44.8,"about 3,592 people live within 1 km; 4% of the site is still bare earth"
+262,S0217,1.9,0.0,72.9,4.2,8.1,11262.3,Hulu Selangor,3.40724,101.56632,2026,47,19.0,22.4,0.85,44.6,"about 11,262 people live within 1 km; 0% of the site is still bare earth"
+263,S0275,1.5,81.1,94.6,5.4,7.2,604.2,Hulu Langat,2.99364,101.84398,2026,47,171.0,155.1,1.1,44.6,81% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+264,S0106,3.7,25.8,28.0,6.5,12.6,910.9,Sepang,2.87108,101.64711,2026,47,40.0,43.2,0.93,44.5,26% of the site is still bare earth; about 911 people live within 1 km
+265,S0015,19.5,17.8,99.0,5.7,11.8,825.1,Sepang,2.84366,101.66284,2026,47,40.0,43.2,0.93,44.4,18% of the site is still bare earth; large site (20 ha)
+266,S0162,2.6,40.0,78.5,5.7,6.8,690.8,Hulu Langat,3.0605,101.82259,2026,47,171.0,155.1,1.1,44.3,40% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+267,S0350,1.2,0.0,13.3,7.1,9.8,6314.4,Kuala Langat,2.8803,101.50202,2026,47,35.0,35.7,0.98,44.1,"about 6,314 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+268,S0393,1.1,0.0,0.0,11.4,18.1,4106.9,Sepang,2.79544,101.71162,2026,47,40.0,43.2,0.93,43.5,"about 4,107 people live within 1 km; signs of standing water (18% water at most)"
+269,S0187,2.2,5.6,9.3,,,339.2,Hulu Langat,3.04278,101.85607,2026,47,171.0,155.1,1.1,43.3,Hulu Langat is forecast at 1.1x its usual cases; 6% of the site is still bare earth
+270,S0250,1.7,4.8,100.0,7.3,10.8,930.6,Kuala Selangor,3.17332,101.3313,2026,47,18.0,17.2,1.05,43.3,5% of the site is still bare earth; Kuala Selangor is forecast at 1.1x its usual cases
+271,S0055,7.5,83.5,89.4,7.9,12.1,401.1,Hulu Selangor,3.38673,101.50578,2026,47,19.0,22.4,0.85,43.3,84% of the site is still bare earth; large site (8 ha)
+272,S0234,1.8,0.0,32.6,6.8,9.2,7857.6,Hulu Selangor,3.40599,101.55189,2026,47,19.0,22.4,0.85,43.2,"about 7,858 people live within 1 km; 0% of the site is still bare earth"
+273,S0146,2.8,66.2,0.0,,,582.6,Sepang,2.73474,101.73849,2026,47,40.0,43.2,0.93,43.1,66% of the site is still bare earth; about 583 people live within 1 km
+274,S0199,2.1,0.0,67.9,4.0,9.4,1946.6,Hulu Langat,2.9214,101.89571,2026,47,171.0,155.1,1.1,43.1,"about 1,947 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+275,S0215,2.0,0.0,28.6,11.2,19.1,841.5,Kuala Selangor,3.26213,101.43738,2026,47,18.0,17.2,1.05,42.9,signs of standing water (19% water at most); Kuala Selangor is forecast at 1.1x its usual cases
+276,S0230,1.8,23.9,97.8,,,217.3,Hulu Langat,3.01083,101.84563,2026,47,171.0,155.1,1.1,42.9,24% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+277,S0118,3.5,16.9,52.8,6.3,8.8,361.1,Hulu Langat,3.04792,101.85627,2026,47,171.0,155.1,1.1,42.9,17% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+278,S0128,3.3,0.0,0.0,7.1,13.5,2387.5,Sepang,2.71745,101.72446,2026,47,40.0,43.2,0.93,42.7,"about 2,388 people live within 1 km; signs of standing water (14% water at most)"
+279,S0240,1.7,0.0,0.0,8.7,13.9,2426.8,Kuala Langat,2.81397,101.61176,2026,47,35.0,35.7,0.98,42.7,"about 2,427 people live within 1 km; signs of standing water (14% water at most)"
+280,S0221,1.9,0.0,81.2,6.9,8.7,1451.7,Klang,2.97278,101.35859,2026,47,113.0,88.1,1.28,42.7,"Klang is forecast at 1.3x its usual cases; about 1,452 people live within 1 km"
+281,S0395,1.1,7.1,100.0,6.9,11.2,2298.3,Kuala Langat,2.93889,101.54779,2026,47,35.0,35.7,0.98,42.1,"about 2,298 people live within 1 km; 7% of the site is still bare earth"
+282,S0185,2.2,1.9,79.6,9.2,18.1,462.0,Kuala Langat,2.80481,101.5588,2026,47,35.0,35.7,0.98,41.9,signs of standing water (18% water at most); 2% of the site is still bare earth
+283,S0405,1.0,0.0,50.0,9.0,12.1,5035.0,Sepang,2.95417,101.64356,2026,47,40.0,43.2,0.93,41.6,"about 5,035 people live within 1 km; signs of standing water (12% water at most)"
+284,S0138,3.1,0.0,53.2,5.5,8.6,3562.4,Kuala Langat,2.83588,101.53299,2026,47,35.0,35.7,0.98,41.6,"about 3,562 people live within 1 km; large site (3 ha)"
+285,S0333,1.2,0.0,25.8,7.4,11.2,1896.7,Hulu Langat,3.07595,101.81044,2026,47,171.0,155.1,1.1,41.4,"about 1,897 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+286,S0066,5.8,85.6,18.5,6.6,12.4,181.0,Hulu Selangor,3.55928,101.55606,2026,47,19.0,22.4,0.85,41.4,86% of the site is still bare earth; signs of standing water (12% water at most)
+287,S0208,2.0,0.0,60.8,5.0,6.3,4935.4,Kuala Langat,2.86736,101.48702,2026,47,35.0,35.7,0.98,41.2,"about 4,935 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+288,S0315,1.3,0.0,48.5,7.7,9.3,2298.2,Hulu Langat,3.07828,101.80921,2026,47,171.0,155.1,1.1,41.1,"about 2,298 people live within 1 km; Hulu Langat is forecast at 1.1x its usual cases"
+289,S0209,2.0,0.0,15.7,5.2,10.0,3268.1,Kuala Langat,2.88489,101.50797,2026,47,35.0,35.7,0.98,41.0,"about 3,268 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+290,S0270,1.6,0.0,34.1,4.4,6.3,10075.6,Hulu Selangor,3.33889,101.5739,2026,47,19.0,22.4,0.85,40.9,"about 10,076 people live within 1 km; 0% of the site is still bare earth"
+291,S0165,2.5,61.3,0.0,8.1,19.7,169.7,Hulu Selangor,3.36873,101.5469,2026,47,19.0,22.4,0.85,40.7,61% of the site is still bare earth; signs of standing water (20% water at most)
+292,S0363,1.2,10.0,100.0,,,143.3,Klang,3.16812,101.3691,2026,47,113.0,88.1,1.28,40.7,Klang is forecast at 1.3x its usual cases; 10% of the site is still bare earth
+293,S0068,5.7,0.0,40.1,8.7,15.8,297.2,Kuala Selangor,3.44373,101.41284,2026,47,18.0,17.2,1.05,40.7,signs of standing water (16% water at most); Kuala Selangor is forecast at 1.1x its usual cases
+294,S0355,1.2,0.0,0.0,7.9,10.3,1193.9,Klang,2.96884,101.43779,2026,47,113.0,88.1,1.28,40.7,"Klang is forecast at 1.3x its usual cases; about 1,194 people live within 1 km"
+295,S0203,2.1,0.0,69.8,,,1224.3,Kuala Selangor,3.2262,101.45283,2026,47,18.0,17.2,1.05,40.5,"about 1,224 people live within 1 km; Kuala Selangor is forecast at 1.1x its usual cases"
+296,S0299,1.4,16.7,0.0,8.2,11.9,527.5,Petaling,3.15364,101.49388,2026,47,275.0,278.9,0.99,40.4,17% of the site is still bare earth; Petaling is forecast at 1.0x its usual cases
+297,S0173,2.4,0.0,84.7,9.1,14.1,1276.5,Kuala Langat,2.87096,101.44616,2026,47,35.0,35.7,0.98,40.4,"about 1,276 people live within 1 km; signs of standing water (14% water at most)"
+298,S0335,1.2,0.0,6.9,5.8,11.7,1421.1,Hulu Langat,3.07212,101.82104,2026,47,171.0,155.1,1.1,40.4,"Hulu Langat is forecast at 1.1x its usual cases; about 1,421 people live within 1 km"
+299,S0144,2.9,1.4,68.5,7.5,10.3,416.5,Kuala Selangor,3.41109,101.37784,2026,47,18.0,17.2,1.05,40.3,1% of the site is still bare earth; Kuala Selangor is forecast at 1.1x its usual cases
+300,S0224,1.9,0.0,0.0,8.4,8.4,3124.9,Petaling,3.1845,101.51748,2026,47,275.0,278.9,0.99,40.2,"about 3,125 people live within 1 km; Petaling is forecast at 1.0x its usual cases"
+301,S0332,1.3,0.0,34.4,6.3,10.3,6107.0,Hulu Selangor,3.36284,101.56398,2026,47,19.0,22.4,0.85,40.1,"about 6,107 people live within 1 km; signs of standing water (10% water at most)"
+302,S0290,1.5,0.0,0.0,6.7,9.3,6251.9,Hulu Selangor,3.36208,101.59627,2026,47,19.0,22.4,0.85,39.9,"about 6,252 people live within 1 km; 0% of the site is still bare earth"
+303,S0112,3.7,0.0,82.8,4.8,7.7,2947.7,Kuala Langat,2.88879,101.50893,2026,47,35.0,35.7,0.98,39.2,"about 2,948 people live within 1 km; large site (4 ha)"
+304,S0038,9.5,0.0,0.0,6.9,13.1,738.8,Kuala Langat,2.80594,101.55328,2026,47,35.0,35.7,0.98,39.2,signs of standing water (13% water at most); large site (10 ha)
+305,S0184,2.2,16.4,70.9,5.8,8.7,2134.4,Hulu Selangor,3.41502,101.6542,2026,47,19.0,22.4,0.85,39.1,"about 2,134 people live within 1 km; 16% of the site is still bare earth"
+306,S0171,2.4,0.0,0.0,6.9,9.2,2678.0,Kuala Langat,2.9463,101.47908,2026,47,35.0,35.7,0.98,39.1,"about 2,678 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+307,S0145,2.8,100.0,98.6,5.6,6.3,918.9,Hulu Selangor,3.3986,101.5245,2026,47,19.0,22.4,0.85,38.6,100% of the site is still bare earth; about 919 people live within 1 km
+308,S0400,1.1,14.8,92.6,5.5,7.1,3387.8,Sepang,2.9179,101.72312,2026,47,40.0,43.2,0.93,38.6,"about 3,388 people live within 1 km; 15% of the site is still bare earth"
+309,S0271,1.6,0.0,20.5,6.0,7.7,6440.0,Hulu Selangor,3.42053,101.59432,2026,47,19.0,22.4,0.85,38.5,"about 6,440 people live within 1 km; 0% of the site is still bare earth"
+310,S0126,3.3,0.0,0.0,6.6,11.5,1907.2,Sepang,2.83586,101.74984,2026,47,40.0,43.2,0.93,38.4,"about 1,907 people live within 1 km; signs of standing water (12% water at most)"
+311,S0297,1.4,17.1,0.0,,,205.9,Kuala Selangor,3.17555,101.36687,2026,47,18.0,17.2,1.05,38.2,17% of the site is still bare earth; Kuala Selangor is forecast at 1.1x its usual cases
+312,S0092,4.3,15.0,4.7,,,620.5,Hulu Selangor,3.39159,101.63903,2026,47,19.0,22.4,0.85,38.0,15% of the site is still bare earth; about 620 people live within 1 km
+313,S0073,5.2,0.0,33.6,,,431.2,Kuala Selangor,3.17992,101.36599,2026,47,18.0,17.2,1.05,38.0,Kuala Selangor is forecast at 1.1x its usual cases; large site (5 ha)
+314,S0176,2.3,0.0,0.0,7.2,11.8,1291.8,Kuala Langat,2.94956,101.54289,2026,47,35.0,35.7,0.98,37.7,"about 1,292 people live within 1 km; signs of standing water (12% water at most)"
+315,S0396,1.1,0.0,48.1,7.0,9.9,5667.4,Hulu Selangor,3.34936,101.5553,2026,47,19.0,22.4,0.85,37.4,"about 5,667 people live within 1 km; 0% of the site is still bare earth"
+316,S0263,1.6,0.0,0.0,8.6,12.6,2005.6,Sepang,2.90211,101.64878,2026,47,40.0,43.2,0.93,37.0,"about 2,006 people live within 1 km; signs of standing water (13% water at most)"
+317,S0277,1.5,0.0,0.0,7.1,11.2,2763.9,Sepang,2.81807,101.71066,2026,47,40.0,43.2,0.93,36.9,"about 2,764 people live within 1 km; signs of standing water (11% water at most)"
+318,S0262,1.6,75.0,97.5,5.7,7.8,749.4,Sepang,2.74496,101.73061,2026,47,40.0,43.2,0.93,36.9,75% of the site is still bare earth; about 749 people live within 1 km
+319,S0368,1.2,0.0,0.0,,,843.1,Hulu Langat,3.15034,101.90955,2026,47,171.0,155.1,1.1,36.9,Hulu Langat is forecast at 1.1x its usual cases; about 843 people live within 1 km
+320,S0154,2.7,2.9,80.9,7.5,10.1,836.8,Sepang,2.89356,101.64262,2026,47,40.0,43.2,0.93,36.5,3% of the site is still bare earth; about 837 people live within 1 km
+321,S0191,2.2,0.0,44.6,,,554.5,Kuala Selangor,3.34189,101.27853,2026,47,18.0,17.2,1.05,36.5,Kuala Selangor is forecast at 1.1x its usual cases; about 554 people live within 1 km
+322,S0223,1.9,0.0,78.7,5.4,8.1,2701.4,Kuala Langat,2.81668,101.6197,2026,47,35.0,35.7,0.98,36.5,"about 2,701 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+323,S0252,1.7,31.0,0.0,7.9,10.3,587.5,Sepang,2.86388,101.6524,2026,47,40.0,43.2,0.93,36.5,31% of the site is still bare earth; about 588 people live within 1 km
+324,S0142,2.9,40.3,0.0,5.9,8.6,898.2,Hulu Selangor,3.49985,101.6112,2026,47,19.0,22.4,0.85,36.4,40% of the site is still bare earth; about 898 people live within 1 km
+325,S0057,7.4,16.7,99.5,6.2,10.9,423.8,Hulu Selangor,3.56764,101.55759,2026,47,19.0,22.4,0.85,36.2,17% of the site is still bare earth; large site (7 ha)
+326,S0186,2.2,74.5,38.2,5.1,7.3,463.6,Sepang,2.86103,101.72242,2026,47,40.0,43.2,0.93,36.0,74% of the site is still bare earth; about 464 people live within 1 km
+327,S0340,1.2,40.0,100.0,4.4,5.8,337.8,Hulu Langat,3.02875,101.85469,2026,47,171.0,155.1,1.1,35.9,40% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+328,S0076,5.1,35.7,0.0,5.8,8.4,363.2,Sepang,2.70094,101.73559,2026,47,40.0,43.2,0.93,35.8,36% of the site is still bare earth; large site (5 ha)
+329,S0296,1.4,0.0,100.0,6.3,9.5,2325.1,Kuala Langat,2.79734,101.66489,2026,47,35.0,35.7,0.98,35.5,"about 2,325 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+330,S0231,1.8,6.8,4.5,5.9,7.8,2056.9,Hulu Selangor,3.4395,101.63004,2026,47,19.0,22.4,0.85,35.5,"about 2,057 people live within 1 km; 7% of the site is still bare earth"
+331,S0374,1.2,0.0,74.2,3.1,5.7,6863.6,Hulu Selangor,3.3496,101.56389,2026,47,19.0,22.4,0.85,35.4,"about 6,864 people live within 1 km; 0% of the site is still bare earth"
+332,S0306,1.4,0.0,0.0,5.7,7.8,3129.5,Kuala Langat,2.85443,101.46383,2026,47,35.0,35.7,0.98,35.4,"about 3,130 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+333,S0094,4.2,0.0,100.0,5.1,7.2,2494.0,Sepang,2.82204,101.68198,2026,47,40.0,43.2,0.93,35.4,"about 2,494 people live within 1 km; large site (4 ha)"
+334,S0295,1.4,0.0,0.0,3.7,5.4,2305.0,Kuala Selangor,3.20122,101.31617,2026,47,18.0,17.2,1.05,35.3,"about 2,305 people live within 1 km; Kuala Selangor is forecast at 1.1x its usual cases"
+335,S0261,1.6,0.0,0.0,15.4,22.1,72.3,Kuala Selangor,3.44201,101.39401,2026,47,18.0,17.2,1.05,35.1,signs of standing water (22% water at most); Kuala Selangor is forecast at 1.1x its usual cases
+336,S0241,1.7,0.0,0.0,,,1185.1,Kuala Langat,2.82739,101.42538,2026,47,35.0,35.7,0.98,34.8,"about 1,185 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+337,S0372,1.2,0.0,0.0,,,50.1,Gombak,3.23411,101.6063,2026,47,146.0,97.2,1.5,34.8,Gombak is forecast at 1.5x its usual cases; 0% of the site is still bare earth
+338,S0360,1.2,24.1,0.0,5.7,9.1,279.4,Kuala Selangor,3.35485,101.40574,2026,47,18.0,17.2,1.05,34.7,24% of the site is still bare earth; Kuala Selangor is forecast at 1.1x its usual cases
+339,S0289,1.5,0.0,28.9,5.2,9.3,2039.3,Kuala Langat,2.89349,101.50738,2026,47,35.0,35.7,0.98,34.6,"about 2,039 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+340,S0202,2.1,0.0,66.0,9.5,15.5,66.6,Kuala Selangor,3.43322,101.38659,2026,47,18.0,17.2,1.05,34.4,signs of standing water (16% water at most); Kuala Selangor is forecast at 1.1x its usual cases
+341,S0227,1.8,13.0,0.0,8.7,14.7,226.5,Hulu Selangor,3.50808,101.47172,2026,47,19.0,22.4,0.85,33.7,13% of the site is still bare earth; signs of standing water (15% water at most)
+342,S0409,1.0,0.0,84.6,6.8,8.8,4745.7,Hulu Selangor,3.36273,101.58922,2026,47,19.0,22.4,0.85,33.7,"about 4,746 people live within 1 km; 0% of the site is still bare earth"
+343,S0158,2.6,4.5,0.0,5.5,6.8,971.8,Sepang,2.89837,101.74751,2026,47,40.0,43.2,0.93,33.6,4% of the site is still bare earth; about 972 people live within 1 km
+344,S0334,1.2,43.3,93.3,4.2,6.1,104.8,Hulu Langat,3.04913,101.83953,2026,47,171.0,155.1,1.1,33.5,43% of the site is still bare earth; Hulu Langat is forecast at 1.1x its usual cases
+345,S0352,1.2,0.0,93.3,6.7,9.9,1990.0,Kuala Langat,2.81573,101.47761,2026,47,35.0,35.7,0.98,33.3,"about 1,990 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+346,S0278,1.5,0.0,0.0,9.2,12.7,753.3,Kuala Langat,2.79718,101.59132,2026,47,35.0,35.7,0.98,33.1,signs of standing water (13% water at most); about 753 people live within 1 km
+347,S0385,1.1,0.0,0.0,5.5,8.5,2809.4,Kuala Langat,2.812,101.64788,2026,47,35.0,35.7,0.98,33.0,"about 2,809 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+348,S0091,4.3,36.7,0.0,5.9,7.0,76.2,Kuala Langat,2.87736,101.33417,2026,47,35.0,35.7,0.98,32.9,37% of the site is still bare earth; large site (4 ha)
+349,S0253,1.7,0.0,0.0,6.9,9.0,2854.7,Hulu Selangor,3.42547,101.64836,2026,47,19.0,22.4,0.85,32.5,"about 2,855 people live within 1 km; 0% of the site is still bare earth"
+350,S0088,4.4,0.0,99.1,6.1,9.4,599.4,Kuala Langat,2.86803,101.52065,2026,47,35.0,35.7,0.98,32.4,large site (4 ha); about 599 people live within 1 km
+351,S0168,2.4,0.0,0.0,6.9,10.6,1020.2,Sepang,2.87002,101.65058,2026,47,40.0,43.2,0.93,32.3,"about 1,020 people live within 1 km; signs of standing water (11% water at most)"
+352,S0067,5.8,0.0,0.0,7.2,10.1,452.9,Kuala Langat,2.8617,101.52702,2026,47,35.0,35.7,0.98,32.3,large site (6 ha); about 453 people live within 1 km
+353,S0344,1.2,0.0,66.7,4.8,8.3,3553.5,Sabak Bernam,3.68104,100.97172,2026,47,2.0,2.2,0.91,32.2,"about 3,554 people live within 1 km; 0% of the site is still bare earth"
+354,S0237,1.7,0.0,0.0,,,1739.1,Hulu Selangor,3.3918,101.63096,2026,47,19.0,22.4,0.85,32.2,"about 1,739 people live within 1 km; 0% of the site is still bare earth"
+355,S0402,1.1,0.0,0.0,12.8,22.8,362.1,Kuala Langat,2.87795,101.46481,2026,47,35.0,35.7,0.98,31.6,signs of standing water (23% water at most); Kuala Langat is forecast at 1.0x its usual cases
+356,S0229,1.8,0.0,4.4,8.6,12.9,46.2,Kuala Selangor,3.43968,101.44174,2026,47,18.0,17.2,1.05,31.6,Kuala Selangor is forecast at 1.1x its usual cases; signs of standing water (13% water at most)
+357,S0312,1.3,0.0,51.5,5.6,8.5,2325.4,Sepang,2.78541,101.71276,2026,47,40.0,43.2,0.93,30.9,"about 2,325 people live within 1 km; 0% of the site is still bare earth"
+358,S0310,1.4,0.0,5.9,9.1,11.9,556.7,Kuala Langat,2.87412,101.46207,2026,47,35.0,35.7,0.98,30.4,signs of standing water (12% water at most); about 557 people live within 1 km
+359,S0048,8.5,19.7,0.0,6.3,8.2,16.8,Sepang,2.76064,101.64206,2026,47,40.0,43.2,0.93,30.4,20% of the site is still bare earth; large site (8 ha)
+360,S0415,1.0,0.0,11.5,3.2,4.2,3116.4,Kuala Langat,2.9442,101.43608,2026,47,35.0,35.7,0.98,30.2,"about 3,116 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+361,S0403,1.0,0.0,7.7,6.8,8.1,2957.5,Sepang,2.95012,101.6435,2026,47,40.0,43.2,0.93,30.1,"about 2,958 people live within 1 km; 0% of the site is still bare earth"
+362,S0133,3.2,1.2,16.2,6.9,11.2,25.1,Sepang,2.74008,101.63001,2026,47,40.0,43.2,0.93,30.0,1% of the site is still bare earth; signs of standing water (11% water at most)
+363,S0314,1.3,0.0,53.1,7.3,9.5,639.4,Petaling,3.1865,101.45854,2026,47,275.0,278.9,0.99,29.7,Petaling is forecast at 1.0x its usual cases; about 639 people live within 1 km
+364,S0331,1.3,0.0,84.4,3.3,4.2,3902.5,Hulu Selangor,3.5648,101.6701,2026,47,19.0,22.4,0.85,29.6,"about 3,902 people live within 1 km; 0% of the site is still bare earth"
+365,S0381,1.1,0.0,100.0,5.5,7.1,2073.0,Kuala Langat,2.85565,101.64077,2026,47,35.0,35.7,0.98,29.2,"about 2,073 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+366,S0288,1.5,0.0,48.6,4.2,5.4,498.2,Hulu Langat,3.0464,101.85854,2026,47,171.0,155.1,1.1,29.1,Hulu Langat is forecast at 1.1x its usual cases; about 498 people live within 1 km
+367,S0211,2.0,0.0,37.3,4.7,6.4,464.5,Kuala Selangor,3.36137,101.40266,2026,47,18.0,17.2,1.05,28.9,Kuala Selangor is forecast at 1.1x its usual cases; about 464 people live within 1 km
+368,S0255,1.6,0.0,25.6,3.9,5.8,1432.3,Kuala Langat,2.79564,101.43215,2026,47,35.0,35.7,0.98,28.9,"about 1,432 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+369,S0358,1.2,0.0,0.0,4.1,7.8,1494.1,Kuala Langat,2.92634,101.42899,2026,47,35.0,35.7,0.98,28.6,"about 1,494 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+370,S0304,1.4,0.0,0.0,8.0,11.2,126.1,Kuala Selangor,3.44524,101.40799,2026,47,18.0,17.2,1.05,28.4,Kuala Selangor is forecast at 1.1x its usual cases; signs of standing water (11% water at most)
+371,S0323,1.3,0.0,12.1,7.5,9.2,1330.5,Sepang,2.84209,101.69889,2026,47,40.0,43.2,0.93,28.2,"about 1,330 people live within 1 km; 0% of the site is still bare earth"
+372,S0354,1.2,0.0,48.3,5.7,8.6,1206.2,Kuala Langat,2.87406,101.44761,2026,47,35.0,35.7,0.98,28.2,"about 1,206 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+373,S0365,1.2,0.0,83.3,,,143.9,Kuala Selangor,3.17694,101.36095,2026,47,18.0,17.2,1.05,28.1,Kuala Selangor is forecast at 1.1x its usual cases; 0% of the site is still bare earth
+374,S0386,1.1,0.0,75.0,6.2,10.8,1171.4,Sepang,2.88105,101.6516,2026,47,40.0,43.2,0.93,28.0,"about 1,171 people live within 1 km; signs of standing water (11% water at most)"
+375,S0349,1.2,0.0,0.0,5.8,8.6,1143.3,Kuala Langat,2.90227,101.50796,2026,47,35.0,35.7,0.98,27.9,"about 1,143 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+376,S0413,1.0,0.0,3.8,12.9,18.8,525.3,Sabak Bernam,3.72977,101.06047,2026,47,2.0,2.2,0.91,27.9,signs of standing water (19% water at most); about 525 people live within 1 km
+377,S0264,1.6,0.0,87.8,,,329.8,Kuala Langat,2.84032,101.41652,2026,47,35.0,35.7,0.98,27.9,Kuala Langat is forecast at 1.0x its usual cases; 0% of the site is still bare earth
+378,S0023,13.6,0.0,71.6,4.8,7.3,461.5,Sepang,2.83644,101.65677,2026,47,40.0,43.2,0.93,27.2,large site (14 ha); about 462 people live within 1 km
+379,S0380,1.1,0.0,0.0,7.6,8.8,1012.3,Kuala Langat,2.95056,101.4265,2026,47,35.0,35.7,0.98,26.9,"about 1,012 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+380,S0361,1.2,0.0,0.0,9.5,11.5,61.3,Kuala Selangor,3.43522,101.38797,2026,47,18.0,17.2,1.05,26.8,Kuala Selangor is forecast at 1.1x its usual cases; signs of standing water (12% water at most)
+381,S0316,1.3,0.0,0.0,6.8,9.2,65.8,Hulu Langat,3.04931,101.84754,2026,47,171.0,155.1,1.1,26.8,Hulu Langat is forecast at 1.1x its usual cases; 0% of the site is still bare earth
+382,S0357,1.2,0.0,10.3,9.0,13.2,199.1,Kuala Langat,2.92261,101.55258,2026,47,35.0,35.7,0.98,26.7,signs of standing water (13% water at most); Kuala Langat is forecast at 1.0x its usual cases
+383,S0356,1.2,0.0,0.0,6.3,7.6,1064.8,Kuala Langat,2.95293,101.42905,2026,47,35.0,35.7,0.98,26.4,"about 1,065 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases"
+384,S0115,3.6,0.0,0.0,4.1,5.7,1214.7,Hulu Selangor,3.58352,101.53609,2026,47,19.0,22.4,0.85,26.4,"about 1,215 people live within 1 km; large site (4 ha)"
+385,S0370,1.2,0.0,34.5,5.3,8.8,1755.8,Hulu Selangor,3.37697,101.59076,2026,47,19.0,22.4,0.85,26.1,"about 1,756 people live within 1 km; 0% of the site is still bare earth"
+386,S0170,2.4,0.0,98.3,5.7,6.6,520.7,Kuala Langat,2.82061,101.55401,2026,47,35.0,35.7,0.98,26.0,about 521 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases
+387,S0280,1.5,0.0,10.8,3.8,7.6,1315.0,Sabak Bernam,3.77549,101.00107,2026,47,2.0,2.2,0.91,25.7,"about 1,315 people live within 1 km; 0% of the site is still bare earth"
+388,S0317,1.3,0.0,9.1,3.8,5.1,2122.0,Hulu Selangor,3.42491,101.62041,2026,47,19.0,22.4,0.85,24.7,"about 2,122 people live within 1 km; 0% of the site is still bare earth"
+389,S0216,1.9,0.0,89.4,4.0,5.3,1349.2,Hulu Selangor,3.62343,101.56595,2026,47,19.0,22.4,0.85,24.3,"about 1,349 people live within 1 km; 0% of the site is still bare earth"
+390,S0282,1.5,10.5,0.0,7.1,8.6,4.2,Sepang,2.76147,101.64579,2026,47,40.0,43.2,0.93,24.0,10% of the site is still bare earth; Sepang is forecast at 0.9x its usual cases
+391,S0239,1.7,0.0,2.3,,,338.6,Hulu Selangor,3.39315,101.64032,2026,47,19.0,22.4,0.85,23.6,0% of the site is still bare earth; about 339 people live within 1 km
+392,S0414,1.0,0.0,50.0,9.6,13.5,290.7,Sabak Bernam,3.71106,101.03511,2026,47,2.0,2.2,0.91,23.1,signs of standing water (14% water at most); 0% of the site is still bare earth
+393,S0071,5.4,0.0,0.0,,,0.0,Hulu Selangor,3.71515,101.64017,2026,47,19.0,22.4,0.85,23.0,large site (5 ha); 0% of the site is still bare earth
+394,S0384,1.1,0.0,0.0,6.0,7.1,758.4,Kuala Langat,2.80516,101.54938,2026,47,35.0,35.7,0.98,22.9,about 758 people live within 1 km; Kuala Langat is forecast at 1.0x its usual cases
+395,S0320,1.3,0.0,59.4,5.3,7.8,76.5,Kuala Selangor,3.46534,101.45052,2026,47,18.0,17.2,1.05,22.8,Kuala Selangor is forecast at 1.1x its usual cases; 0% of the site is still bare earth
+396,S0090,4.3,0.0,0.0,,,0.0,Hulu Selangor,3.7171,101.64411,2026,47,19.0,22.4,0.85,22.5,large site (4 ha); 0% of the site is still bare earth
+397,S0256,1.6,0.0,0.0,4.9,6.5,975.9,Hulu Selangor,3.56456,101.53569,2026,47,19.0,22.4,0.85,22.1,about 976 people live within 1 km; 0% of the site is still bare earth
+398,S0412,1.0,0.0,0.0,5.8,7.2,977.2,Sepang,2.82313,101.75148,2026,47,40.0,43.2,0.93,21.8,about 977 people live within 1 km; 0% of the site is still bare earth
+399,S0136,3.1,0.0,0.0,,,0.0,Hulu Selangor,3.73229,101.59077,2026,47,19.0,22.4,0.85,21.4,large site (3 ha); 0% of the site is still bare earth
+400,S0251,1.7,0.0,92.9,3.3,5.9,883.8,Hulu Selangor,3.63268,101.58562,2026,47,19.0,22.4,0.85,21.3,about 884 people live within 1 km; 0% of the site is still bare earth
+401,S0273,1.6,0.0,5.0,7.3,9.4,404.7,Hulu Selangor,3.56427,101.55154,2026,47,19.0,22.4,0.85,21.2,about 405 people live within 1 km; 0% of the site is still bare earth
+402,S0153,2.7,0.0,0.0,,,0.0,Hulu Selangor,3.72036,101.6491,2026,47,19.0,22.4,0.85,21.0,large site (3 ha); 0% of the site is still bare earth
+403,S0213,2.0,0.0,0.0,4.6,8.1,41.3,Kuala Langat,2.79061,101.57855,2026,47,35.0,35.7,0.98,20.9,Kuala Langat is forecast at 1.0x its usual cases; 0% of the site is still bare earth
+404,S0328,1.3,0.0,0.0,6.9,8.7,152.4,Kuala Langat,2.80274,101.57237,2026,47,35.0,35.7,0.98,20.7,Kuala Langat is forecast at 1.0x its usual cases; 0% of the site is still bare earth
+405,S0276,1.5,0.0,83.8,5.1,9.7,305.2,Hulu Selangor,3.69367,101.48502,2026,47,19.0,22.4,0.85,19.9,0% of the site is still bare earth; signs of standing water (10% water at most)
+406,S0204,2.1,0.0,0.0,,,0.0,Hulu Selangor,3.74073,101.60398,2026,47,19.0,22.4,0.85,19.8,0% of the site is still bare earth; large site (2 ha)
+407,S0327,1.3,0.0,0.0,,,125.7,Hulu Selangor,3.42388,101.75367,2026,47,19.0,22.4,0.85,18.9,0% of the site is still bare earth; about 126 people live within 1 km
+408,S0228,1.8,0.0,0.0,4.8,5.7,35.3,Kuala Langat,2.79076,101.57683,2026,47,35.0,35.7,0.98,18.1,Kuala Langat is forecast at 1.0x its usual cases; 0% of the site is still bare earth
+409,S0392,1.1,0.0,0.0,3.6,4.6,314.4,Kuala Langat,2.87322,101.4347,2026,47,35.0,35.7,0.98,17.5,Kuala Langat is forecast at 1.0x its usual cases; 0% of the site is still bare earth
+410,S0300,1.4,0.0,0.0,,,0.0,Hulu Selangor,3.74348,101.60491,2026,47,19.0,22.4,0.85,17.4,0% of the site is still bare earth; large site (1 ha)
+411,S0313,1.3,0.0,0.0,,,1.4,Hulu Selangor,3.69607,101.59974,2026,47,19.0,22.4,0.85,17.3,0% of the site is still bare earth; large site (1 ha)
+412,S0294,1.4,0.0,0.0,5.4,7.2,207.1,Hulu Selangor,3.50854,101.47497,2026,47,19.0,22.4,0.85,15.1,0% of the site is still bare earth; about 207 people live within 1 km
+413,S0407,1.0,0.0,0.0,,,0.0,Hulu Selangor,3.71783,101.64661,2026,47,19.0,22.4,0.85,14.8,0% of the site is still bare earth; Hulu Selangor is forecast at 0.8x its usual cases
+414,S0322,1.3,0.0,87.5,3.9,5.5,177.5,Hulu Selangor,3.50968,101.46096,2026,47,19.0,22.4,0.85,13.0,0% of the site is still bare earth; about 178 people live within 1 km
+415,S0325,1.3,0.0,57.6,3.2,5.1,18.1,Hulu Selangor,3.53527,101.46532,2026,47,19.0,22.4,0.85,10.4,0% of the site is still bare earth; large site (1 ha)

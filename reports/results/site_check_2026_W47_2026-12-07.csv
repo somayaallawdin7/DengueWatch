@@ -1,0 +1,4 @@
+ranking,correlation_with_closeness,top_50_within_1km_pct,others_within_1km_pct,top_50_within_2km_pct,others_within_2km_pct
+risk_score,0.522,24.0,12.6,68.0,33.4
+population_only,0.688,48.0,9.3,80.0,31.8
+area_only,-0.035,10.0,14.5,32.0,38.4
