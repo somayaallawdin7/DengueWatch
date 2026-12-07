@@ -4,7 +4,7 @@
 
 Existing tools (iDengue, outbreak.my) show where dengue *has been*. DengueWatch forecasts where it *will be* 2–4 weeks ahead, per district, and ranks construction sites for health-team inspection.
 
-> 🚧 Work in progress. Current step: first forecasting model (LightGBM).
+> 🚧 Work in progress. Current step: construction-site risk ranking.
 
 ## Project structure
 
@@ -18,7 +18,8 @@ src/denguewatch/
   epiweek.py        epidemiological week calendar
   plot_style.py     shared chart style
   ingest/           download and parse dengue reports and weather
-  geo/              district boundaries (later: Sentinel-2, WorldPop)
+  geo/              district boundaries
+  sites/            construction sites from satellite data, ranking and checks
   features/         joining tables, feature engineering
   models/           baseline and forecasting models
 notebooks/          EDA and experiments
@@ -45,6 +46,15 @@ Then score the baseline forecasts (validation period; results in `reports/result
 ```bash
 python -m denguewatch.models.evaluate_baselines
 python -m denguewatch.models.evaluate_lightgbm   # LightGBM vs. baselines, about 10 seconds
+```
+
+Construction sites for one four-week period (Earth Engine), ranked for inspection, then compared with the outbreak localities listed on iDengue that day:
+
+```bash
+python -m denguewatch.sites.find_sites                    # latest period -> data/processed/construction_sites/
+python -m denguewatch.sites.rank_sites 2026 47            # -> reports/results/site_priority_2026_W47.csv
+python -m denguewatch.ingest.collect_idengue_outbreaks    # today's lists -> data/processed/idengue_outbreaks/ (about 15 minutes the first time)
+python -m denguewatch.sites.check_against_outbreaks 2026 47 2026-12-07
 ```
 
 ## Setup

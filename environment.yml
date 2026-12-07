@@ -7,6 +7,7 @@ dependencies:
   - numpy
   - pyarrow
   - requests
+  - beautifulsoup4
   - pdfplumber
   - geopandas
   - earthengine-api

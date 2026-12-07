@@ -47,22 +47,31 @@ def mean_probabilities(region, end):
     return mean.select(["bare", "built"]).addBands(vegetation)
 
 
-def cleared_land_areas(region, epi_year, epi_week):
+def land_change(region, epi_year, epi_week):
     end = window_end_date(epi_year, epi_week)
     now = mean_probabilities(region, end)
     year_before = mean_probabilities(region, end - timedelta(weeks=COMPARE_WITH_WEEKS_BEFORE))
 
-    was_vegetation = year_before.select("vegetation").gt(PROBABILITY_THRESHOLD)
-    is_bare = now.select("bare").gt(PROBABILITY_THRESHOLD)
-    is_cleared = now.select("bare").add(now.select("built")).gt(PROBABILITY_THRESHOLD)
     observed = now.select("bare").mask().And(year_before.select("vegetation").mask())
+    was_vegetation = observed.And(year_before.select("vegetation").gt(PROBABILITY_THRESHOLD))
+    is_cleared = now.select("bare").add(now.select("built")).gt(PROBABILITY_THRESHOLD)
+    is_bare = now.select("bare").gt(PROBABILITY_THRESHOLD)
+    return ee.Image.cat([
+        observed.rename("observed"),
+        was_vegetation.rename("was_vegetation"),
+        was_vegetation.And(is_cleared).rename("newly_cleared"),
+        was_vegetation.And(is_bare).rename("newly_bare"),
+    ]).unmask(0)
 
+
+def cleared_land_areas(region, epi_year, epi_week):
+    change = land_change(region, epi_year, epi_week)
     pixel_hectares = ee.Image.pixelArea().divide(SQUARE_METRES_PER_HECTARE)
     return ee.Image.cat([
-        pixel_hectares.updateMask(observed).rename("observed_ha"),
-        pixel_hectares.updateMask(observed.And(was_vegetation)).rename("vegetation_year_before_ha"),
-        pixel_hectares.updateMask(observed.And(was_vegetation).And(is_cleared)).rename("newly_cleared_ha"),
-        pixel_hectares.updateMask(observed.And(was_vegetation).And(is_bare)).rename("newly_bare_ha"),
+        pixel_hectares.updateMask(change.select("observed")).rename("observed_ha"),
+        pixel_hectares.updateMask(change.select("was_vegetation")).rename("vegetation_year_before_ha"),
+        pixel_hectares.updateMask(change.select("newly_cleared")).rename("newly_cleared_ha"),
+        pixel_hectares.updateMask(change.select("newly_bare")).rename("newly_bare_ha"),
     ])
 
 
