@@ -9,6 +9,7 @@ dependencies:
   - requests
   - pdfplumber
   - geopandas
+  - earthengine-api
   - scikit-learn
   - lightgbm
   - matplotlib

@@ -37,6 +37,7 @@ python -m denguewatch.ingest.parse_all_reports    # -> data/interim/report_distr
 python -m denguewatch.ingest.build_weekly_cases   # -> data/processed/weekly_cases.parquet
 python -m denguewatch.geo.boundaries              # -> district polygons and weather points
 python -m denguewatch.ingest.build_weekly_weather # -> data/processed/weekly_weather.parquet
+python -m denguewatch.ingest.build_cleared_land   # -> data/processed/cleared_land_by_district.parquet (Earth Engine, about 40 minutes)
 ```
 
 Then score the baseline forecasts (validation period; results in `reports/results/`):
