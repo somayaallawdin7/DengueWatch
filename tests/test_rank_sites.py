@@ -12,7 +12,7 @@ def sites(**overrides):
         "bare_share_pct": [10.0, 90.0, 0.0],
         "peak_water_probability_pct": [5.0, 30.0, 1.0],
         "population_within_1km": [500.0, 9000.0, 20.0],
-        "district_outlook_ratio": [1.0, 1.4, 0.8],
+        "forecast_vs_usual": [1.0, 1.4, 0.8],
     })
     return table.assign(**overrides)
 

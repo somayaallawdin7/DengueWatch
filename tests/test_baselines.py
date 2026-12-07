@@ -17,8 +17,8 @@ def weekly_series(cases, first_week=(2025, 1), district="Petaling"):
     weeks = epi_weeks_between(first_week, (2030, 1))[:len(cases)]
     return pd.DataFrame({
         "district": district,
-        "epi_year": [year for year, _ in weeks],
-        "epi_week": [week for _, week in weeks],
+        "epi_year": [year for year, week in weeks],
+        "epi_week": [week for year, week in weeks],
         "cases": pd.array(cases, dtype="Int64"),
     })
 

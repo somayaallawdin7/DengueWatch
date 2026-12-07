@@ -38,13 +38,13 @@ def default_end_date(today=None):
     return latest_available - timedelta(days=(latest_available.weekday() - 5) % 7)
 
 
-def request_params(lat, lon, start, end):
+def request_params(latitude, longitude, start, end):
     return {
-        "latitude": lat,
-        "longitude": lon,
+        "latitude": latitude,
+        "longitude": longitude,
         "start_date": start.isoformat(),
         "end_date": end.isoformat(),
-        "daily": ",".join(sorted({variable for variable, _ in WEATHER_VARIABLES.values()})),
+        "daily": ",".join(sorted({variable for variable, model in WEATHER_VARIABLES.values()})),
         "models": "era5_land,era5",
         "timezone": "Asia/Kuala_Lumpur",
     }
@@ -58,10 +58,10 @@ def parse_daily_response(payload):
     return weather
 
 
-def fetch_point(session, lat, lon, start, end):
+def fetch_point(session, latitude, longitude, start, end):
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            response = session.get(ARCHIVE_API_URL, params=request_params(lat, lon, start, end),
+            response = session.get(ARCHIVE_API_URL, params=request_params(latitude, longitude, start, end),
                                    headers=HEADERS, timeout=120)
             if response.status_code == 429:
                 raise requests.HTTPError(f"429 quota exceeded: {response.text[:150]}")
@@ -75,8 +75,8 @@ def fetch_point(session, lat, lon, start, end):
             time.sleep(wait_seconds)
 
 
-def point_csv_path(lat, lon, start, end):
-    return WEATHER_RAW_DIR / f"point_{lat:.2f}_{lon:.2f}_{start}_{end}.csv"
+def point_csv_path(latitude, longitude, start, end):
+    return WEATHER_RAW_DIR / f"point_{latitude:.2f}_{longitude:.2f}_{start}_{end}.csv"
 
 
 def download_points(points, start, end):
@@ -84,16 +84,16 @@ def download_points(points, start, end):
     point_tables = []
     with requests.Session() as session:
         for position, point in enumerate(points.itertuples(), 1):
-            csv_path = point_csv_path(point.lat, point.lon, start, end)
+            csv_path = point_csv_path(point.latitude, point.longitude, start, end)
             if csv_path.exists():
                 status = "cached"
             else:
-                fetch_point(session, point.lat, point.lon, start, end).to_csv(csv_path, index=False)
+                fetch_point(session, point.latitude, point.longitude, start, end).to_csv(csv_path, index=False)
                 status = "downloaded"
                 time.sleep(PAUSE_BETWEEN_REQUESTS_SECONDS)
-            print(f"[{position:2d}/{len(points)}] {status:10s} {point.district:15s} {point.lat}, {point.lon}")
+            print(f"[{position:2d}/{len(points)}] {status:10s} {point.district:15s} {point.latitude}, {point.longitude}")
             daily = pd.read_csv(csv_path, parse_dates=["date"])
-            point_tables.append(daily.assign(district=point.district, lat=point.lat, lon=point.lon))
+            point_tables.append(daily.assign(district=point.district, latitude=point.latitude, longitude=point.longitude))
     return pd.concat(point_tables, ignore_index=True)
 
 
@@ -107,7 +107,7 @@ def to_epi_weeks(daily):
     daily["epi_year"], daily["epi_week"] = zip(*epi_weeks)
 
     weekly = daily.groupby(["district", "epi_year", "epi_week"], as_index=False).agg(
-        **{column: (column, how) for column, how in WEEKLY_AGGREGATION.items()},
+        **{column: (column, method) for column, method in WEEKLY_AGGREGATION.items()},
         days=("date", "count"),
     )
     weekly = weekly[weekly["days"] == 7].drop(columns="days")

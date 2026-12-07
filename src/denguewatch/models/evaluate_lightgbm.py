@@ -56,9 +56,9 @@ def main():
         table = (per_district[per_district["weeks_ahead"] == weeks_ahead]
                  .pivot(index="district", columns="model", values="typical_percent_error")[MODELS])
         print(f"\nTypical percent error per district, {weeks_ahead} weeks ahead\n{table.to_string()}")
-        top = importance[importance["weeks_ahead"] == weeks_ahead].head(8)
+        top_features = importance[importance["weeks_ahead"] == weeks_ahead].head(8)
         print(f"\nMost useful features, {weeks_ahead} weeks ahead")
-        print(top[["feature", "share_of_gain_pct"]].to_string(index=False))
+        print(top_features[["feature", "share_of_gain_pct"]].to_string(index=False))
 
 
 if __name__ == "__main__":

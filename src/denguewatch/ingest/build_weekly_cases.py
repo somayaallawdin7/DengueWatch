@@ -9,7 +9,7 @@ REPORTS_PARQUET = INTERIM_DIR / "report_district_counts.parquet"
 WEEKLY_CASES_PARQUET = PROCESSED_DIR / "weekly_cases.parquet"
 MISSING_WEEK_TOTALS_CSV = PROCESSED_DIR / "missing_week_totals.csv"
 
-COUNT_SOURCE_PRIORITY = ["direct", "previous_week", "cumulative_diff"]
+COUNT_SOURCE_PRIORITY = ["direct", "previous_week", "cumulative_difference"]
 WEEK_KEY = ["district", "epi_year", "epi_week"]
 COUNT_COLUMNS = ["cases_this_week", "cases_previous_week", "cumulative_this_year", "cumulative_last_year"]
 
@@ -43,13 +43,13 @@ def previous_week_counts(reports):
 
 def last_year_cumulatives(reports):
     last_year = reports["report_year"] - 1
-    week = [min(w, weeks_in_year(year)) for year, w in zip(last_year, reports["report_week"])]
+    week = [min(report_week, weeks_in_year(year)) for year, report_week in zip(last_year, reports["report_week"])]
     cumulatives = pd.DataFrame({"district": reports["district"], "epi_year": last_year,
                                 "epi_week": week, "cumulative": reports["cumulative_last_year"]})
     return cumulatives.drop_duplicates(subset=WEEK_KEY).reset_index(drop=True)
 
 
-def cumulative_diff_counts(reports):
+def cumulative_difference_counts(reports):
     cumulatives = last_year_cumulatives(reports)
     week_before = (cumulatives.assign(epi_week=cumulatives["epi_week"] + 1)
                    .rename(columns={"cumulative": "cumulative_week_before"}))
@@ -58,7 +58,7 @@ def cumulative_diff_counts(reports):
     counts = counts.dropna(subset=["cumulative_week_before"])
     counts["cases"] = (counts["cumulative"] - counts["cumulative_week_before"]).astype(int)
     counts = counts[counts["cases"] >= 0]
-    return counts[WEEK_KEY + ["cases"]].assign(count_source="cumulative_diff")
+    return counts[WEEK_KEY + ["cases"]].assign(count_source="cumulative_difference")
 
 
 def pick_best_source(candidates):
@@ -86,20 +86,20 @@ def all_district_weeks(first, last):
 def build_weekly_cases(reports, first_week=(2021, 1)):
     reports = drop_duplicate_reports(reports)
     candidates = pd.concat([direct_counts(reports), previous_week_counts(reports),
-                            cumulative_diff_counts(reports)], ignore_index=True)
+                            cumulative_difference_counts(reports)], ignore_index=True)
     last_week = max(zip(reports["report_year"], reports["report_week"]))
 
     weekly = all_district_weeks(first_week, last_week).merge(pick_best_source(candidates),
                                                              on=WEEK_KEY, how="left")
     weekly["cases"] = weekly["cases"].astype("Int64")
-    weekly["week_start"] = [epi_week_start(y, w) for y, w in zip(weekly["epi_year"], weekly["epi_week"])]
+    weekly["week_start"] = [epi_week_start(year, week) for year, week in zip(weekly["epi_year"], weekly["epi_week"])]
     weekly["week_end"] = [start + timedelta(days=6) for start in weekly["week_start"]]
     return weekly[["district", "epi_year", "epi_week", "week_start", "week_end", "cases", "count_source"]]
 
 
 def revision_summary(reports, later_source):
     reports = drop_duplicate_reports(reports)
-    later_counts = {"previous_week": previous_week_counts, "cumulative_diff": cumulative_diff_counts}[later_source]
+    later_counts = {"previous_week": previous_week_counts, "cumulative_difference": cumulative_difference_counts}[later_source]
     pairs = direct_counts(reports).merge(later_counts(reports), on=WEEK_KEY, suffixes=("_first", "_later"))
     difference = pairs["cases_later"] - pairs["cases_first"]
     return {
@@ -170,7 +170,7 @@ def main():
     print(missing_weeks.reindex(sorted(weekly["epi_year"].unique()), fill_value=0).to_string())
 
     print("\nFirst published count vs later count:")
-    for later_source in ["previous_week", "cumulative_diff"]:
+    for later_source in ["previous_week", "cumulative_difference"]:
         print(f"  vs {later_source:16s}", revision_summary(reports, later_source))
 
     known_totals = int(gaps["total_cases"].notna().sum()) if not gaps.empty else 0

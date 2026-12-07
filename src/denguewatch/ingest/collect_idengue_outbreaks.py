@@ -23,7 +23,7 @@ SHORT_FORMS = {"TMN": "TAMAN", "APPT": "APARTMENT", "APT": "APARTMENT", "KG": "K
                "BDR": "BANDAR", "JLN": "JALAN", "SG": "SUNGAI", "PST": "PUSAT"}
 COMMON_WORDS = {"JALAN", "TAMAN", "KAMPUNG", "BANDAR", "APARTMENT", "FLAT", "SRI", "SERI", "BARU",
                 "INDAH", "RUMAH", "KEDAI", "PANGSAPURI", "KONDO", "COURT", "PERDANA", "UTAMA", "JAYA"}
-REMOVE = [r"^E\d+\.\s*", r"\(.*?\)", r"\[.*?\]", r"\bBLOK\b.*$", r"\bFASA\s+\w+", r"\bZON\s+\w+",
+PARTS_TO_REMOVE = [r"^E\d+\.\s*", r"\(.*?\)", r"\[.*?\]", r"\bBLOK\b.*$", r"\bFASA\s+\w+", r"\bZON\s+\w+",
           r"\bLOT\s+\d+", r"\bSEKSYEN\s+\d+\b", r"\b\d+\b", r","]
 
 
@@ -42,11 +42,11 @@ def download_pages(folder):
 
 
 def read_table(html):
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("th", string=re.compile(r"^\s*NO\s*$")).find_parent("table")
+    page = BeautifulSoup(html, "html.parser")
+    table = page.find("th", string=re.compile(r"^\s*NO\s*$")).find_parent("table")
     rows = []
-    for tr in table.find_all("tr"):
-        cells = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+    for row in table.find_all("tr"):
+        cells = [cell.get_text(" ", strip=True) for cell in row.find_all("td")]
         if cells:
             rows.append(cells)
     return rows
@@ -99,7 +99,7 @@ def parse_outbreaks(html):
 
 def clean_locality(name):
     name = name.upper()
-    for pattern in REMOVE:
+    for pattern in PARTS_TO_REMOVE:
         name = re.sub(pattern, " ", name)
     words = []
     for word in name.split():
@@ -122,7 +122,8 @@ def search_names(name):
 
 
 def geocode(name, cache, session):
-    for i, query in enumerate(search_names(name)):
+    names = search_names(name)
+    for query in names:
         if query not in cache:
             params = {"q": query + ", Selangor", "format": "jsonv2", "countrycodes": "my", "limit": 1,
                       "viewbox": "100.8,3.9,102.0,2.5", "bounded": 1}
@@ -134,7 +135,7 @@ def geocode(name, cache, session):
                 cache[query] = {"latitude": float(results[0]["lat"]), "longitude": float(results[0]["lon"])}
             time.sleep(1.1)
         if cache[query]:
-            return {**cache[query], "matched_name": query, "exact_match": i == 0}
+            return {**cache[query], "matched_name": query, "exact_match": query == names[0]}
     return {"latitude": None, "longitude": None, "matched_name": None, "exact_match": False}
 
 
@@ -142,10 +143,10 @@ def add_locations(table):
     cache = json.loads(GEOCODE_CACHE.read_text()) if GEOCODE_CACHE.exists() else {}
     session = requests.Session()
     locations = []
-    for i, name in enumerate(table["locality"]):
+    for number, name in enumerate(table["locality"], start=1):
         locations.append(geocode(name, cache, session))
-        if i % 50 == 49:
-            print(i + 1, "of", len(table))
+        if number % 50 == 0:
+            print(number, "of", len(table))
             GEOCODE_CACHE.write_text(json.dumps(cache, indent=1))
     GEOCODE_CACHE.write_text(json.dumps(cache, indent=1))
     return pd.concat([table.reset_index(drop=True), pd.DataFrame(locations)], axis=1)

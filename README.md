@@ -4,7 +4,7 @@
 
 Existing tools (iDengue, outbreak.my) show where dengue *has been*. DengueWatch forecasts where it *will be* 2–4 weeks ahead, per district, and ranks construction sites for health-team inspection.
 
-> 🚧 Work in progress. Current step: construction-site risk ranking.
+> 🚧 Work in progress. Current step: weekly results, API and web app.
 
 ## Project structure
 
@@ -20,6 +20,7 @@ src/denguewatch/
   ingest/           download and parse dengue reports and weather
   geo/              district boundaries
   sites/            construction sites from satellite data, ranking and checks
+  weekly_update.py  weekly forecasts, risk levels, reasons and site list
   features/         joining tables, feature engineering
   models/           baseline and forecasting models
 notebooks/          EDA and experiments
@@ -55,6 +56,12 @@ python -m denguewatch.sites.find_sites                    # latest period -> dat
 python -m denguewatch.sites.rank_sites 2026 47            # -> reports/results/site_priority_2026_W47.csv
 python -m denguewatch.ingest.collect_idengue_outbreaks    # today's lists -> data/processed/idengue_outbreaks/ (about 15 minutes the first time)
 python -m denguewatch.sites.check_against_outbreaks 2026 47 2026-12-07
+```
+
+Every week, after new case data arrives, one command saves the forecasts (2 and 4 weeks ahead), risk levels, the reasons behind each forecast and the ranked sites to `data/outputs/<year>_W<week>/`:
+
+```bash
+python -m denguewatch.weekly_update
 ```
 
 ## Setup

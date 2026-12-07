@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 import lightgbm
 import numpy as np
 import pandas as pd
 
+from denguewatch.epiweek import epi_week_of, epi_week_start
 from denguewatch.features.forecast_features import FEATURE_COLUMNS
 
 MODEL_SETTINGS = {
@@ -34,6 +37,19 @@ def train_model(rows):
 def forecast_cases(model, rows):
     predicted_change = model.predict(rows[FEATURE_COLUMNS])
     return np.clip(np.expm1(rows["log_average_last_4_weeks"] + predicted_change), 0, None).to_numpy()
+
+
+def forecast_latest_week(table, year, week):
+    rows = table[(table["forecast_year"] == year) & (table["forecast_week"] == week)].copy()
+    weeks_ahead = int(rows["weeks_ahead"].iloc[0])
+    rows["target_week_of_year"] = epi_week_of(epi_week_start(year, week) + timedelta(weeks=weeks_ahead))[1]
+    model = train_model(training_rows(table, rows["week_index"].max()))
+    return model, rows
+
+
+def feature_contributions(model, rows):
+    contributions = model.predict(rows[FEATURE_COLUMNS], pred_contrib=True)
+    return pd.DataFrame(contributions[:, :-1], columns=FEATURE_COLUMNS, index=rows.index)
 
 
 def week_by_week_forecasts(table, forecast_week_indexes):

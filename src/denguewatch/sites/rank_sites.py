@@ -1,14 +1,12 @@
 import sys
-from datetime import timedelta
 
 import geopandas as gpd
 import pandas as pd
 
 from denguewatch.config import PROCESSED_DIR, PROJECT_ROOT
-from denguewatch.epiweek import epi_week_of, epi_week_start
 from denguewatch.features.forecast_features import forecast_table
 from denguewatch.ingest.build_cleared_land import CLEARED_LAND_PARQUET
-from denguewatch.models.lightgbm_forecast import forecast_cases, train_model, training_rows
+from denguewatch.models.lightgbm_forecast import forecast_cases, forecast_latest_week
 from denguewatch.sites.find_sites import site_path
 
 RESULTS_DIR = PROJECT_ROOT / "reports" / "results"
@@ -16,14 +14,14 @@ RESULTS_DIR = PROJECT_ROOT / "reports" / "results"
 WEIGHTS = {
     "population_within_1km": 0.35,
     "bare_share_pct": 0.20,
-    "district_outlook_ratio": 0.20,
+    "forecast_vs_usual": 0.20,
     "peak_water_probability_pct": 0.15,
     "area_ha": 0.10,
 }
 REASONS = {
     "population_within_1km": "about {population_within_1km:,.0f} people live within 1 km",
     "bare_share_pct": "{bare_share_pct:.0f}% of the site is still bare earth",
-    "district_outlook_ratio": "{district} is forecast at {district_outlook_ratio:.1f}x its usual cases",
+    "forecast_vs_usual": "{district} is forecast at {forecast_vs_usual:.1f}x its usual cases",
     "peak_water_probability_pct": "signs of standing water ({peak_water_probability_pct:.0f}% water at most)",
     "area_ha": "large site ({area_ha:.0f} ha)",
 }
@@ -31,9 +29,7 @@ REASONS = {
 
 def district_outlook(weekly_cases, weekly_weather, cleared_land, year, week):
     table = forecast_table(weekly_cases, weekly_weather, 2, cleared_land)
-    rows = table[(table["forecast_year"] == year) & (table["forecast_week"] == week)].copy()
-    rows["target_week_of_year"] = epi_week_of(epi_week_start(year, week) + timedelta(weeks=2))[1]
-    model = train_model(training_rows(table, rows["week_index"].max()))
+    model, rows = forecast_latest_week(table, year, week)
 
     last_year = weekly_cases.sort_values(["epi_year", "epi_week"]).groupby("district").tail(52)
     usual = last_year.groupby("district")["cases"].mean()
@@ -41,7 +37,7 @@ def district_outlook(weekly_cases, weekly_weather, cleared_land, year, week):
     outlook = pd.DataFrame({"district": rows["district"].astype(str).values})
     outlook["forecast_cases"] = forecast_cases(model, rows).round()
     outlook["typical_weekly_cases"] = outlook["district"].map(usual).round(1)
-    outlook["district_outlook_ratio"] = (outlook["forecast_cases"] / outlook["typical_weekly_cases"]).round(2)
+    outlook["forecast_vs_usual"] = (outlook["forecast_cases"] / outlook["typical_weekly_cases"]).round(2)
     return outlook
 
 
@@ -54,8 +50,8 @@ def score_sites(sites):
     sites["risk_score"] = (points.sum(axis=1) / sum(WEIGHTS.values()) * 100).round(1)
 
     reasons = []
-    for i, site in sites.iterrows():
-        top_two = [column for column in points.loc[i].sort_values(ascending=False).index
+    for index, site in sites.iterrows():
+        top_two = [column for column in points.loc[index].sort_values(ascending=False).index
                    if pd.notna(site[column])][:2]
         reasons.append("; ".join(REASONS[column].format(**site) for column in top_two))
     sites["reasons"] = reasons

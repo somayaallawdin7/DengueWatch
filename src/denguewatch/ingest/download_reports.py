@@ -64,7 +64,7 @@ def other_wayback_captures(session, download_url):
         if length.isdigit() and int(length) >= MIN_REAL_PDF_BYTES:
             captures.append((int(length), timestamp))
 
-    urls = [wayback_raw_url(timestamp, original_url) for _, timestamp in sorted(captures, reverse=True)]
+    urls = [wayback_raw_url(timestamp, original_url) for length, timestamp in sorted(captures, reverse=True)]
     return [url for url in urls if url != download_url]
 
 
@@ -131,11 +131,11 @@ def main():
     manifest = pd.read_csv(MANIFEST_CSV, dtype={"wayback_timestamp": str})
     if args.source:
         manifest = manifest[manifest["source"] == args.source]
-    log = download_all(manifest, SELANGOR_PDF_DIR, args.limit)
-    log.to_csv(DOWNLOAD_LOG_CSV, index=False)
+    download_log = download_all(manifest, SELANGOR_PDF_DIR, args.limit)
+    download_log.to_csv(DOWNLOAD_LOG_CSV, index=False)
 
-    print("\nSummary:", log["status"].value_counts().to_dict())
-    failed = log[log["status"] == "failed"]
+    print("\nSummary:", download_log["status"].value_counts().to_dict())
+    failed = download_log[download_log["status"] == "failed"]
     if not failed.empty:
         print("Failed files (re-run to retry only these):")
         print(failed[["local_name", "error"]].to_string(index=False))

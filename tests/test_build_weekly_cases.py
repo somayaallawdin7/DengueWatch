@@ -37,8 +37,8 @@ def test_direct_count_wins_over_previous_week_column():
 def test_last_year_filled_from_cumulative_difference():
     reports = pd.DataFrame([report_row(2026, 1, 1, 0, 1, 4), report_row(2026, 2, 2, 1, 3, 9)])
     weekly = build_weekly_cases(reports, first_week=(2025, 1))
-    assert cases_and_count_source(weekly, 2025, 1) == (4, "cumulative_diff")
-    assert cases_and_count_source(weekly, 2025, 2) == (5, "cumulative_diff")
+    assert cases_and_count_source(weekly, 2025, 1) == (4, "cumulative_difference")
+    assert cases_and_count_source(weekly, 2025, 2) == (5, "cumulative_difference")
 
 
 def test_unknown_week_stays_missing():

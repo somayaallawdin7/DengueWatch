@@ -19,7 +19,7 @@ VEGETATION_BANDS = ["trees", "grass", "crops", "shrub_and_scrub", "flooded_veget
 WINDOW_WEEKS = 26
 MIN_CLEAR_OBSERVATIONS = 1
 COMPARE_WITH_WEEKS_BEFORE = 52
-STEP_WEEKS = 4
+WEEKS_BETWEEN_MEASUREMENTS = 4
 PROBABILITY_THRESHOLD = 0.5
 MIN_OBSERVED_SHARE_PCT = 30
 SCALE_METRES = 20
@@ -29,7 +29,7 @@ PAUSE_BETWEEN_REQUESTS_SECONDS = 2
 MAX_ATTEMPTS = 3
 
 
-def district_collection():
+def districts_for_earth_engine():
     districts = gpd.read_file(DISTRICTS_GEOJSON)[["district", "geometry"]]
     return ee.FeatureCollection(json.loads(districts.to_json()))
 
@@ -84,12 +84,12 @@ def measure_period(districts, epi_year, epi_week):
     return table.assign(epi_year=epi_year, epi_week=epi_week).round(1)
 
 
-def period_ends(first, last_day):
+def period_end_weeks(first_period_end, last_day):
     periods = []
-    week_start = epi_week_start(*first)
+    week_start = epi_week_start(*first_period_end)
     while week_start + timedelta(days=7) <= last_day:
         periods.append(epi_week_of(week_start))
-        week_start += timedelta(weeks=STEP_WEEKS)
+        week_start += timedelta(weeks=WEEKS_BETWEEN_MEASUREMENTS)
     return periods
 
 
@@ -99,7 +99,7 @@ def period_csv_path(epi_year, epi_week):
 
 def download_periods(periods):
     CLEARED_LAND_RAW_DIR.mkdir(parents=True, exist_ok=True)
-    districts = district_collection()
+    districts = districts_for_earth_engine()
     for number, (epi_year, epi_week) in enumerate(periods, start=1):
         path = period_csv_path(epi_year, epi_week)
         if path.exists():
@@ -135,7 +135,7 @@ def main():
     args = parser.parse_args()
 
     ee.Initialize()
-    periods = period_ends(FIRST_PERIOD_END, date.today())
+    periods = period_end_weeks(FIRST_PERIOD_END, date.today())
     if args.only_first:
         periods = periods[:1]
     download_periods(periods)

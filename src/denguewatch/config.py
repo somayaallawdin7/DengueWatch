@@ -9,7 +9,7 @@ PROCESSED_DIR = DATA_DIR / "processed"
 
 SELANGOR_PDF_DIR = RAW_DIR / "selangor_pdfs"
 BOUNDARIES_DIR = RAW_DIR / "boundaries"
-ADMIN2_GEOJSON = BOUNDARIES_DIR / "geojson" / "mys_admin2.geojson"
+MALAYSIA_DISTRICTS_GEOJSON = BOUNDARIES_DIR / "geojson" / "mys_admin2.geojson"
 WEATHER_RAW_DIR = RAW_DIR / "weather"
 
 SELANGOR_DISTRICTS = [
@@ -26,8 +26,8 @@ SELANGOR_DISTRICTS = [
 
 MALAYSIA_METRIC_CRS = 3375
 
-SELANGOR_STATE_PCODE = "MY17"
-DISTRICT_BY_PCODE = {
+SELANGOR_STATE_CODE = "MY17"
+DISTRICT_BY_CODE = {
     "MY1701": "Gombak",
     "MY1702": "Hulu Langat",
     "MY1703": "Hulu Selangor",
