@@ -42,3 +42,13 @@ def test_forecast_features_are_relative_to_the_recent_average():
     table = forecast_table(*weekly_tables([10, 10, 10, 10, 10, 10]), weeks_ahead=2)
     assert np.isclose(table.loc[3, "latest_week_vs_average"], 0.0)
     assert np.isclose(table.loc[3, "target_change"], 0.0)
+
+
+def test_cleared_land_is_carried_forward_only_until_the_next_measurement():
+    weekly_cases, weekly_weather = weekly_tables(list(range(10, 20)))
+    cleared_land = pd.DataFrame({"district": "Petaling", "epi_year": 2025, "epi_week": [2], "newly_cleared_share_pct": [1.5]})
+    table = forecast_table(weekly_cases, weekly_weather, weeks_ahead=2, cleared_land=cleared_land)
+    values = table.set_index("forecast_week")["newly_cleared_share_pct"]
+    assert np.isnan(values[1])
+    assert (values[2:5] == 1.5).all()
+    assert np.isnan(values[6])

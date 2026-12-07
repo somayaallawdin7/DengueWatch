@@ -24,7 +24,9 @@ FEATURE_COLUMNS = [
     "last_52_weeks_vs_last_4_weeks",
     "target_week_of_year",
     *WEATHER_FEATURES,
+    "newly_cleared_share_pct",
 ]
+CLEARED_LAND_FILL_WEEKS = 3
 
 
 def weather_summaries(weekly_weather):
@@ -42,7 +44,15 @@ def weather_summaries(weekly_weather):
     return summaries
 
 
-def forecast_table(weekly_cases, weekly_weather, weeks_ahead):
+def latest_cleared_land(weekly_cases, cleared_land):
+    weekly = weekly_cases.sort_values(WEEK_KEY).reset_index(drop=True)
+    if cleared_land is None:
+        return pd.Series(np.nan, index=weekly.index)
+    measured = weekly[WEEK_KEY].merge(cleared_land[[*WEEK_KEY, "newly_cleared_share_pct"]], on=WEEK_KEY, how="left")
+    return measured.groupby("district")["newly_cleared_share_pct"].ffill(limit=CLEARED_LAND_FILL_WEEKS)
+
+
+def forecast_table(weekly_cases, weekly_weather, weeks_ahead, cleared_land=None):
     weekly = weekly_cases.sort_values(WEEK_KEY).reset_index(drop=True)
     cases = weekly["cases"].astype(float)
     district = weekly["district"]
@@ -65,6 +75,7 @@ def forecast_table(weekly_cases, weekly_weather, weeks_ahead):
     table["epi_year"] = weekly.groupby("district")["epi_year"].shift(-weeks_ahead).astype("Int64")
     table["epi_week"] = weekly.groupby("district")["epi_week"].shift(-weeks_ahead).astype("Int64")
     table["target_week_of_year"] = table["epi_week"]
+    table["newly_cleared_share_pct"] = latest_cleared_land(weekly, cleared_land)
     table["latest_week_cases"] = cases
     table["actual_cases"] = cases.groupby(district).shift(-weeks_ahead)
     table["target_change"] = np.log1p(table["actual_cases"]) - log_average_4

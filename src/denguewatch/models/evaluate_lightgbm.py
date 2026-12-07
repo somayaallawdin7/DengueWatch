@@ -3,6 +3,7 @@ import argparse
 import pandas as pd
 
 from denguewatch.config import PROCESSED_DIR, PROJECT_ROOT
+from denguewatch.ingest.build_cleared_land import CLEARED_LAND_PARQUET
 from denguewatch.features.forecast_features import WEEK_KEY, forecast_table
 from denguewatch.models.baselines import BASELINE_MODELS, baseline_forecasts
 from denguewatch.models.evaluation import add_period, rows_with_known_cases, score_models
@@ -13,10 +14,10 @@ WEEKS_AHEAD_OPTIONS = [2, 4]
 MODELS = [*BASELINE_MODELS, "lightgbm"]
 
 
-def evaluate(weekly_cases, weekly_weather, period):
+def evaluate(weekly_cases, weekly_weather, cleared_land, period):
     overall, per_district, importances = [], [], []
     for weeks_ahead in WEEKS_AHEAD_OPTIONS:
-        table = forecast_table(weekly_cases, weekly_weather, weeks_ahead).dropna(subset=["epi_year"])
+        table = forecast_table(weekly_cases, weekly_weather, weeks_ahead, cleared_land).dropna(subset=["epi_year"])
         table = add_period(table.astype({"epi_year": int, "epi_week": int}))
         forecast_weeks = sorted(table.loc[table["period"] == period, "week_index"].unique())
         lightgbm_forecasts, importance = week_by_week_forecasts(table, forecast_weeks)
@@ -41,7 +42,8 @@ def main():
 
     weekly_cases = pd.read_parquet(PROCESSED_DIR / "weekly_cases.parquet")
     weekly_weather = pd.read_parquet(PROCESSED_DIR / "weekly_weather.parquet")
-    overall, per_district, importance = evaluate(weekly_cases, weekly_weather, args.period)
+    cleared_land = pd.read_parquet(CLEARED_LAND_PARQUET)
+    overall, per_district, importance = evaluate(weekly_cases, weekly_weather, cleared_land, args.period)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     overall.to_csv(RESULTS_DIR / f"lightgbm_{args.period}.csv", index=False)
