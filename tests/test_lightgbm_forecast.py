@@ -9,8 +9,8 @@ from denguewatch.models.lightgbm_forecast import training_rows
 def weekly_tables(cases, first_week=(2025, 1)):
     weeks = epi_weeks_between(first_week, (2030, 1))[:len(cases)]
     key = pd.DataFrame({"district": "Petaling",
-                        "epi_year": [year for year, _ in weeks],
-                        "epi_week": [week for _, week in weeks]})
+                        "epi_year": [year for year, week in weeks],
+                        "epi_week": [week for year, week in weeks]})
     weekly_cases = key.assign(cases=pd.array(cases, dtype="Int64"))
     weekly_weather = key.assign(rainfall_mm=10.0, humidity_mean_pct=80.0, temperature_mean_c=27.0)
     return weekly_cases, weekly_weather
@@ -27,7 +27,7 @@ def test_features_do_not_change_when_later_weeks_change():
     original = list(range(10, 70))
     changed = original[:30] + [999] * 30
     features = [forecast_table(*weekly_tables(cases), weeks_ahead=2) for cases in (original, changed)]
-    feature_columns = [c for c in features[0].columns if c not in ("actual_cases", "target_change")]
+    feature_columns = [column for column in features[0].columns if column not in ("actual_cases", "target_change")]
     pd.testing.assert_frame_equal(features[0].loc[:29, feature_columns], features[1].loc[:29, feature_columns])
 
 

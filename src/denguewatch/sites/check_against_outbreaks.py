@@ -19,7 +19,7 @@ def km_to_nearest_outbreak(sites, outbreaks):
     return (nearest.groupby(level=0)["metres"].min() / 1000).round(2)
 
 
-def compare_rankings(sites, top=50):
+def compare_rankings(sites, top_count=50):
     rankings = {
         "risk_score": sites["risk_score"],
         "population_only": sites["population_within_1km"],
@@ -27,13 +27,13 @@ def compare_rankings(sites, top=50):
     }
     rows = []
     for name, values in rankings.items():
-        in_top = values.rank(ascending=False, method="first") <= top
+        in_top = values.rank(ascending=False, method="first") <= top_count
         row = {"ranking": name,
                "correlation_with_closeness": round(values.corr(-sites["outbreak_km"], method="spearman"), 3)}
-        for km in [1, 2]:
-            near = sites["outbreak_km"] <= km
-            row[f"top_{top}_within_{km}km_pct"] = round(near[in_top].mean() * 100, 1)
-            row[f"others_within_{km}km_pct"] = round(near[~in_top].mean() * 100, 1)
+        for distance_km in [1, 2]:
+            near_outbreak = sites["outbreak_km"] <= distance_km
+            row[f"top_{top_count}_within_{distance_km}km_pct"] = round(near_outbreak[in_top].mean() * 100, 1)
+            row[f"others_within_{distance_km}km_pct"] = round(near_outbreak[~in_top].mean() * 100, 1)
         rows.append(row)
     return pd.DataFrame(rows)
 

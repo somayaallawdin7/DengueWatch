@@ -22,7 +22,7 @@ def test_grid_points_inside_a_square():
 
 
 def test_farthest_point_sample_starts_central_then_spreads():
-    grid = [Point(x, y) for x in range(5) for y in range(5)]
+    grid = [Point(longitude, latitude) for longitude in range(5) for latitude in range(5)]
     chosen = farthest_point_sample(grid, 3, start_near=Point(2, 2))
     assert chosen[0] == Point(2, 2)
     assert all(point.distance(Point(2, 2)) > 2 for point in chosen[1:])
@@ -49,7 +49,7 @@ def test_rain_from_era5_and_temperature_from_era5_land():
 def daily_weather(first_day, days, rainfall=1.0, temperature=27.0):
     return pd.DataFrame({
         "district": "Petaling",
-        "date": [first_day + timedelta(days=i) for i in range(days)],
+        "date": [first_day + timedelta(days=day_number) for day_number in range(days)],
         "rainfall_mm": rainfall,
         "temperature_mean_c": temperature,
         "temperature_max_c": temperature + 4,

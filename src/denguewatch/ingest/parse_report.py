@@ -76,7 +76,7 @@ def read_header(table):
     for row_index, row in enumerate(table):
         if row and row[0] and "DAERAH" in row[0].upper():
             matches = [WEEK_LABEL_PATTERN.search(cell or "") for cell in row[1:]]
-            labels = [EpiWeek(int(m.group(2)), int(m.group(1))) for m in matches if m]
+            labels = [EpiWeek(int(match.group(2)), int(match.group(1))) for match in matches if match]
             if len(labels) != 4:
                 raise ReportParseError(f"expected 4 week labels in header, got {row}")
             return row_index, labels

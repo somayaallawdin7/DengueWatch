@@ -10,9 +10,9 @@ from denguewatch.geo.boundaries import DISTRICTS_GEOJSON
 from denguewatch.ingest.build_cleared_land import (
     DYNAMIC_WORLD,
     FIRST_PERIOD_END,
-    district_collection,
+    districts_for_earth_engine,
     land_change,
-    period_ends,
+    period_end_weeks,
     window_end_date,
 )
 
@@ -64,7 +64,7 @@ def measure_sites(region, year, week):
 
 
 def find_sites(year, week):
-    region = district_collection().geometry()
+    region = districts_for_earth_engine().geometry()
     features = measure_sites(region, year, week).getInfo()["features"]
     sites = gpd.GeoDataFrame.from_features(features, crs="EPSG:4326")
 
@@ -87,7 +87,7 @@ def find_sites(year, week):
     sites["longitude"] = centres.x.round(5)
 
     sites = sites.sort_values("area_ha", ascending=False).reset_index(drop=True)
-    sites.insert(0, "site_id", [f"S{i:04d}" for i in range(1, len(sites) + 1)])
+    sites.insert(0, "site_id", [f"S{number:04d}" for number in range(1, len(sites) + 1)])
     sites["epi_year"] = year
     sites["epi_week"] = week
     return sites
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 3:
         year, week = int(sys.argv[1]), int(sys.argv[2])
     else:
-        year, week = period_ends(FIRST_PERIOD_END, date.today())[-1]
+        year, week = period_end_weeks(FIRST_PERIOD_END, date.today())[-1]
 
     sites = find_sites(year, week)
     SITES_DIR.mkdir(parents=True, exist_ok=True)

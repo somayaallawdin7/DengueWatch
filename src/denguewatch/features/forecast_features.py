@@ -34,9 +34,9 @@ def weather_summaries(weekly_weather):
     by_district = weather.groupby("district")
 
     summaries = weather[WEEK_KEY].copy()
-    summaries["rainfall_last_4_weeks_mm"] = by_district["rainfall_mm"].transform(lambda x: x.rolling(4).sum())
-    summaries["humidity_last_4_weeks_pct"] = by_district["humidity_mean_pct"].transform(lambda x: x.rolling(4).mean())
-    summaries["temperature_last_4_weeks_c"] = by_district["temperature_mean_c"].transform(lambda x: x.rolling(4).mean())
+    summaries["rainfall_last_4_weeks_mm"] = by_district["rainfall_mm"].transform(lambda values: values.rolling(4).sum())
+    summaries["humidity_last_4_weeks_pct"] = by_district["humidity_mean_pct"].transform(lambda values: values.rolling(4).mean())
+    summaries["temperature_last_4_weeks_c"] = by_district["temperature_mean_c"].transform(lambda values: values.rolling(4).mean())
 
     by_district = summaries.groupby("district")
     summaries["rainfall_4_weeks_before_that_mm"] = by_district["rainfall_last_4_weeks_mm"].shift(4)
@@ -58,7 +58,7 @@ def forecast_table(weekly_cases, weekly_weather, weeks_ahead, cleared_land=None)
     district = weekly["district"]
 
     def average_of_last(weeks, min_weeks):
-        return cases.groupby(district).transform(lambda x: x.rolling(weeks, min_periods=min_weeks).mean())
+        return cases.groupby(district).transform(lambda values: values.rolling(weeks, min_periods=min_weeks).mean())
 
     log_cases = np.log1p(cases)
     log_average_4 = np.log1p(average_of_last(4, 1))
