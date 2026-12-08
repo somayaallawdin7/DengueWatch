@@ -4,7 +4,7 @@
 
 Existing tools (iDengue, outbreak.my) show where dengue *has been*. DengueWatch forecasts where it *will be* 2–4 weeks ahead, per district, and ranks construction sites for health-team inspection.
 
-> 🚧 Work in progress. Current step: weekly results, API and web app.
+> 🚧 Work in progress. Current step: weekly report in English and Malay.
 
 ## Project structure
 
@@ -21,6 +21,8 @@ src/denguewatch/
   geo/              district boundaries
   sites/            construction sites from satellite data, ranking and checks
   weekly_update.py  weekly forecasts, risk levels, reasons and site list
+  api.py            FastAPI service that serves the saved weekly results
+  app.py            Streamlit web app, reads everything from the API
   features/         joining tables, feature engineering
   models/           baseline and forecasting models
 notebooks/          EDA and experiments
@@ -63,6 +65,29 @@ Every week, after new case data arrives, one command saves the forecasts (2 and 
 ```bash
 python -m denguewatch.weekly_update
 ```
+
+The API serves those saved results (latest week unless `week=2026_W47` is given). Start it and open http://localhost:8000/docs to try every endpoint:
+
+```bash
+uvicorn denguewatch.api:app --reload
+```
+
+| Endpoint | What it returns |
+|---|---|
+| `/weeks` | weeks that have results |
+| `/districts` | district shapes as GeoJSON, for the map |
+| `/summary` | which data week the results are based on |
+| `/forecasts?weeks_ahead=2` | forecast, usual range and risk level for each district |
+| `/reasons?district=Gombak&limit=5` | the strongest reasons behind each forecast |
+| `/sites?district=Gombak&limit=50` | ranked construction sites as GeoJSON |
+
+With the API running, start the web app in a second terminal. It shows a map of each district's risk level with the top construction sites, the reasons behind each district's forecast, and a downloadable inspection list:
+
+```bash
+streamlit run src/denguewatch/app.py
+```
+
+The app finds the API at `http://localhost:8000`; set `DENGUEWATCH_API_URL` if it runs somewhere else.
 
 ## Setup
 
