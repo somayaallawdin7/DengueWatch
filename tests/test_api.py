@@ -36,6 +36,7 @@ def client(tmp_path, monkeypatch):
             "risk_score": [70.0, 90.0, 50.0],
         }, geometry=[Point(101.5, 3.3), Point(101.6, 3.2), Point(101.7, 2.8)], crs=4326).to_file(
             folder / "sites.geojson", driver="GeoJSON")
+    (tmp_path / "2026_W47" / "report_ms.md").write_text("# Tinjauan denggi mingguan\n")
     monkeypatch.setattr(api, "OUTPUTS_DIR", tmp_path)
     return TestClient(api.app)
 
@@ -67,6 +68,13 @@ def test_sites_come_back_in_rank_order_as_geojson(client):
     sites = client.get("/sites", params={"district": "Gombak"}).json()
     assert sites["type"] == "FeatureCollection"
     assert [site["properties"]["site_id"] for site in sites["features"]] == ["S0001", "S0002"]
+
+
+def test_report_by_language(client):
+    report = client.get("/report", params={"language": "ms"}).json()
+    assert report == {"week": "2026_W47", "language": "ms", "text": "# Tinjauan denggi mingguan\n"}
+    assert client.get("/report", params={"language": "en"}).status_code == 404
+    assert client.get("/report", params={"language": "fr"}).status_code == 404
 
 
 def test_districts_come_back_as_geojson(client, tmp_path, monkeypatch):

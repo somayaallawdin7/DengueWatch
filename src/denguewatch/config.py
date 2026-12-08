@@ -6,6 +6,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 INTERIM_DIR = DATA_DIR / "interim"
 PROCESSED_DIR = DATA_DIR / "processed"
+OUTPUTS_DIR = DATA_DIR / "outputs"
 
 SELANGOR_PDF_DIR = RAW_DIR / "selangor_pdfs"
 BOUNDARIES_DIR = RAW_DIR / "boundaries"

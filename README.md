@@ -4,7 +4,7 @@
 
 Existing tools (iDengue, outbreak.my) show where dengue *has been*. DengueWatch forecasts where it *will be* 2–4 weeks ahead, per district, and ranks construction sites for health-team inspection.
 
-> 🚧 Work in progress. Current step: weekly report in English and Malay.
+> 🚧 Work in progress. Current step: monitoring, retraining and deployment (MLOps).
 
 ## Project structure
 
@@ -21,6 +21,8 @@ src/denguewatch/
   geo/              district boundaries
   sites/            construction sites from satellite data, ranking and checks
   weekly_update.py  weekly forecasts, risk levels, reasons and site list
+  weekly_report.py  weekly report in English and Malay
+  report_text.csv   every sentence of the report, in English and Malay side by side
   api.py            FastAPI service that serves the saved weekly results
   app.py            Streamlit web app, reads everything from the API
   features/         joining tables, feature engineering
@@ -60,7 +62,7 @@ python -m denguewatch.ingest.collect_idengue_outbreaks    # today's lists -> dat
 python -m denguewatch.sites.check_against_outbreaks 2026 47 2026-12-07
 ```
 
-Every week, after new case data arrives, one command saves the forecasts (2 and 4 weeks ahead), risk levels, the reasons behind each forecast and the ranked sites to `data/outputs/<year>_W<week>/`:
+Every week, after new case data arrives, one command saves the forecasts (2 and 4 weeks ahead), risk levels, the reasons behind each forecast, the ranked sites and a short report in English and Malay to `data/outputs/<year>_W<week>/`:
 
 ```bash
 python -m denguewatch.weekly_update
@@ -80,6 +82,7 @@ uvicorn denguewatch.api:app --reload
 | `/forecasts?weeks_ahead=2` | forecast, usual range and risk level for each district |
 | `/reasons?district=Gombak&limit=5` | the strongest reasons behind each forecast |
 | `/sites?district=Gombak&limit=50` | ranked construction sites as GeoJSON |
+| `/report?language=ms` | the weekly report in English (`en`) or Malay (`ms`) |
 
 With the API running, start the web app in a second terminal. It shows a map of each district's risk level with the top construction sites, the reasons behind each district's forecast, and a downloadable inspection list:
 
@@ -105,5 +108,5 @@ pytest
 4. Construction detection from Sentinel-2
 5. Forecast model with construction signal vs. baseline
 6. Construction-site risk score
-7. Web app, API, weekly LLM report
+7. Web app, API, weekly report in English and Malay
 8. MLOps: monitoring, retraining, CI/CD, deployment

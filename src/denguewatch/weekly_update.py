@@ -5,34 +5,16 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from denguewatch.config import DATA_DIR, PROCESSED_DIR
+from denguewatch.config import OUTPUTS_DIR, PROCESSED_DIR
 from denguewatch.epiweek import epi_week_of, epi_week_start
 from denguewatch.features.forecast_features import forecast_table
 from denguewatch.ingest.build_cleared_land import CLEARED_LAND_PARQUET
 from denguewatch.models.lightgbm_forecast import feature_contributions, forecast_cases, forecast_latest_week
 from denguewatch.sites.find_sites import SITES_DIR
 from denguewatch.sites.rank_sites import district_outlook, score_sites
+from denguewatch.weekly_report import report_texts, write_reports
 
-OUTPUTS_DIR = DATA_DIR / "outputs"
 RISK_HISTORY_WEEKS = 156
-
-FEATURE_NAMES = {
-    "district": "usual pattern in this district",
-    "log_average_last_4_weeks": "cases in the last 4 weeks",
-    "latest_week_vs_average": "latest week compared with the 4-week average",
-    "one_week_before_vs_average": "the week before compared with the 4-week average",
-    "two_weeks_before_vs_average": "two weeks before compared with the 4-week average",
-    "three_weeks_before_vs_average": "three weeks before compared with the 4-week average",
-    "last_8_weeks_vs_last_4_weeks": "trend over the last 8 weeks",
-    "last_52_weeks_vs_last_4_weeks": "recent cases compared with the past year",
-    "target_week_of_year": "time of year",
-    "rainfall_last_4_weeks_mm": "rainfall in the last 4 weeks",
-    "rainfall_4_weeks_before_that_mm": "rainfall 5 to 8 weeks ago",
-    "humidity_last_4_weeks_pct": "humidity in the last 4 weeks",
-    "humidity_4_weeks_before_that_pct": "humidity 5 to 8 weeks ago",
-    "temperature_last_4_weeks_c": "temperature in the last 4 weeks",
-    "newly_cleared_share_pct": "newly cleared land",
-}
 
 
 def risk_thresholds(weekly_cases):
@@ -44,6 +26,7 @@ def risk_thresholds(weekly_cases):
 
 def district_forecasts(weekly_cases, weekly_weather, cleared_land, year, week):
     thresholds = risk_thresholds(weekly_cases)
+    plain_names = report_texts("en")
     forecasts, reasons = [], []
     for weeks_ahead in [2, 4]:
         table = forecast_table(weekly_cases, weekly_weather, weeks_ahead, cleared_land)
@@ -71,7 +54,7 @@ def district_forecasts(weekly_cases, weekly_weather, cleared_land, year, week):
         reasons_table.columns = ["district", "feature", "log_effect"]
         reasons_table["weeks_ahead"] = weeks_ahead
         reasons_table["effect_pct"] = ((np.exp(reasons_table["log_effect"]) - 1) * 100).round(1)
-        reasons_table["reason"] = reasons_table["feature"].map(FEATURE_NAMES)
+        reasons_table["reason"] = reasons_table["feature"].map(plain_names)
         reasons.append(reasons_table)
 
     reasons = pd.concat(reasons, ignore_index=True)
@@ -111,6 +94,7 @@ if __name__ == "__main__":
         "created_at": datetime.now().isoformat(timespec="seconds"),
     }
     (folder / "summary.json").write_text(json.dumps(summary, indent=2))
+    write_reports(folder)
 
     print("data up to", year, "week", week)
     print(forecasts[["district", "weeks_ahead", "target_week", "forecast_cases", "high_from",
