@@ -107,3 +107,15 @@ else:
                        file_name=f"sites_{district.replace(' ', '_')}_{week}.csv")
     st.caption("Sites are ranked across Selangor using the 2-week forecast, people living nearby, bare earth, "
                "standing water and size. Rank 1 is the highest priority.")
+
+st.header("Weekly report")
+language = st.radio("Language", ["en", "ms"], horizontal=True,
+                    format_func=lambda code: "English" if code == "en" else "Bahasa Melayu")
+try:
+    report = from_api("/report", week=week, language=language)
+except requests.HTTPError:
+    st.write("There is no report for this week yet.")
+else:
+    st.download_button("Download report", report["text"], file_name=f"denguewatch_report_{week}_{language}.md")
+    with st.container(border=True):
+        st.markdown(report["text"])

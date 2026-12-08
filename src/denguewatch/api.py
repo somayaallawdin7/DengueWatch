@@ -4,8 +4,8 @@ import geopandas as gpd
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
+from denguewatch.config import OUTPUTS_DIR
 from denguewatch.geo.boundaries import DISTRICTS_GEOJSON
-from denguewatch.weekly_update import OUTPUTS_DIR
 
 app = FastAPI(title="DengueWatch API")
 
@@ -73,3 +73,14 @@ def sites(week: str = None, district: str = None, limit: int = 50):
         table = table[table["district"] == district]
     table = table.sort_values("rank").head(limit)
     return json.loads(table.to_json())
+
+
+@app.get("/report")
+def report(week: str = None, language: str = "en"):
+    if language not in ("en", "ms"):
+        raise HTTPException(404, "language must be en (English) or ms (Malay)")
+    folder = week_folder(week)
+    report_file = folder / f"report_{language}.md"
+    if not report_file.exists():
+        raise HTTPException(404, f"no report for {folder.name}, run python -m denguewatch.weekly_report")
+    return {"week": folder.name, "language": language, "text": report_file.read_text()}

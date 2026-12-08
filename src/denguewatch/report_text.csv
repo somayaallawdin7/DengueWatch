@@ -1,0 +1,38 @@
+key,english,malay
+title,DengueWatch Selangor: weekly dengue outlook,DengueWatch Selangor: tinjauan denggi mingguan
+data_up_to,Case data up to week {week} of {year} (week starting {start}).,Data kes sehingga minggu {week} tahun {year} (minggu bermula {start}).
+forecast_for,Forecasts are for week {near_week} of {near_year} (2 weeks ahead) and week {far_week} of {far_year} (4 weeks ahead).,Ramalan adalah untuk minggu {near_week} tahun {near_year} (2 minggu ke hadapan) dan minggu {far_week} tahun {far_year} (4 minggu ke hadapan).
+watch_heading,Districts to watch,Daerah yang perlu diberi perhatian
+watch_line,"**{district}**: {risk} risk in {weeks} weeks, about {cases} cases (high from {high_from}).","**{district}**: risiko {risk} dalam {weeks} minggu, kira-kira {cases} kes (tinggi bermula {high_from})."
+main_reasons,Main reasons: {reasons}.,Sebab utama: {reasons}.
+reason_up,{reason} (up {percent}%),{reason} (naik {percent}%)
+reason_down,{reason} (down {percent}%),{reason} (turun {percent}%)
+no_district,No district is forecast above its usual range.,Tiada daerah yang diramal melebihi julat biasanya.
+all_heading,All districts,Semua daerah
+column_district,District,Daerah
+column_in_weeks,In {weeks} weeks,Dalam {weeks} minggu
+risk_normal,normal,biasa
+risk_high,high,tinggi
+risk_very_high,very high,sangat tinggi
+sites_heading,Construction sites to inspect first,Tapak pembinaan untuk diperiksa dahulu
+sites_intro,The {count} newly cleared sites with the highest priority across Selangor:,{count} tapak yang baru dibersihkan dengan keutamaan tertinggi di seluruh Selangor:
+site_line,"{rank}. {site_id}, {district}: {area} ha, about {people} people within 1 km, {bare}% still bare earth. [Map]({link})","{rank}. {site_id}, {district}: {area} hektar, kira-kira {people} penduduk dalam lingkungan 1 km, {bare}% masih tanah terdedah. [Peta]({link})"
+about_heading,About this report,Tentang laporan ini
+about_forecast,"These are forecasts from a model trained on past weekly cases, weather and newly cleared land. They can be wrong, especially in districts with few cases.","Ini adalah ramalan daripada model yang dilatih menggunakan data kes mingguan, cuaca dan tanah yang baru dibersihkan. Ramalan boleh tersilap, terutamanya di daerah yang mempunyai sedikit kes."
+about_reasons,The reasons explain why a forecast is higher or lower than the district's average over the last 4 weeks.,Sebab-sebab ini menerangkan mengapa ramalan lebih tinggi atau lebih rendah daripada purata daerah dalam 4 minggu lepas.
+sources,"Sources: JKN Selangor weekly dengue reports, Open-Meteo (ERA5) weather, Google Dynamic World land cover and WorldPop population.","Sumber: laporan denggi mingguan JKN Selangor, cuaca Open-Meteo (ERA5), litupan tanah Google Dynamic World dan data penduduk WorldPop."
+district,usual pattern in this district,corak biasa di daerah ini
+log_average_last_4_weeks,cases in the last 4 weeks,kes dalam 4 minggu lepas
+latest_week_vs_average,latest week compared with the 4-week average,minggu terkini berbanding purata 4 minggu
+one_week_before_vs_average,the week before compared with the 4-week average,minggu sebelumnya berbanding purata 4 minggu
+two_weeks_before_vs_average,two weeks before compared with the 4-week average,dua minggu sebelumnya berbanding purata 4 minggu
+three_weeks_before_vs_average,three weeks before compared with the 4-week average,tiga minggu sebelumnya berbanding purata 4 minggu
+last_8_weeks_vs_last_4_weeks,trend over the last 8 weeks,trend dalam 8 minggu lepas
+last_52_weeks_vs_last_4_weeks,recent cases compared with the past year,kes terkini berbanding setahun lepas
+target_week_of_year,time of year,masa dalam tahun
+rainfall_last_4_weeks_mm,rainfall in the last 4 weeks,hujan dalam 4 minggu lepas
+rainfall_4_weeks_before_that_mm,rainfall 5 to 8 weeks ago,hujan 5 hingga 8 minggu lalu
+humidity_last_4_weeks_pct,humidity in the last 4 weeks,kelembapan dalam 4 minggu lepas
+humidity_4_weeks_before_that_pct,humidity 5 to 8 weeks ago,kelembapan 5 hingga 8 minggu lalu
+temperature_last_4_weeks_c,temperature in the last 4 weeks,suhu dalam 4 minggu lepas
+newly_cleared_share_pct,newly cleared land,tanah yang baru dibersihkan

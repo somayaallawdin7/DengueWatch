@@ -15,6 +15,19 @@ from denguewatch import api
 APP_FILE = Path(__file__).parents[1] / "src" / "denguewatch" / "app.py"
 
 
+class ResponseLikeRequests:
+    def __init__(self, test_response):
+        self.status_code = test_response.status_code
+        self.data = test_response.json()
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code} error")
+
+    def json(self):
+        return self.data
+
+
 def write_fake_week(folder):
     folder.mkdir()
     summary = {"latest_data_year": 2026, "latest_data_week": 47, "latest_data_week_start": "2026-11-22"}
@@ -52,6 +65,7 @@ def write_fake_week(folder):
         "longitude": [101.5, 101.6],
     }, geometry=[Point(101.5, 3.3).buffer(0.001), Point(101.6, 3.2).buffer(0.001)], crs=4326)
     sites.to_file(folder / "sites.geojson", driver="GeoJSON")
+    (folder / "report_en.md").write_text("# Weekly report\n\nGombak is high risk.\n")
 
 
 @pytest.fixture
@@ -67,7 +81,7 @@ def app(tmp_path, monkeypatch):
     api_client = TestClient(api.app)
 
     def get_from_test_api(url, params=None, timeout=None):
-        return api_client.get(url.replace("http://localhost:8000", ""), params=params)
+        return ResponseLikeRequests(api_client.get(url.replace("http://localhost:8000", ""), params=params))
 
     monkeypatch.setattr(requests, "get", get_from_test_api)
     st.cache_data.clear()
@@ -97,6 +111,16 @@ def test_district_without_sites(app):
     app.selectbox[0].set_value("Sepang").run()
     page_text = " ".join(element.value for element in app.markdown)
     assert "No newly cleared sites" in page_text
+
+
+def test_report_in_english_and_missing_malay_report(app):
+    app.run()
+    page_text = " ".join(element.value for element in app.markdown)
+    assert "Gombak is high risk." in page_text
+    app.radio[0].set_value("ms").run()
+    assert not app.exception
+    page_text = " ".join(element.value for element in app.markdown)
+    assert "There is no report for this week yet." in page_text
 
 
 def test_message_when_api_is_not_running(app, monkeypatch):

@@ -4,7 +4,8 @@ import pandas as pd
 from denguewatch.features.forecast_features import FEATURE_COLUMNS, forecast_table
 from denguewatch.ingest.build_weekly_cases import epi_weeks_between
 from denguewatch.models.lightgbm_forecast import feature_contributions, forecast_latest_week
-from denguewatch.weekly_update import FEATURE_NAMES, district_forecasts, risk_thresholds
+from denguewatch.weekly_report import report_texts
+from denguewatch.weekly_update import district_forecasts, risk_thresholds
 
 
 def weekly_tables(weeks=120):
@@ -22,7 +23,8 @@ def weekly_tables(weeks=120):
 
 
 def test_every_feature_has_a_plain_name():
-    assert set(FEATURE_NAMES) == set(FEATURE_COLUMNS)
+    assert set(FEATURE_COLUMNS) <= set(report_texts("en"))
+    assert set(FEATURE_COLUMNS) <= set(report_texts("ms"))
 
 
 def test_risk_thresholds_are_per_district():
