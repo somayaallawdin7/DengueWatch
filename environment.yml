@@ -16,6 +16,11 @@ dependencies:
   - matplotlib
   - jupyterlab
   - pytest
+  - fastapi
+  - uvicorn
+  - httpx
+  - streamlit
+  - pydeck
   - pip
   - pip:
       - -e .
