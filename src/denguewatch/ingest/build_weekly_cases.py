@@ -43,9 +43,9 @@ def previous_week_counts(reports):
 
 def last_year_cumulatives(reports):
     last_year = reports["report_year"] - 1
-    week = [min(report_week, weeks_in_year(year)) for year, report_week in zip(last_year, reports["report_week"])]
+    weeks = [min(report_week, weeks_in_year(year)) for year, report_week in zip(last_year, reports["report_week"])]
     cumulatives = pd.DataFrame({"district": reports["district"], "epi_year": last_year,
-                                "epi_week": week, "cumulative": reports["cumulative_last_year"]})
+                                "epi_week": weeks, "cumulative": reports["cumulative_last_year"]})
     return cumulatives.drop_duplicates(subset=WEEK_KEY).reset_index(drop=True)
 
 
@@ -69,16 +69,20 @@ def pick_best_source(candidates):
             .drop(columns="source_rank"))
 
 
-def epi_weeks_between(first, last):
-    weeks, (year, week) = [], first
-    while (year, week) <= last:
+def epi_weeks_between(first_week, last_week):
+    weeks = []
+    year, week = first_week
+    while (year, week) <= last_week:
         weeks.append((year, week))
-        year, week = (year + 1, 1) if week == weeks_in_year(year) else (year, week + 1)
+        if week == weeks_in_year(year):
+            year, week = year + 1, 1
+        else:
+            week += 1
     return weeks
 
 
-def all_district_weeks(first, last):
-    weeks = pd.DataFrame(epi_weeks_between(first, last), columns=["epi_year", "epi_week"])
+def all_district_weeks(first_week, last_week):
+    weeks = pd.DataFrame(epi_weeks_between(first_week, last_week), columns=["epi_year", "epi_week"])
     districts = pd.DataFrame({"district": SELANGOR_DISTRICTS})
     return districts.merge(weeks, how="cross")[WEEK_KEY]
 
@@ -99,8 +103,11 @@ def build_weekly_cases(reports, first_week=(2021, 1)):
 
 def revision_summary(reports, later_source):
     reports = drop_duplicate_reports(reports)
-    later_counts = {"previous_week": previous_week_counts, "cumulative_difference": cumulative_difference_counts}[later_source]
-    pairs = direct_counts(reports).merge(later_counts(reports), on=WEEK_KEY, suffixes=("_first", "_later"))
+    if later_source == "previous_week":
+        later_counts = previous_week_counts(reports)
+    else:
+        later_counts = cumulative_difference_counts(reports)
+    pairs = direct_counts(reports).merge(later_counts, on=WEEK_KEY, suffixes=("_first", "_later"))
     difference = pairs["cases_later"] - pairs["cases_first"]
     return {
         "pairs": len(pairs),
@@ -141,12 +148,17 @@ def missing_week_totals(reports, weekly):
     missing = weekly[weekly["cases"].isna()]
     rows = []
     for (district, year), group in missing.groupby(["district", "epi_year"]):
-        for first, last in consecutive_runs(group["epi_week"].tolist()):
-            before = 0 if first == 1 else cumulative_at.get((district, year, first - 1))
-            at_end = cumulative_at.get((district, year, last))
-            total = None if before is None or at_end is None else int(at_end - before)
-            rows.append({"district": district, "epi_year": year, "first_week": first,
-                         "last_week": last, "weeks": last - first + 1, "total_cases": total})
+        for first_week, last_week in consecutive_runs(group["epi_week"].tolist()):
+            if first_week == 1:
+                before = 0
+            else:
+                before = cumulative_at.get((district, year, first_week - 1))
+            at_end = cumulative_at.get((district, year, last_week))
+            total = None
+            if before is not None and at_end is not None:
+                total = int(at_end - before)
+            rows.append({"district": district, "epi_year": year, "first_week": first_week,
+                         "last_week": last_week, "weeks": last_week - first_week + 1, "total_cases": total})
     return pd.DataFrame(rows)
 
 
@@ -171,7 +183,7 @@ def main():
 
     print("\nFirst published count vs later count:")
     for later_source in ["previous_week", "cumulative_difference"]:
-        print(f"  vs {later_source:16s}", revision_summary(reports, later_source))
+        print("  vs", later_source, revision_summary(reports, later_source))
 
     known_totals = int(gaps["total_cases"].notna().sum()) if not gaps.empty else 0
     print(f"\n{len(gaps)} gaps (all districts), total known for {known_totals} -> {MISSING_WEEK_TOTALS_CSV.name}")

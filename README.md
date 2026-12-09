@@ -100,6 +100,8 @@ conda activate denguewatch
 pytest
 ```
 
+The same tests run on GitHub Actions on every push to `main` and on every pull request (`.github/workflows/tests.yml`). They use small made-up data, so they don't need the downloaded data or an Earth Engine account.
+
 ## Roadmap
 
 1. Weekly dengue dataset for Selangor's 9 districts (from JKN Selangor PDFs)

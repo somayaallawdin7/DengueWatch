@@ -34,8 +34,12 @@ WEEKLY_AGGREGATION = {
 
 
 def default_end_date(today=None):
-    latest_available = (today or date.today()) - timedelta(days=ARCHIVE_DELAY_DAYS)
-    return latest_available - timedelta(days=(latest_available.weekday() - 5) % 7)
+    if today is None:
+        today = date.today()
+    end = today - timedelta(days=ARCHIVE_DELAY_DAYS)
+    while end.weekday() != 5:
+        end -= timedelta(days=1)
+    return end
 
 
 def request_params(latitude, longitude, start, end):
@@ -91,9 +95,12 @@ def download_points(points, start, end):
                 fetch_point(session, point.latitude, point.longitude, start, end).to_csv(csv_path, index=False)
                 status = "downloaded"
                 time.sleep(PAUSE_BETWEEN_REQUESTS_SECONDS)
-            print(f"[{position:2d}/{len(points)}] {status:10s} {point.district:15s} {point.latitude}, {point.longitude}")
+            print(f"[{position}/{len(points)}]", status, point.district, point.latitude, point.longitude)
             daily = pd.read_csv(csv_path, parse_dates=["date"])
-            point_tables.append(daily.assign(district=point.district, latitude=point.latitude, longitude=point.longitude))
+            daily["district"] = point.district
+            daily["latitude"] = point.latitude
+            daily["longitude"] = point.longitude
+            point_tables.append(daily)
     return pd.concat(point_tables, ignore_index=True)
 
 
@@ -104,13 +111,13 @@ def district_daily_means(point_daily):
 def to_epi_weeks(daily):
     daily = daily.copy()
     epi_weeks = [epi_week_of(day) for day in pd.to_datetime(daily["date"]).dt.date]
-    daily["epi_year"], daily["epi_week"] = zip(*epi_weeks)
+    daily["epi_year"] = [year for year, week in epi_weeks]
+    daily["epi_week"] = [week for year, week in epi_weeks]
 
-    weekly = daily.groupby(["district", "epi_year", "epi_week"], as_index=False).agg(
-        **{column: (column, method) for column, method in WEEKLY_AGGREGATION.items()},
-        days=("date", "count"),
-    )
-    weekly = weekly[weekly["days"] == 7].drop(columns="days")
+    by_week = daily.groupby(["district", "epi_year", "epi_week"])
+    weekly = by_week.agg(WEEKLY_AGGREGATION)
+    weekly["days"] = by_week["date"].count()
+    weekly = weekly[weekly["days"] == 7].drop(columns="days").reset_index()
     return weekly.round({"rainfall_mm": 1, "temperature_mean_c": 2, "temperature_max_c": 2,
                          "temperature_min_c": 2, "humidity_mean_pct": 1})
 

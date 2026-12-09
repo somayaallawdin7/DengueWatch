@@ -24,8 +24,6 @@ PROBABILITY_THRESHOLD = 0.5
 MIN_OBSERVED_SHARE_PCT = 30
 SCALE_METRES = 20
 FIRST_PERIOD_END = (2021, 4)
-SQUARE_METRES_PER_HECTARE = 10_000
-PAUSE_BETWEEN_REQUESTS_SECONDS = 2
 MAX_ATTEMPTS = 3
 
 
@@ -42,7 +40,7 @@ def mean_probabilities(region, end):
     start = end - timedelta(weeks=WINDOW_WEEKS)
     images = ee.ImageCollection(DYNAMIC_WORLD).filterBounds(region).filterDate(start.isoformat(), end.isoformat())
     enough_views = images.select("bare").count().gte(MIN_CLEAR_OBSERVATIONS)
-    mean = images.select(["bare", "built", *VEGETATION_BANDS]).mean().updateMask(enough_views)
+    mean = images.select(["bare", "built"] + VEGETATION_BANDS).mean().updateMask(enough_views)
     vegetation = mean.select(VEGETATION_BANDS).reduce(ee.Reducer.sum()).rename("vegetation")
     return mean.select(["bare", "built"]).addBands(vegetation)
 
@@ -66,7 +64,7 @@ def land_change(region, epi_year, epi_week):
 
 def cleared_land_areas(region, epi_year, epi_week):
     change = land_change(region, epi_year, epi_week)
-    pixel_hectares = ee.Image.pixelArea().divide(SQUARE_METRES_PER_HECTARE)
+    pixel_hectares = ee.Image.pixelArea().divide(10_000)
     return ee.Image.cat([
         pixel_hectares.updateMask(change.select("observed")).rename("observed_ha"),
         pixel_hectares.updateMask(change.select("was_vegetation")).rename("vegetation_year_before_ha"),
@@ -115,7 +113,7 @@ def download_periods(periods):
                 print(f"  {epi_year}-W{epi_week:02d} failed ({error}); retrying")
                 time.sleep(30 * attempt)
         print(f"[{number}/{len(periods)}] {epi_year}-W{epi_week:02d} done in {time.monotonic() - started:.0f}s")
-        time.sleep(PAUSE_BETWEEN_REQUESTS_SECONDS)
+        time.sleep(2)
 
 
 def combine_periods(periods):

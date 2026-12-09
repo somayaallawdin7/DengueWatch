@@ -18,7 +18,7 @@ def add_weather_lags(weather, lags, columns=WEATHER_COLUMNS):
     return weather
 
 
-def load_cases_with_weather(lags=range(0)):
+def load_cases_with_weather(lags=()):
     cases = pd.read_parquet(WEEKLY_CASES_PARQUET)
     weather = add_weather_lags(pd.read_parquet(WEEKLY_WEATHER_PARQUET), lags)
     table = cases.merge(weather, on=WEEK_KEY, how="left", validate="one_to_one")
