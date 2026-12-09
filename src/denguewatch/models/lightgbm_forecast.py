@@ -42,7 +42,8 @@ def forecast_cases(model, rows):
 def forecast_latest_week(table, year, week):
     rows = table[(table["forecast_year"] == year) & (table["forecast_week"] == week)].copy()
     weeks_ahead = int(rows["weeks_ahead"].iloc[0])
-    rows["target_week_of_year"] = epi_week_of(epi_week_start(year, week) + timedelta(weeks=weeks_ahead))[1]
+    target_year, target_week = epi_week_of(epi_week_start(year, week) + timedelta(weeks=weeks_ahead))
+    rows["target_week_of_year"] = target_week
     model = train_model(training_rows(table, rows["week_index"].max()))
     return model, rows
 

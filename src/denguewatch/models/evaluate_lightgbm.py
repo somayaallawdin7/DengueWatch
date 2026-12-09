@@ -11,7 +11,7 @@ from denguewatch.models.lightgbm_forecast import week_by_week_forecasts
 
 RESULTS_DIR = PROJECT_ROOT / "reports" / "results"
 WEEKS_AHEAD_OPTIONS = [2, 4]
-MODELS = [*BASELINE_MODELS, "lightgbm"]
+MODELS = BASELINE_MODELS + ["lightgbm"]
 
 
 def evaluate(weekly_cases, weekly_weather, cleared_land, period):

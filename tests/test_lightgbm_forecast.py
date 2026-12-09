@@ -8,11 +8,11 @@ from denguewatch.models.lightgbm_forecast import training_rows
 
 def weekly_tables(cases, first_week=(2025, 1)):
     weeks = epi_weeks_between(first_week, (2030, 1))[:len(cases)]
-    key = pd.DataFrame({"district": "Petaling",
-                        "epi_year": [year for year, week in weeks],
-                        "epi_week": [week for year, week in weeks]})
-    weekly_cases = key.assign(cases=pd.array(cases, dtype="Int64"))
-    weekly_weather = key.assign(rainfall_mm=10.0, humidity_mean_pct=80.0, temperature_mean_c=27.0)
+    week_rows = pd.DataFrame({"district": "Petaling",
+                              "epi_year": [year for year, week in weeks],
+                              "epi_week": [week for year, week in weeks]})
+    weekly_cases = week_rows.assign(cases=pd.array(cases, dtype="Int64"))
+    weekly_weather = week_rows.assign(rainfall_mm=10.0, humidity_mean_pct=80.0, temperature_mean_c=27.0)
     return weekly_cases, weekly_weather
 
 
@@ -46,7 +46,8 @@ def test_forecast_features_are_relative_to_the_recent_average():
 
 def test_cleared_land_is_carried_forward_only_until_the_next_measurement():
     weekly_cases, weekly_weather = weekly_tables(list(range(10, 20)))
-    cleared_land = pd.DataFrame({"district": "Petaling", "epi_year": 2025, "epi_week": [2], "newly_cleared_share_pct": [1.5]})
+    cleared_land = pd.DataFrame({"district": "Petaling", "epi_year": 2025, "epi_week": [2],
+                                 "newly_cleared_share_pct": [1.5]})
     table = forecast_table(weekly_cases, weekly_weather, weeks_ahead=2, cleared_land=cleared_land)
     values = table.set_index("forecast_week")["newly_cleared_share_pct"]
     assert np.isnan(values[1])

@@ -106,7 +106,7 @@ def download_all(manifest, output_dir, limit=None):
                 except Exception as error:
                     status, error_message = "failed", str(error)[:200]
                 time.sleep(PAUSE_BETWEEN_REQUESTS_SECONDS)
-            print(f"[{position:3d}/{len(entries)}] {status:15s} {entry.local_name} {error_message}")
+            print(f"[{position}/{len(entries)}]", status, entry.local_name, error_message)
 
             content = target.read_bytes() if target.exists() else b""
             log_rows.append({

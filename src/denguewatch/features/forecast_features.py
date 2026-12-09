@@ -9,21 +9,21 @@ RECENT_WEEK_COLUMNS = {
     2: "two_weeks_before_vs_average",
     3: "three_weeks_before_vs_average",
 }
-WEATHER_FEATURES = [
+FEATURE_COLUMNS = [
+    "district",
+    "log_average_last_4_weeks",
+    "latest_week_vs_average",
+    "one_week_before_vs_average",
+    "two_weeks_before_vs_average",
+    "three_weeks_before_vs_average",
+    "last_8_weeks_vs_last_4_weeks",
+    "last_52_weeks_vs_last_4_weeks",
+    "target_week_of_year",
     "rainfall_last_4_weeks_mm",
     "rainfall_4_weeks_before_that_mm",
     "humidity_last_4_weeks_pct",
     "humidity_4_weeks_before_that_pct",
     "temperature_last_4_weeks_c",
-]
-FEATURE_COLUMNS = [
-    "district",
-    "log_average_last_4_weeks",
-    *RECENT_WEEK_COLUMNS.values(),
-    "last_8_weeks_vs_last_4_weeks",
-    "last_52_weeks_vs_last_4_weeks",
-    "target_week_of_year",
-    *WEATHER_FEATURES,
     "newly_cleared_share_pct",
 ]
 CLEARED_LAND_FILL_WEEKS = 3
@@ -34,9 +34,12 @@ def weather_summaries(weekly_weather):
     by_district = weather.groupby("district")
 
     summaries = weather[WEEK_KEY].copy()
-    summaries["rainfall_last_4_weeks_mm"] = by_district["rainfall_mm"].transform(lambda values: values.rolling(4).sum())
-    summaries["humidity_last_4_weeks_pct"] = by_district["humidity_mean_pct"].transform(lambda values: values.rolling(4).mean())
-    summaries["temperature_last_4_weeks_c"] = by_district["temperature_mean_c"].transform(lambda values: values.rolling(4).mean())
+    summaries["rainfall_last_4_weeks_mm"] = by_district["rainfall_mm"].transform(
+        lambda values: values.rolling(4).sum())
+    summaries["humidity_last_4_weeks_pct"] = by_district["humidity_mean_pct"].transform(
+        lambda values: values.rolling(4).mean())
+    summaries["temperature_last_4_weeks_c"] = by_district["temperature_mean_c"].transform(
+        lambda values: values.rolling(4).mean())
 
     by_district = summaries.groupby("district")
     summaries["rainfall_4_weeks_before_that_mm"] = by_district["rainfall_last_4_weeks_mm"].shift(4)
@@ -48,7 +51,7 @@ def latest_cleared_land(weekly_cases, cleared_land):
     weekly = weekly_cases.sort_values(WEEK_KEY).reset_index(drop=True)
     if cleared_land is None:
         return pd.Series(np.nan, index=weekly.index)
-    measured = weekly[WEEK_KEY].merge(cleared_land[[*WEEK_KEY, "newly_cleared_share_pct"]], on=WEEK_KEY, how="left")
+    measured = weekly[WEEK_KEY].merge(cleared_land[WEEK_KEY + ["newly_cleared_share_pct"]], on=WEEK_KEY, how="left")
     return measured.groupby("district")["newly_cleared_share_pct"].ffill(limit=CLEARED_LAND_FILL_WEEKS)
 
 

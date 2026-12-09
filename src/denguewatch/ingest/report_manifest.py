@@ -54,9 +54,9 @@ def entries_from_site(lines):
     return entries
 
 
-def entries_from_wayback(cdx_lines):
+def entries_from_wayback(wayback_lines):
     entries = []
-    for line in cdx_lines:
+    for line in wayback_lines:
         fields = line.split()
         if len(fields) < 2 or not WEEKLY_REPORT_PATTERN.search(fields[1]):
             continue
@@ -71,8 +71,8 @@ def entries_from_wayback(cdx_lines):
     return entries
 
 
-def build_manifest(site_lines, cdx_lines):
-    entries = entries_from_site(site_lines) + entries_from_wayback(cdx_lines)
+def build_manifest(site_lines, wayback_lines):
+    entries = entries_from_site(site_lines) + entries_from_wayback(wayback_lines)
     manifest = pd.DataFrame([asdict(entry) for entry in entries])
     manifest["from_site"] = manifest["source"] == "site"
     manifest = (manifest

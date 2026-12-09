@@ -24,7 +24,7 @@ SHORT_FORMS = {"TMN": "TAMAN", "APPT": "APARTMENT", "APT": "APARTMENT", "KG": "K
 COMMON_WORDS = {"JALAN", "TAMAN", "KAMPUNG", "BANDAR", "APARTMENT", "FLAT", "SRI", "SERI", "BARU",
                 "INDAH", "RUMAH", "KEDAI", "PANGSAPURI", "KONDO", "COURT", "PERDANA", "UTAMA", "JAYA"}
 PARTS_TO_REMOVE = [r"^E\d+\.\s*", r"\(.*?\)", r"\[.*?\]", r"\bBLOK\b.*$", r"\bFASA\s+\w+", r"\bZON\s+\w+",
-          r"\bLOT\s+\d+", r"\bSEKSYEN\s+\d+\b", r"\b\d+\b", r","]
+                   r"\bLOT\s+\d+", r"\bSEKSYEN\s+\d+\b", r"\b\d+\b", r","]
 
 
 def download_pages(folder):
@@ -116,7 +116,8 @@ def search_names(name):
     names = [" ".join(words)]
     for size in [3, 2]:
         shorter = " ".join(words[-size:])
-        if len(words) > size and shorter not in names and not set(shorter.split()) <= COMMON_WORDS:
+        only_common_words = all(word in COMMON_WORDS for word in words[-size:])
+        if len(words) > size and shorter not in names and not only_common_words:
             names.append(shorter)
     return names
 
@@ -135,7 +136,10 @@ def geocode(name, cache, session):
                 cache[query] = {"latitude": float(results[0]["lat"]), "longitude": float(results[0]["lon"])}
             time.sleep(1.1)
         if cache[query]:
-            return {**cache[query], "matched_name": query, "exact_match": query == names[0]}
+            location = dict(cache[query])
+            location["matched_name"] = query
+            location["exact_match"] = query == names[0]
+            return location
     return {"latitude": None, "longitude": None, "matched_name": None, "exact_match": False}
 
 

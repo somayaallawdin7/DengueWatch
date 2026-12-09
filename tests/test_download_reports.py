@@ -22,7 +22,6 @@ class FakeResponse:
 
 
 class FakeSession:
-
     def __init__(self, script):
         self.script = list(script)
         self.calls = 0
@@ -85,9 +84,9 @@ BOT_CHECK_PAGE = FakeResponse(content=b"<!doctype html>Please wait...")
 
 
 def test_falls_back_to_biggest_capture():
-    cdx_listing = FakeResponse(text="20230322095715 1235\n20230402140120 745\n"
+    wayback_listing = FakeResponse(text="20230322095715 1235\n20230402140120 745\n"
                                     "20230515194140 488024\n20230929104013 1240")
-    session = FakeSession([BOT_CHECK_PAGE, cdx_listing, FakeResponse()])
+    session = FakeSession([BOT_CHECK_PAGE, wayback_listing, FakeResponse()])
     content, used_url = download_reports.fetch_with_fallback(session, ARCHIVE_ENTRY)
     assert content.startswith(b"%PDF")
     assert "20230515194140id_" in used_url

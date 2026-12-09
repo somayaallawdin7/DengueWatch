@@ -19,7 +19,8 @@ def load_selangor_districts(geojson_path=MALAYSIA_DISTRICTS_GEOJSON):
     if selangor["district"].isna().any() or len(selangor) != len(DISTRICT_BY_CODE):
         raise ValueError(f"unexpected Selangor districts in the map: {list(selangor['adm2_pcode'])}")
     selangor = selangor.rename(columns={"adm2_pcode": "district_code", "area_sqkm": "area_km2"})
-    return selangor[["district", "district_code", "area_km2", "geometry"]].sort_values("district").reset_index(drop=True)
+    selangor = selangor[["district", "district_code", "area_km2", "geometry"]]
+    return selangor.sort_values("district").reset_index(drop=True)
 
 
 def grid_points_inside(polygon, grid_step=ERA5_LAND_GRID_STEP_DEGREES):

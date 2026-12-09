@@ -9,8 +9,8 @@ REFERENCE_MODEL = "same_as_latest_week"
 
 
 def period_of(epi_year, epi_week):
-    for period, (first, last) in EVALUATION_PERIODS.items():
-        if first <= (epi_year, epi_week) <= last:
+    for period, (first_week, last_week) in EVALUATION_PERIODS.items():
+        if first_week <= (epi_year, epi_week) <= last_week:
             return period
     return "training"
 
