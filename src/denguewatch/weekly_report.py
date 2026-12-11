@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-import geopandas as gpd
 import pandas as pd
 
 from denguewatch.config import OUTPUTS_DIR
@@ -34,7 +33,7 @@ def weekly_report(folder, language):
     summary = json.loads((folder / "summary.json").read_text())
     forecasts = pd.read_csv(folder / "forecasts.csv")
     reasons = pd.read_csv(folder / "reasons.csv")
-    sites = gpd.read_file(folder / "sites.geojson").sort_values("rank").head(SITES_IN_REPORT)
+    sites = pd.read_csv(folder / "site_scores.csv").sort_values("rank").head(SITES_IN_REPORT)
     two_weeks_ahead = forecasts[forecasts["weeks_ahead"] == 2].iloc[0]
     four_weeks_ahead = forecasts[forecasts["weeks_ahead"] == 4].iloc[0]
 

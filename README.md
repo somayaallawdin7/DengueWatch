@@ -4,15 +4,16 @@
 
 Existing tools (iDengue, outbreak.my) show where dengue *has been*. DengueWatch forecasts where it *will be* 2–4 weeks ahead, per district, and ranks construction sites for health-team inspection.
 
-> 🚧 Work in progress. Current step: monitoring, retraining and deployment (MLOps).
+> 🚧 Work in progress. Current step: deployment (MLOps).
 
 ## Project structure
 
 ```
 data/
-  raw/          downloaded source files (not in Git)
-  interim/      extracted, not yet cleaned
-  processed/    model-ready datasets
+  raw/          downloaded source files (not in Git, except the small cleared land measurements)
+  interim/      numbers read from the report PDFs
+  processed/    model-ready datasets and construction site shapes
+  outputs/      results of every weekly run, and how far each forecast was from the real count
 src/denguewatch/
   config.py         paths and constants
   epiweek.py        epidemiological week calendar
@@ -22,6 +23,7 @@ src/denguewatch/
   sites/            construction sites from satellite data, ranking and checks
   weekly_update.py  weekly forecasts, risk levels, reasons and site list
   weekly_report.py  weekly report in English and Malay
+  monitoring.py     compares past forecasts with the cases that were later reported
   report_text.csv   every sentence of the report, in English and Malay side by side
   api.py            FastAPI service that serves the saved weekly results
   app.py            Streamlit web app, reads everything from the API
@@ -62,7 +64,7 @@ python -m denguewatch.ingest.collect_idengue_outbreaks    # today's lists -> dat
 python -m denguewatch.sites.check_against_outbreaks 2026 47 2026-12-07
 ```
 
-Every week, after new case data arrives, one command saves the forecasts (2 and 4 weeks ahead), risk levels, the reasons behind each forecast, the ranked sites and a short report in English and Malay to `data/outputs/<year>_W<week>/`:
+Every week, after new case data arrives, one command saves the forecasts (2 and 4 weeks ahead), risk levels, the reasons behind each forecast, the site scores and a short report in English and Malay to `data/outputs/<year>_W<week>/`. Site shapes are not copied into every week: they stay in `data/processed/construction_sites/` and only change when sites are found again, every four weeks.
 
 ```bash
 python -m denguewatch.weekly_update
@@ -101,6 +103,27 @@ pytest
 ```
 
 The same tests run on GitHub Actions on every push to `main` and on every pull request (`.github/workflows/tests.yml`). They use small made-up data, so they don't need the downloaded data or an Earth Engine account.
+
+## Weekly run
+
+`.github/workflows/weekly_update.yml` runs on GitHub every Wednesday and Saturday (and by hand from the Actions tab), so no laptop has to be on:
+
+1. looks for the next weekly report on the JKN Selangor site and reads it (`python -m denguewatch.ingest.fetch_new_reports`)
+2. rebuilds the weekly cases and downloads the weather
+3. measures newly cleared land and, every four weeks, finds construction sites again (Earth Engine)
+4. makes the forecasts, site scores and reports, unless that week is already done
+5. compares every earlier forecast whose week has now been reported with the real count (`python -m denguewatch.monitoring`). The run fails, and GitHub sends an email, if over the last 8 weeks the error is more than 1.5 times the validation error
+6. saves the new data and results back to this repository
+
+If the report is not out yet, the run stops after step 1 without changing anything, and tries again at the next run. Earth Engine signs in with a service account whose key is kept in the repository secret `EARTH_ENGINE_KEY`.
+
+## Data sources
+
+- Weekly dengue cases: JKN Selangor weekly reports (jknselangor.moh.gov.my); 2021 to 2025 from copies kept by the Internet Archive
+- Weather: Open-Meteo historical weather API (ERA5 and ERA5-Land, CC BY 4.0)
+- District boundaries: Malaysia Subnational Administrative Boundaries, UNHCR on HDX (CC BY-IGO)
+- Land cover: Google Dynamic World (CC BY 4.0), read through Google Earth Engine
+- Population: WorldPop (CC BY 4.0)
 
 ## Roadmap
 

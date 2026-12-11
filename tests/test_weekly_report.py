@@ -1,9 +1,7 @@
 import json
 from string import Formatter
 
-import geopandas as gpd
 import pandas as pd
-from shapely.geometry import Point
 
 from denguewatch.weekly_report import TEXT_FILE, weekly_report, write_reports
 
@@ -31,7 +29,7 @@ def write_fake_week(folder, risk_levels):
         "weeks_ahead": [2, 2],
         "effect_pct": [4.7, -1.2],
     }).to_csv(folder / "reasons.csv", index=False)
-    gpd.GeoDataFrame({
+    pd.DataFrame({
         "rank": [1],
         "site_id": ["S0001"],
         "district": ["Gombak"],
@@ -40,7 +38,7 @@ def write_fake_week(folder, risk_levels):
         "bare_share_pct": [72.1],
         "latitude": [3.31808],
         "longitude": [101.54858],
-    }, geometry=[Point(101.54858, 3.31808).buffer(0.001)], crs=4326).to_file(folder / "sites.geojson", driver="GeoJSON")
+    }).to_csv(folder / "site_scores.csv", index=False)
 
 
 def test_every_sentence_has_both_languages_with_the_same_placeholders():

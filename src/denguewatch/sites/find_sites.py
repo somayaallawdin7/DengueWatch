@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import ee
 import geopandas as gpd
 
-from denguewatch.config import MALAYSIA_METRIC_CRS, PROCESSED_DIR
+from denguewatch.config import MALAYSIA_METRIC_CRS, SITES_DIR
 from denguewatch.epiweek import epi_week_of, epi_week_start
 from denguewatch.geo.boundaries import DISTRICTS_GEOJSON
 from denguewatch.ingest.build_cleared_land import (
@@ -16,7 +16,6 @@ from denguewatch.ingest.build_cleared_land import (
     window_end_date,
 )
 
-SITES_DIR = PROCESSED_DIR / "construction_sites"
 WORLDPOP = "WorldPop/GP/100m/R2025A/v1/pop"
 MIN_SITE_HECTARES = 1
 
@@ -94,12 +93,15 @@ def find_sites(year, week):
 
 
 if __name__ == "__main__":
-    ee.Initialize()
     if len(sys.argv) == 3:
         year, week = int(sys.argv[1]), int(sys.argv[2])
     else:
         year, week = period_end_weeks(FIRST_PERIOD_END, date.today())[-1]
+    if site_path(year, week).exists():
+        print("sites for", year, week, "already found")
+        sys.exit()
 
+    ee.Initialize()
     sites = find_sites(year, week)
     SITES_DIR.mkdir(parents=True, exist_ok=True)
     sites.to_file(site_path(year, week), driver="GeoJSON")
