@@ -117,6 +117,10 @@ The same tests run on GitHub Actions on every push to `main` and on every pull r
 
 If the report is not out yet, the run stops after step 1 without changing anything, and tries again at the next run. Earth Engine signs in with a service account whose key is kept in the repository secret `EARTH_ENGINE_KEY`.
 
+## Online
+
+The API runs on Render's free plan (`render.yaml`) and the web app on Streamlit Community Cloud (`src/denguewatch/requirements.txt`, with `DENGUEWATCH_API_URL` set to the API's address). Both redeploy by themselves when `main` changes, so each weekly update shows up online without any manual step. On the free plan the API goes to sleep after 15 minutes without visitors, so the first visit after a quiet spell takes about a minute.
+
 ## Data sources
 
 - Weekly dengue cases: JKN Selangor weekly reports (jknselangor.moh.gov.my); 2021 to 2025 from copies kept by the Internet Archive
