@@ -11,10 +11,16 @@ from denguewatch import api
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
+    sites_folder = tmp_path / "construction_sites"
+    sites_folder.mkdir()
+    gpd.GeoDataFrame({"site_id": ["S0001", "S0002", "S0003"]},
+                     geometry=[Point(101.6, 3.2), Point(101.5, 3.3), Point(101.7, 2.8)],
+                     crs=4326).to_file(sites_folder / "2026_W47.geojson", driver="GeoJSON")
     for week in ["2026_W43", "2026_W47"]:
         folder = tmp_path / week
         folder.mkdir()
-        (folder / "summary.json").write_text(json.dumps({"latest_data_week": int(week[-2:])}))
+        summary = {"latest_data_week": int(week[-2:]), "sites_period": "2026_W47"}
+        (folder / "summary.json").write_text(json.dumps(summary))
         pd.DataFrame({
             "district": ["Gombak", "Gombak", "Sepang", "Sepang"],
             "weeks_ahead": [2, 4, 2, 4],
@@ -29,21 +35,21 @@ def client(tmp_path, monkeypatch):
             "effect_pct": [5.1, -2.0, 1.0],
             "reason": ["rainfall in the last 4 weeks", "time of year", "usual pattern in this district"],
         }).to_csv(folder / "reasons.csv", index=False)
-        gpd.GeoDataFrame({
+        pd.DataFrame({
             "rank": [2, 1, 3],
             "site_id": ["S0002", "S0001", "S0003"],
             "district": ["Gombak", "Gombak", "Sepang"],
             "risk_score": [70.0, 90.0, 50.0],
-        }, geometry=[Point(101.5, 3.3), Point(101.6, 3.2), Point(101.7, 2.8)], crs=4326).to_file(
-            folder / "sites.geojson", driver="GeoJSON")
+        }).to_csv(folder / "site_scores.csv", index=False)
     (tmp_path / "2026_W47" / "report_ms.md").write_text("# Tinjauan denggi mingguan\n")
     monkeypatch.setattr(api, "OUTPUTS_DIR", tmp_path)
+    monkeypatch.setattr(api, "SITES_DIR", sites_folder)
     return TestClient(api.app)
 
 
 def test_latest_week_is_used_when_none_is_given(client):
     assert client.get("/weeks").json() == ["2026_W43", "2026_W47"]
-    assert client.get("/summary").json() == {"latest_data_week": 47, "week": "2026_W47"}
+    assert client.get("/summary").json()["week"] == "2026_W47"
     assert client.get("/summary", params={"week": "2026_W43"}).json()["week"] == "2026_W43"
 
 
@@ -64,10 +70,11 @@ def test_reasons_are_limited_per_forecast(client):
     assert "log_effect" not in reasons[0]
 
 
-def test_sites_come_back_in_rank_order_as_geojson(client):
+def test_sites_come_back_in_rank_order_with_their_shapes(client):
     sites = client.get("/sites", params={"district": "Gombak"}).json()
     assert sites["type"] == "FeatureCollection"
     assert [site["properties"]["site_id"] for site in sites["features"]] == ["S0001", "S0002"]
+    assert sites["features"][0]["geometry"]["coordinates"] == [101.6, 3.2]
 
 
 def test_report_by_language(client):

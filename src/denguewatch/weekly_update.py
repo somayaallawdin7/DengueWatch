@@ -1,16 +1,16 @@
 import json
+import sys
 from datetime import datetime, timedelta
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from denguewatch.config import OUTPUTS_DIR, PROCESSED_DIR
+from denguewatch.config import OUTPUTS_DIR, PROCESSED_DIR, SITES_DIR
 from denguewatch.epiweek import epi_week_of, epi_week_start
 from denguewatch.features.forecast_features import forecast_table
 from denguewatch.ingest.build_cleared_land import CLEARED_LAND_PARQUET
 from denguewatch.models.lightgbm_forecast import feature_contributions, forecast_cases, forecast_latest_week
-from denguewatch.sites.find_sites import SITES_DIR
 from denguewatch.sites.rank_sites import district_outlook, score_sites
 from denguewatch.weekly_report import report_texts, write_reports
 
@@ -76,16 +76,19 @@ if __name__ == "__main__":
 
     known = weekly_cases.dropna(subset=["cases"])
     year, week = max(zip(known["epi_year"], known["epi_week"]))
+    folder = OUTPUTS_DIR / f"{year}_W{week:02d}"
+    if (folder / "summary.json").exists():
+        print("results for", year, "week", week, "already made, waiting for the next report")
+        sys.exit()
     sites_file = sorted(SITES_DIR.glob("*.geojson"))[-1]
 
     forecasts, reasons = district_forecasts(weekly_cases, weekly_weather, cleared_land, year, week)
     sites = ranked_sites(sites_file, weekly_cases, weekly_weather, cleared_land, year, week)
 
-    folder = OUTPUTS_DIR / f"{year}_W{week:02d}"
     folder.mkdir(parents=True, exist_ok=True)
     forecasts.to_csv(folder / "forecasts.csv", index=False)
     reasons.to_csv(folder / "reasons.csv", index=False)
-    sites.to_file(folder / "sites.geojson", driver="GeoJSON")
+    sites.drop(columns="geometry").to_csv(folder / "site_scores.csv", index=False)
     summary = {
         "latest_data_year": year,
         "latest_data_week": week,

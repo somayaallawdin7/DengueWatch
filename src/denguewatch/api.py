@@ -4,7 +4,7 @@ import geopandas as gpd
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
-from denguewatch.config import OUTPUTS_DIR
+from denguewatch.config import OUTPUTS_DIR, SITES_DIR
 from denguewatch.geo.boundaries import DISTRICTS_GEOJSON
 
 app = FastAPI(title="DengueWatch API")
@@ -68,7 +68,10 @@ def reasons(week: str = None, district: str = None, weeks_ahead: int = None, lim
 
 @app.get("/sites")
 def sites(week: str = None, district: str = None, limit: int = 50):
-    table = gpd.read_file(week_folder(week) / "sites.geojson")
+    folder = week_folder(week)
+    sites_period = json.loads((folder / "summary.json").read_text())["sites_period"]
+    shapes = gpd.read_file(SITES_DIR / f"{sites_period}.geojson")[["site_id", "geometry"]]
+    table = shapes.merge(pd.read_csv(folder / "site_scores.csv"), on="site_id")
     if district is not None:
         table = table[table["district"] == district]
     table = table.sort_values("rank").head(limit)

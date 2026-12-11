@@ -1,0 +1,56 @@
+district,epi_year,first_week,last_week,weeks,total_cases
+Gombak,2021,51,51,1,69
+Gombak,2023,25,26,2,307
+Gombak,2024,4,4,1,217
+Gombak,2024,8,14,7,1192
+Gombak,2024,17,31,15,2865
+Gombak,2025,13,14,2,72
+Hulu Langat,2021,51,51,1,113
+Hulu Langat,2023,25,26,2,555
+Hulu Langat,2024,4,4,1,613
+Hulu Langat,2024,8,14,7,2816
+Hulu Langat,2024,17,31,15,5644
+Hulu Langat,2025,13,14,2,140
+Hulu Selangor,2021,51,51,1,4
+Hulu Selangor,2023,25,26,2,104
+Hulu Selangor,2024,4,4,1,42
+Hulu Selangor,2024,8,14,7,257
+Hulu Selangor,2024,17,31,15,481
+Hulu Selangor,2025,13,14,2,22
+Klang,2021,51,51,1,62
+Klang,2023,25,26,2,290
+Klang,2024,4,4,1,243
+Klang,2024,8,14,7,1554
+Klang,2024,17,31,15,2277
+Klang,2025,13,14,2,174
+Kuala Langat,2021,51,51,1,4
+Kuala Langat,2023,25,26,2,47
+Kuala Langat,2024,4,4,1,53
+Kuala Langat,2024,8,14,7,328
+Kuala Langat,2024,17,31,15,424
+Kuala Langat,2025,13,14,2,28
+Kuala Selangor,2021,51,51,1,5
+Kuala Selangor,2023,25,26,2,69
+Kuala Selangor,2024,4,4,1,34
+Kuala Selangor,2024,8,14,7,128
+Kuala Selangor,2024,17,31,15,419
+Kuala Selangor,2025,13,14,2,30
+Petaling,2021,51,51,1,110
+Petaling,2023,25,26,2,890
+Petaling,2024,4,4,1,765
+Petaling,2024,8,14,7,4076
+Petaling,2024,17,31,15,5872
+Petaling,2025,13,14,2,269
+Sabak Bernam,2021,51,51,1,0
+Sabak Bernam,2023,25,26,2,6
+Sabak Bernam,2024,4,4,1,2
+Sabak Bernam,2024,8,14,7,25
+Sabak Bernam,2024,17,31,15,56
+Sabak Bernam,2024,47,47,1,-5
+Sabak Bernam,2025,13,14,2,3
+Sepang,2021,51,51,1,6
+Sepang,2023,25,26,2,87
+Sepang,2024,4,4,1,87
+Sepang,2024,8,14,7,597
+Sepang,2024,17,31,15,792
+Sepang,2025,13,14,2,41

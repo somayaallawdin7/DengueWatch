@@ -30,7 +30,8 @@ class ResponseLikeRequests:
 
 def write_fake_week(folder):
     folder.mkdir()
-    summary = {"latest_data_year": 2026, "latest_data_week": 47, "latest_data_week_start": "2026-11-22"}
+    summary = {"latest_data_year": 2026, "latest_data_week": 47, "latest_data_week_start": "2026-11-22",
+               "sites_period": "2026_W47"}
     (folder / "summary.json").write_text(json.dumps(summary))
 
     forecasts = pd.DataFrame({"district": ["Gombak", "Sepang"] * 2, "weeks_ahead": [2, 2, 4, 4]})
@@ -53,7 +54,7 @@ def write_fake_week(folder):
         "reason": ["rainfall in the last 4 weeks", "time of year"],
     }).to_csv(folder / "reasons.csv", index=False)
 
-    sites = gpd.GeoDataFrame({
+    pd.DataFrame({
         "rank": [1, 2],
         "site_id": ["S0001", "S0002"],
         "district": ["Gombak", "Gombak"],
@@ -63,20 +64,25 @@ def write_fake_week(folder):
         "reasons": ["about 9,801 people live within 1 km", "90% of the site is still bare earth"],
         "latitude": [3.3, 3.2],
         "longitude": [101.5, 101.6],
-    }, geometry=[Point(101.5, 3.3).buffer(0.001), Point(101.6, 3.2).buffer(0.001)], crs=4326)
-    sites.to_file(folder / "sites.geojson", driver="GeoJSON")
+    }).to_csv(folder / "site_scores.csv", index=False)
     (folder / "report_en.md").write_text("# Weekly report\n\nGombak is high risk.\n")
 
 
 @pytest.fixture
 def app(tmp_path, monkeypatch):
     write_fake_week(tmp_path / "2026_W47")
+    sites_folder = tmp_path / "construction_sites"
+    sites_folder.mkdir()
+    gpd.GeoDataFrame({"site_id": ["S0001", "S0002"]},
+                     geometry=[Point(101.5, 3.3).buffer(0.001), Point(101.6, 3.2).buffer(0.001)],
+                     crs=4326).to_file(sites_folder / "2026_W47.geojson", driver="GeoJSON")
     districts_file = tmp_path / "districts.geojson"
     gpd.GeoDataFrame({"district": ["Gombak", "Sepang"]},
                      geometry=[Point(101.6, 3.3).buffer(0.1), Point(101.7, 2.8).buffer(0.1)],
                      crs=4326).to_file(districts_file, driver="GeoJSON")
     monkeypatch.setattr(api, "OUTPUTS_DIR", tmp_path)
     monkeypatch.setattr(api, "DISTRICTS_GEOJSON", districts_file)
+    monkeypatch.setattr(api, "SITES_DIR", sites_folder)
 
     api_client = TestClient(api.app)
 

@@ -7,6 +7,7 @@ RAW_DIR = DATA_DIR / "raw"
 INTERIM_DIR = DATA_DIR / "interim"
 PROCESSED_DIR = DATA_DIR / "processed"
 OUTPUTS_DIR = DATA_DIR / "outputs"
+SITES_DIR = PROCESSED_DIR / "construction_sites"
 
 SELANGOR_PDF_DIR = RAW_DIR / "selangor_pdfs"
 BOUNDARIES_DIR = RAW_DIR / "boundaries"

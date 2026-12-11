@@ -1,7 +1,8 @@
 data/raw/*
+!data/raw/cleared_land/
 data/interim/*
-data/processed/*
-data/outputs/*
+!data/interim/report_district_counts.parquet
+data/processed/idengue_outbreaks/
 !data/**/.gitkeep
 
 *.tif

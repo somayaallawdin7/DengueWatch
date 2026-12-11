@@ -1,0 +1,271 @@
+district,feature,log_effect,weeks_ahead,effect_pct,reason
+Gombak,latest_week_vs_average,0.059052506524201145,2,6.1,latest week compared with the 4-week average
+Gombak,rainfall_last_4_weeks_mm,0.04622108816042298,2,4.7,rainfall in the last 4 weeks
+Gombak,rainfall_4_weeks_before_that_mm,0.013233321880587455,2,1.3,rainfall 5 to 8 weeks ago
+Gombak,target_week_of_year,-0.011574659393666056,2,-1.2,time of year
+Gombak,two_weeks_before_vs_average,0.011409856214438619,2,1.1,two weeks before compared with the 4-week average
+Gombak,one_week_before_vs_average,0.006481538245656096,2,0.7,the week before compared with the 4-week average
+Gombak,district,0.005064446045181954,2,0.5,usual pattern in this district
+Gombak,last_8_weeks_vs_last_4_weeks,-0.0034919565052521696,2,-0.3,trend over the last 8 weeks
+Gombak,newly_cleared_share_pct,-0.0023092109395566694,2,-0.2,newly cleared land
+Gombak,humidity_last_4_weeks_pct,0.002260921563906931,2,0.2,humidity in the last 4 weeks
+Gombak,three_weeks_before_vs_average,0.0013904122233314414,2,0.1,three weeks before compared with the 4-week average
+Gombak,temperature_last_4_weeks_c,-0.0008921442658323123,2,-0.1,temperature in the last 4 weeks
+Gombak,log_average_last_4_weeks,0.000756812418616365,2,0.1,cases in the last 4 weeks
+Gombak,last_52_weeks_vs_last_4_weeks,-0.0007089753531283756,2,-0.1,recent cases compared with the past year
+Gombak,humidity_4_weeks_before_that_pct,0.0005117296494645288,2,0.1,humidity 5 to 8 weeks ago
+Hulu Langat,rainfall_last_4_weeks_mm,0.05852338916263108,2,6.0,rainfall in the last 4 weeks
+Hulu Langat,latest_week_vs_average,0.028737860132234252,2,2.9,latest week compared with the 4-week average
+Hulu Langat,two_weeks_before_vs_average,-0.01574197130664439,2,-1.6,two weeks before compared with the 4-week average
+Hulu Langat,rainfall_4_weeks_before_that_mm,0.015407174532098462,2,1.6,rainfall 5 to 8 weeks ago
+Hulu Langat,target_week_of_year,-0.01343040881134413,2,-1.3,time of year
+Hulu Langat,district,0.0039589901777803554,2,0.4,usual pattern in this district
+Hulu Langat,humidity_last_4_weeks_pct,0.0029009531435108733,2,0.3,humidity in the last 4 weeks
+Hulu Langat,three_weeks_before_vs_average,-0.0026943853439679623,2,-0.3,three weeks before compared with the 4-week average
+Hulu Langat,temperature_last_4_weeks_c,0.002496866319361861,2,0.2,temperature in the last 4 weeks
+Hulu Langat,newly_cleared_share_pct,-0.0022160333013954607,2,-0.2,newly cleared land
+Hulu Langat,one_week_before_vs_average,-0.0016940711872678728,2,-0.2,the week before compared with the 4-week average
+Hulu Langat,log_average_last_4_weeks,-0.001681463023011235,2,-0.2,cases in the last 4 weeks
+Hulu Langat,last_52_weeks_vs_last_4_weeks,0.001514193312237966,2,0.2,recent cases compared with the past year
+Hulu Langat,humidity_4_weeks_before_that_pct,-0.0005934939730721551,2,-0.1,humidity 5 to 8 weeks ago
+Hulu Langat,last_8_weeks_vs_last_4_weeks,-0.00043786977453128516,2,-0.0,trend over the last 8 weeks
+Hulu Selangor,rainfall_last_4_weeks_mm,0.04941280670879144,2,5.1,rainfall in the last 4 weeks
+Hulu Selangor,latest_week_vs_average,-0.03093649225816311,2,-3.0,latest week compared with the 4-week average
+Hulu Selangor,two_weeks_before_vs_average,-0.017100665280308777,2,-1.7,two weeks before compared with the 4-week average
+Hulu Selangor,three_weeks_before_vs_average,-0.016278299457791242,2,-1.6,three weeks before compared with the 4-week average
+Hulu Selangor,target_week_of_year,-0.011886392566138554,2,-1.2,time of year
+Hulu Selangor,log_average_last_4_weeks,0.011525651507828862,2,1.2,cases in the last 4 weeks
+Hulu Selangor,rainfall_4_weeks_before_that_mm,0.008902550134856975,2,0.9,rainfall 5 to 8 weeks ago
+Hulu Selangor,last_8_weeks_vs_last_4_weeks,-0.007454931669169465,2,-0.7,trend over the last 8 weeks
+Hulu Selangor,one_week_before_vs_average,-0.005224278216405385,2,-0.5,the week before compared with the 4-week average
+Hulu Selangor,last_52_weeks_vs_last_4_weeks,0.004097819028315507,2,0.4,recent cases compared with the past year
+Hulu Selangor,humidity_last_4_weeks_pct,0.0034509274685144537,2,0.3,humidity in the last 4 weeks
+Hulu Selangor,newly_cleared_share_pct,-0.0025974680639693918,2,-0.3,newly cleared land
+Hulu Selangor,humidity_4_weeks_before_that_pct,-0.001827854700853061,2,-0.2,humidity 5 to 8 weeks ago
+Hulu Selangor,temperature_last_4_weeks_c,-0.0010699340345837127,2,-0.1,temperature in the last 4 weeks
+Hulu Selangor,district,0.0009836622048320597,2,0.1,usual pattern in this district
+Klang,rainfall_last_4_weeks_mm,0.04528748749099736,2,4.6,rainfall in the last 4 weeks
+Klang,latest_week_vs_average,0.042756520426402135,2,4.4,latest week compared with the 4-week average
+Klang,target_week_of_year,-0.017161373626450527,2,-1.7,time of year
+Klang,district,0.00905560087056091,2,0.9,usual pattern in this district
+Klang,two_weeks_before_vs_average,0.008121891936556257,2,0.8,two weeks before compared with the 4-week average
+Klang,rainfall_4_weeks_before_that_mm,0.007021842467530141,2,0.7,rainfall 5 to 8 weeks ago
+Klang,one_week_before_vs_average,0.0059776324932432,2,0.6,the week before compared with the 4-week average
+Klang,newly_cleared_share_pct,0.005206774203932089,2,0.5,newly cleared land
+Klang,last_8_weeks_vs_last_4_weeks,-0.0051778611159138755,2,-0.5,trend over the last 8 weeks
+Klang,humidity_4_weeks_before_that_pct,-0.002519780212846341,2,-0.3,humidity 5 to 8 weeks ago
+Klang,log_average_last_4_weeks,0.0022407229366179886,2,0.2,cases in the last 4 weeks
+Klang,last_52_weeks_vs_last_4_weeks,-0.001895534874572676,2,-0.2,recent cases compared with the past year
+Klang,temperature_last_4_weeks_c,0.001260269674169716,2,0.1,temperature in the last 4 weeks
+Klang,humidity_last_4_weeks_pct,-0.001258366710784678,2,-0.1,humidity in the last 4 weeks
+Klang,three_weeks_before_vs_average,0.00012484132422584224,2,0.0,three weeks before compared with the 4-week average
+Kuala Langat,rainfall_last_4_weeks_mm,0.04777369978939637,2,4.9,rainfall in the last 4 weeks
+Kuala Langat,latest_week_vs_average,-0.03552683634484098,2,-3.5,latest week compared with the 4-week average
+Kuala Langat,last_8_weeks_vs_last_4_weeks,0.016272296109470532,2,1.6,trend over the last 8 weeks
+Kuala Langat,target_week_of_year,-0.013944771882509737,2,-1.4,time of year
+Kuala Langat,last_52_weeks_vs_last_4_weeks,0.007056112388034444,2,0.7,recent cases compared with the past year
+Kuala Langat,two_weeks_before_vs_average,-0.00501306980462165,2,-0.5,two weeks before compared with the 4-week average
+Kuala Langat,one_week_before_vs_average,0.004802858586444897,2,0.5,the week before compared with the 4-week average
+Kuala Langat,three_weeks_before_vs_average,-0.004357220742005288,2,-0.4,three weeks before compared with the 4-week average
+Kuala Langat,newly_cleared_share_pct,-0.0017922483059127775,2,-0.2,newly cleared land
+Kuala Langat,humidity_4_weeks_before_that_pct,-0.0017085146216883156,2,-0.2,humidity 5 to 8 weeks ago
+Kuala Langat,rainfall_4_weeks_before_that_mm,0.0016484881904267569,2,0.2,rainfall 5 to 8 weeks ago
+Kuala Langat,temperature_last_4_weeks_c,-0.0014582288006246827,2,-0.1,temperature in the last 4 weeks
+Kuala Langat,humidity_last_4_weeks_pct,0.0013973476632954877,2,0.1,humidity in the last 4 weeks
+Kuala Langat,district,-0.0011072211555497756,2,-0.1,usual pattern in this district
+Kuala Langat,log_average_last_4_weeks,4.784352353525842e-05,2,0.0,cases in the last 4 weeks
+Kuala Selangor,rainfall_last_4_weeks_mm,0.04400159809425258,2,4.5,rainfall in the last 4 weeks
+Kuala Selangor,latest_week_vs_average,0.04185478423616959,2,4.3,latest week compared with the 4-week average
+Kuala Selangor,three_weeks_before_vs_average,0.04064014224400897,2,4.1,three weeks before compared with the 4-week average
+Kuala Selangor,target_week_of_year,-0.012719974064403219,2,-1.3,time of year
+Kuala Selangor,district,0.01133160432266897,2,1.1,usual pattern in this district
+Kuala Selangor,rainfall_4_weeks_before_that_mm,0.011195901618236732,2,1.1,rainfall 5 to 8 weeks ago
+Kuala Selangor,two_weeks_before_vs_average,0.00792148387121675,2,0.8,two weeks before compared with the 4-week average
+Kuala Selangor,newly_cleared_share_pct,-0.004623928897270361,2,-0.5,newly cleared land
+Kuala Selangor,log_average_last_4_weeks,0.0031258005794826795,2,0.3,cases in the last 4 weeks
+Kuala Selangor,last_52_weeks_vs_last_4_weeks,0.001867267229444585,2,0.2,recent cases compared with the past year
+Kuala Selangor,temperature_last_4_weeks_c,0.0015129554740864048,2,0.2,temperature in the last 4 weeks
+Kuala Selangor,humidity_last_4_weeks_pct,-0.0010087950808193944,2,-0.1,humidity in the last 4 weeks
+Kuala Selangor,one_week_before_vs_average,-0.0008502386357094506,2,-0.1,the week before compared with the 4-week average
+Kuala Selangor,humidity_4_weeks_before_that_pct,-0.0006128006574752288,2,-0.1,humidity 5 to 8 weeks ago
+Kuala Selangor,last_8_weeks_vs_last_4_weeks,-0.0003692586804770709,2,-0.0,trend over the last 8 weeks
+Petaling,rainfall_last_4_weeks_mm,0.040594354291806425,2,4.1,rainfall in the last 4 weeks
+Petaling,three_weeks_before_vs_average,0.040020234967422,2,4.1,three weeks before compared with the 4-week average
+Petaling,latest_week_vs_average,0.035819784783726154,2,3.6,latest week compared with the 4-week average
+Petaling,newly_cleared_share_pct,0.011318874845645333,2,1.1,newly cleared land
+Petaling,rainfall_4_weeks_before_that_mm,0.011089952852721466,2,1.1,rainfall 5 to 8 weeks ago
+Petaling,target_week_of_year,-0.010571591647529714,2,-1.1,time of year
+Petaling,two_weeks_before_vs_average,0.010110914749286637,2,1.0,two weeks before compared with the 4-week average
+Petaling,one_week_before_vs_average,0.008833746045967542,2,0.9,the week before compared with the 4-week average
+Petaling,district,0.008272532617409522,2,0.8,usual pattern in this district
+Petaling,last_8_weeks_vs_last_4_weeks,-0.006923625798141524,2,-0.7,trend over the last 8 weeks
+Petaling,log_average_last_4_weeks,-0.004456175629606129,2,-0.4,cases in the last 4 weeks
+Petaling,humidity_last_4_weeks_pct,0.002574459804283905,2,0.3,humidity in the last 4 weeks
+Petaling,humidity_4_weeks_before_that_pct,-0.0016529731993011356,2,-0.2,humidity 5 to 8 weeks ago
+Petaling,temperature_last_4_weeks_c,0.0015251812841516363,2,0.2,temperature in the last 4 weeks
+Petaling,last_52_weeks_vs_last_4_weeks,0.0005843900238293018,2,0.1,recent cases compared with the past year
+Sabak Bernam,latest_week_vs_average,-0.0419736047634865,2,-4.1,latest week compared with the 4-week average
+Sabak Bernam,rainfall_last_4_weeks_mm,0.028129014957094124,2,2.9,rainfall in the last 4 weeks
+Sabak Bernam,last_8_weeks_vs_last_4_weeks,0.020648820112564185,2,2.1,trend over the last 8 weeks
+Sabak Bernam,district,-0.014647592453154236,2,-1.5,usual pattern in this district
+Sabak Bernam,log_average_last_4_weeks,0.014141499656981572,2,1.4,cases in the last 4 weeks
+Sabak Bernam,target_week_of_year,-0.013801612230358999,2,-1.4,time of year
+Sabak Bernam,three_weeks_before_vs_average,-0.010570104060239543,2,-1.1,three weeks before compared with the 4-week average
+Sabak Bernam,two_weeks_before_vs_average,0.007901436108783378,2,0.8,two weeks before compared with the 4-week average
+Sabak Bernam,rainfall_4_weeks_before_that_mm,0.007784222270788929,2,0.8,rainfall 5 to 8 weeks ago
+Sabak Bernam,last_52_weeks_vs_last_4_weeks,0.0057008523508497895,2,0.6,recent cases compared with the past year
+Sabak Bernam,newly_cleared_share_pct,-0.004866660328043632,2,-0.5,newly cleared land
+Sabak Bernam,one_week_before_vs_average,-0.003651708187880138,2,-0.4,the week before compared with the 4-week average
+Sabak Bernam,humidity_4_weeks_before_that_pct,-0.0024992199108565777,2,-0.2,humidity 5 to 8 weeks ago
+Sabak Bernam,temperature_last_4_weeks_c,-0.00032683021160659917,2,-0.0,temperature in the last 4 weeks
+Sabak Bernam,humidity_last_4_weeks_pct,0.00031807798214289674,2,0.0,humidity in the last 4 weeks
+Sepang,rainfall_last_4_weeks_mm,0.049957095910617935,2,5.1,rainfall in the last 4 weeks
+Sepang,three_weeks_before_vs_average,-0.015005659131252042,2,-1.5,three weeks before compared with the 4-week average
+Sepang,target_week_of_year,-0.01426342922926569,2,-1.4,time of year
+Sepang,latest_week_vs_average,0.009350758407764606,2,0.9,latest week compared with the 4-week average
+Sepang,two_weeks_before_vs_average,0.00828288539678393,2,0.8,two weeks before compared with the 4-week average
+Sepang,district,-0.007153672818904303,2,-0.7,usual pattern in this district
+Sepang,one_week_before_vs_average,0.00605427978969575,2,0.6,the week before compared with the 4-week average
+Sepang,last_8_weeks_vs_last_4_weeks,-0.00431210494011091,2,-0.4,trend over the last 8 weeks
+Sepang,newly_cleared_share_pct,-0.0025579636788160246,2,-0.3,newly cleared land
+Sepang,humidity_4_weeks_before_that_pct,-0.001794864169774176,2,-0.2,humidity 5 to 8 weeks ago
+Sepang,humidity_last_4_weeks_pct,0.0017188003074852427,2,0.2,humidity in the last 4 weeks
+Sepang,last_52_weeks_vs_last_4_weeks,0.0013279791496245313,2,0.1,recent cases compared with the past year
+Sepang,rainfall_4_weeks_before_that_mm,0.0013245611963239288,2,0.1,rainfall 5 to 8 weeks ago
+Sepang,temperature_last_4_weeks_c,-0.0006512051895744272,2,-0.1,temperature in the last 4 weeks
+Sepang,log_average_last_4_weeks,9.760520342798451e-05,2,0.0,cases in the last 4 weeks
+Gombak,rainfall_last_4_weeks_mm,0.07722811509738065,4,8.0,rainfall in the last 4 weeks
+Gombak,target_week_of_year,-0.02227582663808092,4,-2.2,time of year
+Gombak,latest_week_vs_average,0.01973565455963843,4,2.0,latest week compared with the 4-week average
+Gombak,humidity_last_4_weeks_pct,0.01554216358226499,4,1.6,humidity in the last 4 weeks
+Gombak,three_weeks_before_vs_average,0.01204222901073894,4,1.2,three weeks before compared with the 4-week average
+Gombak,rainfall_4_weeks_before_that_mm,0.007104926155324572,4,0.7,rainfall 5 to 8 weeks ago
+Gombak,two_weeks_before_vs_average,0.006453849368395692,4,0.6,two weeks before compared with the 4-week average
+Gombak,humidity_4_weeks_before_that_pct,-0.00635579465481337,4,-0.6,humidity 5 to 8 weeks ago
+Gombak,log_average_last_4_weeks,-0.00518005071087697,4,-0.5,cases in the last 4 weeks
+Gombak,last_52_weeks_vs_last_4_weeks,-0.005027955716360056,4,-0.5,recent cases compared with the past year
+Gombak,temperature_last_4_weeks_c,0.004016003358930773,4,0.4,temperature in the last 4 weeks
+Gombak,district,0.0037766258934084896,4,0.4,usual pattern in this district
+Gombak,last_8_weeks_vs_last_4_weeks,-0.002335851701400564,4,-0.2,trend over the last 8 weeks
+Gombak,one_week_before_vs_average,-0.0013131321695002195,4,-0.1,the week before compared with the 4-week average
+Gombak,newly_cleared_share_pct,0.0005377276879460221,4,0.1,newly cleared land
+Hulu Langat,rainfall_last_4_weeks_mm,0.08531454729329904,4,8.9,rainfall in the last 4 weeks
+Hulu Langat,district,0.026346004001027813,4,2.7,usual pattern in this district
+Hulu Langat,target_week_of_year,-0.02179292164832957,4,-2.2,time of year
+Hulu Langat,two_weeks_before_vs_average,-0.017732304234737893,4,-1.8,two weeks before compared with the 4-week average
+Hulu Langat,humidity_last_4_weeks_pct,0.0168565464152786,4,1.7,humidity in the last 4 weeks
+Hulu Langat,last_52_weeks_vs_last_4_weeks,0.016735310196226635,4,1.7,recent cases compared with the past year
+Hulu Langat,latest_week_vs_average,0.012536403123335838,4,1.3,latest week compared with the 4-week average
+Hulu Langat,last_8_weeks_vs_last_4_weeks,-0.00982727598538352,4,-1.0,trend over the last 8 weeks
+Hulu Langat,three_weeks_before_vs_average,0.008697238033060703,4,0.9,three weeks before compared with the 4-week average
+Hulu Langat,humidity_4_weeks_before_that_pct,-0.0066410055365186795,4,-0.7,humidity 5 to 8 weeks ago
+Hulu Langat,log_average_last_4_weeks,-0.006065379924655383,4,-0.6,cases in the last 4 weeks
+Hulu Langat,rainfall_4_weeks_before_that_mm,0.0059687295837973515,4,0.6,rainfall 5 to 8 weeks ago
+Hulu Langat,one_week_before_vs_average,-0.002264889381090472,4,-0.2,the week before compared with the 4-week average
+Hulu Langat,temperature_last_4_weeks_c,0.0016076534411398906,4,0.2,temperature in the last 4 weeks
+Hulu Langat,newly_cleared_share_pct,-0.00079881998694406,4,-0.1,newly cleared land
+Hulu Selangor,rainfall_last_4_weeks_mm,0.061891009675899465,4,6.4,rainfall in the last 4 weeks
+Hulu Selangor,latest_week_vs_average,-0.03676492914152763,4,-3.6,latest week compared with the 4-week average
+Hulu Selangor,target_week_of_year,-0.025599166926057553,4,-2.5,time of year
+Hulu Selangor,three_weeks_before_vs_average,-0.020845941337478822,4,-2.1,three weeks before compared with the 4-week average
+Hulu Selangor,district,-0.017497617985594738,4,-1.7,usual pattern in this district
+Hulu Selangor,two_weeks_before_vs_average,-0.016648050196364853,4,-1.7,two weeks before compared with the 4-week average
+Hulu Selangor,last_52_weeks_vs_last_4_weeks,0.01632244556539126,4,1.6,recent cases compared with the past year
+Hulu Selangor,newly_cleared_share_pct,-0.012949228583731561,4,-1.3,newly cleared land
+Hulu Selangor,humidity_last_4_weeks_pct,0.012200091592225336,4,1.2,humidity in the last 4 weeks
+Hulu Selangor,log_average_last_4_weeks,0.01103552007613963,4,1.1,cases in the last 4 weeks
+Hulu Selangor,rainfall_4_weeks_before_that_mm,0.007244213967069432,4,0.7,rainfall 5 to 8 weeks ago
+Hulu Selangor,temperature_last_4_weeks_c,0.007225382565342251,4,0.7,temperature in the last 4 weeks
+Hulu Selangor,humidity_4_weeks_before_that_pct,-0.005385458487474402,4,-0.5,humidity 5 to 8 weeks ago
+Hulu Selangor,one_week_before_vs_average,-0.00424184981811291,4,-0.4,the week before compared with the 4-week average
+Hulu Selangor,last_8_weeks_vs_last_4_weeks,-0.0030505217471012377,4,-0.3,trend over the last 8 weeks
+Klang,rainfall_last_4_weeks_mm,0.09340284827131655,4,9.8,rainfall in the last 4 weeks
+Klang,district,0.03498638633497502,4,3.6,usual pattern in this district
+Klang,target_week_of_year,-0.022488703030541637,4,-2.2,time of year
+Klang,latest_week_vs_average,0.015036394600309673,4,1.5,latest week compared with the 4-week average
+Klang,newly_cleared_share_pct,0.011575607870312468,4,1.2,newly cleared land
+Klang,three_weeks_before_vs_average,0.011234889682312689,4,1.1,three weeks before compared with the 4-week average
+Klang,last_52_weeks_vs_last_4_weeks,0.008079931437755749,4,0.8,recent cases compared with the past year
+Klang,two_weeks_before_vs_average,0.007671229550236474,4,0.8,two weeks before compared with the 4-week average
+Klang,last_8_weeks_vs_last_4_weeks,0.006005149404118452,4,0.6,trend over the last 8 weeks
+Klang,rainfall_4_weeks_before_that_mm,0.005899119160215835,4,0.6,rainfall 5 to 8 weeks ago
+Klang,humidity_last_4_weeks_pct,0.005178087193167002,4,0.5,humidity in the last 4 weeks
+Klang,humidity_4_weeks_before_that_pct,-0.005148142913841241,4,-0.5,humidity 5 to 8 weeks ago
+Klang,temperature_last_4_weeks_c,0.004436718719485368,4,0.4,temperature in the last 4 weeks
+Klang,log_average_last_4_weeks,-0.001957569158682736,4,-0.2,cases in the last 4 weeks
+Klang,one_week_before_vs_average,-0.001277332551694145,4,-0.1,the week before compared with the 4-week average
+Kuala Langat,rainfall_last_4_weeks_mm,0.07817259076269747,4,8.1,rainfall in the last 4 weeks
+Kuala Langat,latest_week_vs_average,-0.03447103514241237,4,-3.4,latest week compared with the 4-week average
+Kuala Langat,last_52_weeks_vs_last_4_weeks,0.016427072318207094,4,1.7,recent cases compared with the past year
+Kuala Langat,target_week_of_year,-0.015328693829743419,4,-1.5,time of year
+Kuala Langat,last_8_weeks_vs_last_4_weeks,0.008175911326286235,4,0.8,trend over the last 8 weeks
+Kuala Langat,humidity_4_weeks_before_that_pct,-0.007237265635808275,4,-0.7,humidity 5 to 8 weeks ago
+Kuala Langat,humidity_last_4_weeks_pct,0.006477567186450212,4,0.6,humidity in the last 4 weeks
+Kuala Langat,three_weeks_before_vs_average,0.006270459143700812,4,0.6,three weeks before compared with the 4-week average
+Kuala Langat,rainfall_4_weeks_before_that_mm,0.00575917914409781,4,0.6,rainfall 5 to 8 weeks ago
+Kuala Langat,log_average_last_4_weeks,0.0032210148059096254,4,0.3,cases in the last 4 weeks
+Kuala Langat,two_weeks_before_vs_average,0.00310238475646277,4,0.3,two weeks before compared with the 4-week average
+Kuala Langat,temperature_last_4_weeks_c,0.0023835308114548864,4,0.2,temperature in the last 4 weeks
+Kuala Langat,district,-0.002339077251599489,4,-0.2,usual pattern in this district
+Kuala Langat,newly_cleared_share_pct,0.0009391585679847062,4,0.1,newly cleared land
+Kuala Langat,one_week_before_vs_average,-4.465390396612411e-07,4,-0.0,the week before compared with the 4-week average
+Kuala Selangor,latest_week_vs_average,0.1290581577417443,4,13.8,latest week compared with the 4-week average
+Kuala Selangor,rainfall_last_4_weeks_mm,0.069183409387265,4,7.2,rainfall in the last 4 weeks
+Kuala Selangor,three_weeks_before_vs_average,0.018810101651759874,4,1.9,three weeks before compared with the 4-week average
+Kuala Selangor,last_52_weeks_vs_last_4_weeks,0.01817137789006774,4,1.8,recent cases compared with the past year
+Kuala Selangor,target_week_of_year,-0.014112936163479386,4,-1.4,time of year
+Kuala Selangor,newly_cleared_share_pct,-0.010611922389921091,4,-1.1,newly cleared land
+Kuala Selangor,last_8_weeks_vs_last_4_weeks,-0.009810421229238656,4,-1.0,trend over the last 8 weeks
+Kuala Selangor,log_average_last_4_weeks,0.00796720046249014,4,0.8,cases in the last 4 weeks
+Kuala Selangor,two_weeks_before_vs_average,0.005951741531812582,4,0.6,two weeks before compared with the 4-week average
+Kuala Selangor,rainfall_4_weeks_before_that_mm,0.005668472737964948,4,0.6,rainfall 5 to 8 weeks ago
+Kuala Selangor,district,-0.0044636110743213,4,-0.4,usual pattern in this district
+Kuala Selangor,humidity_4_weeks_before_that_pct,-0.004008751164941309,4,-0.4,humidity 5 to 8 weeks ago
+Kuala Selangor,humidity_last_4_weeks_pct,0.0034082805153450722,4,0.3,humidity in the last 4 weeks
+Kuala Selangor,one_week_before_vs_average,-0.0013193531372905727,4,-0.1,the week before compared with the 4-week average
+Kuala Selangor,temperature_last_4_weeks_c,0.00041907610257687814,4,0.0,temperature in the last 4 weeks
+Petaling,rainfall_last_4_weeks_mm,0.08526507409667196,4,8.9,rainfall in the last 4 weeks
+Petaling,three_weeks_before_vs_average,0.025678540259907415,4,2.6,three weeks before compared with the 4-week average
+Petaling,log_average_last_4_weeks,-0.02398455460397769,4,-2.4,cases in the last 4 weeks
+Petaling,target_week_of_year,-0.018286189398301164,4,-1.8,time of year
+Petaling,newly_cleared_share_pct,0.017417524230708435,4,1.8,newly cleared land
+Petaling,district,0.01644017967783143,4,1.7,usual pattern in this district
+Petaling,latest_week_vs_average,0.012682397544334156,4,1.3,latest week compared with the 4-week average
+Petaling,last_52_weeks_vs_last_4_weeks,0.012034096055409975,4,1.2,recent cases compared with the past year
+Petaling,humidity_last_4_weeks_pct,0.011960409302630936,4,1.2,humidity in the last 4 weeks
+Petaling,two_weeks_before_vs_average,0.007187894380660211,4,0.7,two weeks before compared with the 4-week average
+Petaling,humidity_4_weeks_before_that_pct,-0.0056853270756507665,4,-0.6,humidity 5 to 8 weeks ago
+Petaling,rainfall_4_weeks_before_that_mm,0.005072847089470925,4,0.5,rainfall 5 to 8 weeks ago
+Petaling,temperature_last_4_weeks_c,0.002290083811245593,4,0.2,temperature in the last 4 weeks
+Petaling,last_8_weeks_vs_last_4_weeks,0.0013909944280138516,4,0.1,trend over the last 8 weeks
+Petaling,one_week_before_vs_average,0.0003579690614573991,4,0.0,the week before compared with the 4-week average
+Sabak Bernam,rainfall_last_4_weeks_mm,0.05666933042114495,4,5.8,rainfall in the last 4 weeks
+Sabak Bernam,latest_week_vs_average,-0.04382240027767961,4,-4.3,latest week compared with the 4-week average
+Sabak Bernam,district,-0.03982415608010377,4,-3.9,usual pattern in this district
+Sabak Bernam,newly_cleared_share_pct,-0.03515784013139902,4,-3.5,newly cleared land
+Sabak Bernam,three_weeks_before_vs_average,-0.023406696730668163,4,-2.3,three weeks before compared with the 4-week average
+Sabak Bernam,target_week_of_year,-0.02163220601328978,4,-2.1,time of year
+Sabak Bernam,last_8_weeks_vs_last_4_weeks,0.019987871708454077,4,2.0,trend over the last 8 weeks
+Sabak Bernam,last_52_weeks_vs_last_4_weeks,0.019823892733108524,4,2.0,recent cases compared with the past year
+Sabak Bernam,rainfall_4_weeks_before_that_mm,0.007916148192485073,4,0.8,rainfall 5 to 8 weeks ago
+Sabak Bernam,log_average_last_4_weeks,0.007788594869853628,4,0.8,cases in the last 4 weeks
+Sabak Bernam,humidity_4_weeks_before_that_pct,-0.0074596140900035956,4,-0.7,humidity 5 to 8 weeks ago
+Sabak Bernam,two_weeks_before_vs_average,0.006580049936730497,4,0.7,two weeks before compared with the 4-week average
+Sabak Bernam,humidity_last_4_weeks_pct,0.005512810462907044,4,0.6,humidity in the last 4 weeks
+Sabak Bernam,one_week_before_vs_average,-0.00425162844489827,4,-0.4,the week before compared with the 4-week average
+Sabak Bernam,temperature_last_4_weeks_c,0.0013489149320056177,4,0.1,temperature in the last 4 weeks
+Sepang,rainfall_last_4_weeks_mm,0.0690183307507602,4,7.1,rainfall in the last 4 weeks
+Sepang,target_week_of_year,-0.019677105624525452,4,-1.9,time of year
+Sepang,last_52_weeks_vs_last_4_weeks,0.016594822805483217,4,1.7,recent cases compared with the past year
+Sepang,district,-0.009378551808498944,4,-0.9,usual pattern in this district
+Sepang,humidity_last_4_weeks_pct,0.007454500683361215,4,0.7,humidity in the last 4 weeks
+Sepang,two_weeks_before_vs_average,0.0071034998034886394,4,0.7,two weeks before compared with the 4-week average
+Sepang,latest_week_vs_average,-0.00679439338490417,4,-0.7,latest week compared with the 4-week average
+Sepang,humidity_4_weeks_before_that_pct,-0.006502123068922372,4,-0.6,humidity 5 to 8 weeks ago
+Sepang,rainfall_4_weeks_before_that_mm,0.005415953401866145,4,0.5,rainfall 5 to 8 weeks ago
+Sepang,log_average_last_4_weeks,0.0031211787821238133,4,0.3,cases in the last 4 weeks
+Sepang,newly_cleared_share_pct,-0.0023012984336250072,4,-0.2,newly cleared land
+Sepang,three_weeks_before_vs_average,-0.002107014187181633,4,-0.2,three weeks before compared with the 4-week average
+Sepang,last_8_weeks_vs_last_4_weeks,-0.001599985951151545,4,-0.2,trend over the last 8 weeks
+Sepang,temperature_last_4_weeks_c,0.001553847662868418,4,0.2,temperature in the last 4 weeks
+Sepang,one_week_before_vs_average,0.00010255257973686156,4,0.0,the week before compared with the 4-week average
