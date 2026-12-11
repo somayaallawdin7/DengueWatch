@@ -13,7 +13,7 @@ RISK_ORDER = {"very high": 0, "high": 1, "normal": 2}
 
 @st.cache_data(ttl=600)
 def from_api(path, **params):
-    response = requests.get(API_URL + path, params=params, timeout=30)
+    response = requests.get(API_URL + path, params=params, timeout=120)
     response.raise_for_status()
     return response.json()
 
@@ -21,10 +21,13 @@ def from_api(path, **params):
 st.set_page_config(page_title="DengueWatch Selangor", layout="wide")
 st.title("DengueWatch Selangor")
 
+waiting_message = ("Loading the latest results. If nobody has opened the app for a while, "
+                   "the API needs about a minute to wake up.")
 try:
-    weeks = from_api("/weeks")
-except requests.ConnectionError:
-    st.error(f"Cannot reach the API at {API_URL}. Start it with: uvicorn denguewatch.api:app")
+    with st.spinner(waiting_message):
+        weeks = from_api("/weeks")
+except (requests.ConnectionError, requests.Timeout):
+    st.error(f"Cannot reach the API at {API_URL}. On your own computer, start it with: uvicorn denguewatch.api:app")
     st.stop()
 if not weeks:
     st.warning("No weekly results yet. Run: python -m denguewatch.weekly_update")
