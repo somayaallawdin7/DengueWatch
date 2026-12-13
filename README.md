@@ -22,7 +22,7 @@ The *Aedes* mosquito breeds in small pools of clean standing water, and construc
 3. **Construction.** Using Google Earth Engine, I compare satellite land-cover maps (Dynamic World, built from Sentinel-2 images) with the same months a year earlier. Land that was green and is now bare ground or buildings counts as newly cleared. Connected patches of at least one hectare become construction sites.
 4. **Forecast.** A LightGBM model, retrained every week, forecasts each district 2 and 4 weeks ahead. Each forecast comes with a risk level and the main reasons behind it, for example "rain in the last 4 weeks pushed this up by 5%".
 5. **Sites.** Every construction site gets a score from 0 to 100, based on how many people live within 1 km, how much bare earth is left, signs of standing water, its size and its district's forecast.
-6. **Every week, by itself.** GitHub Actions checks for a new report twice a week. When one comes out, it runs everything above, writes a short report in English and Malay, and saves the results to this repository. The API and the web app redeploy on their own, so no laptop needs to be on.
+6. **Every week, by itself.** GitHub Actions checks for a new report twice a week. When one comes out, it runs everything above, writes a short report in English and Malay, checks the sites against that day's iDengue outbreaks, and saves the results to this repository. The API and the web app redeploy on their own, so no laptop needs to be on.
 
 ## Results
 
@@ -37,7 +37,7 @@ To be honest about what this table says: the model beats "same as the latest wee
 
 The satellite signal surprised me. Newly cleared land behaves the way you'd expect: it is highest in fast-growing Petaling, Klang and Sepang, and lowest in rural Sabak Bernam. But adding it to the district forecast barely changes the error (26.8% to 26.7%). At district level, it mostly tells the model how fast a district is growing, which it already partly knew. Its real use is pointing inspectors at specific sites, not improving district totals.
 
-I checked the site ranking against one day of outbreak locations from iDengue. Sites with a higher score were clearly closer to outbreaks (Spearman correlation 0.52, and 24% of the top 50 sites had an outbreak within 1 km, against 13% of the rest). But ranking by population alone did better (0.69), which makes sense, because outbreaks are recorded where people live. I didn't change the weights to fit that one day. The real test is whether new outbreaks in the coming weeks appear near bare, wet sites more than population alone would predict. That needs many more days of outbreak data than one.
+I checked the site ranking against one day of outbreak locations from iDengue. Sites with a higher score were clearly closer to outbreaks (Spearman correlation 0.52, and 24% of the top 50 sites had an outbreak within 1 km, against 13% of the rest). But ranking by population alone did better (0.69), which makes sense, because outbreaks are recorded where people live. I didn't change the weights to fit that one day. The real test is whether new outbreaks in the coming weeks appear near bare, wet sites more than population alone would predict. That needs many more days of outbreak data than one, so the weekly run now checks every new site list against that day's iDengue outbreaks and saves only the distances, not the lists. A second day, a week later, gave nearly the same picture (0.55 against 0.67).
 
 The test period, 2025 to late 2026, is kept untouched. I'll score it once at the end, so the final number is an honest one.
 
@@ -66,7 +66,7 @@ The test period, 2025 to late 2026, is kept untouched. I'll score it once at the
 ## What's next
 
 - Watch 8 weeks of real forecasts, then decide whether to fall back to the simple rule in districts where the model is worse, like Hulu Langat.
-- Save outbreak locations from iDengue every week, so the site score can be tested over time instead of on one day.
+- After a few months of weekly outbreak checks, test whether the site score adds anything beyond population.
 - Have a native Malay speaker check the Malay report once.
 - Score the untouched test period at the end.
 

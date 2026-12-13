@@ -3,9 +3,8 @@ import sys
 import geopandas as gpd
 import pandas as pd
 
-from denguewatch.config import MALAYSIA_METRIC_CRS
+from denguewatch.config import MALAYSIA_METRIC_CRS, OUTPUTS_DIR
 from denguewatch.ingest.collect_idengue_outbreaks import OUTBREAKS_DIR
-from denguewatch.sites.rank_sites import RESULTS_DIR
 
 
 def to_points(table):
@@ -39,13 +38,19 @@ def compare_rankings(sites, top_count=50):
 
 
 if __name__ == "__main__":
-    year, week, snapshot = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+    folder = sorted(OUTPUTS_DIR.glob("*_W*"))[-1]
+    if (folder / "outbreak_check.csv").exists():
+        print("outbreak check for", folder.name, "already made")
+        sys.exit()
+    snapshot = sorted(OUTBREAKS_DIR.glob("*.parquet"))[-1]
 
-    sites = pd.read_csv(RESULTS_DIR / f"site_priority_{year}_W{week:02d}.csv")
-    outbreaks = pd.read_parquet(OUTBREAKS_DIR / f"{snapshot}.parquet")
+    sites = pd.read_csv(folder / "site_scores.csv")
+    outbreaks = pd.read_parquet(snapshot)
     sites["outbreak_km"] = km_to_nearest_outbreak(sites, outbreaks)
     print("located outbreak places:", outbreaks["latitude"].notna().sum(), "of", len(outbreaks))
 
     comparison = compare_rankings(sites)
-    comparison.to_csv(RESULTS_DIR / f"site_check_{year}_W{week:02d}_{snapshot}.csv", index=False)
+    comparison.insert(0, "outbreaks_from", snapshot.stem)
+    sites[["site_id", "outbreak_km"]].to_csv(folder / "outbreak_distances.csv", index=False)
+    comparison.to_csv(folder / "outbreak_check.csv", index=False)
     print(comparison.to_string(index=False))
