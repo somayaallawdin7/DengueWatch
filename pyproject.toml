@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "denguewatch"
 version = "0.1.0"
 description = "Early-warning system for dengue in Selangor using construction signals from Sentinel-2."
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 
 [tool.setuptools.packages.find]
 where = ["src"]
