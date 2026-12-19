@@ -1,1 +1,10 @@
 made_with_data_up_to,district,weeks_ahead,target_year,target_week,forecast_cases,latest_week_cases,actual_cases
+2026_W47,Gombak,2,2026,49,146.0,153.0,161.0
+2026_W47,Hulu Langat,2,2026,49,171.0,165.0,172.0
+2026_W47,Hulu Selangor,2,2026,49,19.0,17.0,30.0
+2026_W47,Klang,2,2026,49,113.0,113.0,142.0
+2026_W47,Kuala Langat,2,2026,49,35.0,30.0,43.0
+2026_W47,Kuala Selangor,2,2026,49,18.0,27.0,20.0
+2026_W47,Petaling,2,2026,49,275.0,255.0,395.0
+2026_W47,Sabak Bernam,2,2026,49,2.0,0.0,2.0
+2026_W47,Sepang,2,2026,49,40.0,38.0,58.0
