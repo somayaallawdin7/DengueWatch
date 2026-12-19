@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import time
 from datetime import date, timedelta
 
@@ -25,6 +26,15 @@ MIN_OBSERVED_SHARE_PCT = 30
 SCALE_METRES = 20
 FIRST_PERIOD_END = (2021, 4)
 MAX_ATTEMPTS = 3
+
+
+def connect_to_earth_engine():
+    key_file = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    if key_file:
+        credentials = ee.ServiceAccountCredentials(key_file=key_file)
+        ee.Initialize(credentials, project=credentials.project_id)
+    else:
+        ee.Initialize()
 
 
 def districts_for_earth_engine():
@@ -132,7 +142,7 @@ def main():
     parser.add_argument("--only-first", action="store_true")
     args = parser.parse_args()
 
-    ee.Initialize()
+    connect_to_earth_engine()
     periods = period_end_weeks(FIRST_PERIOD_END, date.today())
     if args.only_first:
         periods = periods[:1]

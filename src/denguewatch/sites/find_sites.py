@@ -10,6 +10,7 @@ from denguewatch.geo.boundaries import DISTRICTS_GEOJSON
 from denguewatch.ingest.build_cleared_land import (
     DYNAMIC_WORLD,
     FIRST_PERIOD_END,
+    connect_to_earth_engine,
     districts_for_earth_engine,
     land_change,
     period_end_weeks,
@@ -101,7 +102,7 @@ if __name__ == "__main__":
         print("sites for", year, week, "already found")
         sys.exit()
 
-    ee.Initialize()
+    connect_to_earth_engine()
     sites = find_sites(year, week)
     SITES_DIR.mkdir(parents=True, exist_ok=True)
     sites.to_file(site_path(year, week), driver="GeoJSON")
