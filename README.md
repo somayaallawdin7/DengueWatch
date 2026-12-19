@@ -2,7 +2,7 @@
 
 DengueWatch forecasts weekly dengue cases in the 9 districts of Selangor, Malaysia, 2 and 4 weeks ahead, and uses satellite images to rank new construction sites for mosquito inspection. It updates itself every week from the state health department's reports.
 
-**Try it:** [web app](https://denguewatch-selangor.streamlit.app) · [API docs](https://denguewatch-api-eyr2.onrender.com/docs) (both run on free plans, so the first visit after a quiet spell can take about a minute)
+**Try it:** [web app](https://denguewatch-selangor7.streamlit.app) · [API docs](https://denguewatch-api-eyr2.onrender.com/docs) (both run on free plans, so the first visit after a quiet spell can take about a minute)
 
 ![The DengueWatch web app](reports/figures/app.png)
 
