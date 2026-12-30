@@ -1,0 +1,4 @@
+outbreaks_from,ranking,correlation_with_closeness,top_50_within_1km_pct,others_within_1km_pct,top_50_within_2km_pct,others_within_2km_pct
+2026-12-30,risk_score,0.526,20.0,10.8,56.0,28.6
+2026-12-30,population_only,0.668,44.0,7.5,82.0,25.1
+2026-12-30,area_only,0.016,10.0,12.1,22.0,33.2
